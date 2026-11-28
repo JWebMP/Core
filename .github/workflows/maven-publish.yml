@@ -26,6 +26,7 @@ jobs:
     secrets:
       USERNAME: ${{secrets.USERNAME}}
       USER_TOKEN: ${{secrets.USER_TOKEN}}
+      GUICEDNET_PUBLISH_CONFIG: ${{ secrets.GUICEDNET_PUBLISH_CONFIG }}
       SONA_USERNAME: ${{secrets.SONA_USERNAME}}
       SONA_PASSWORD: ${{secrets.SONA_PASSWORD}}
       GPG_PASSPHRASE: ${{secrets.GPG_PASSPHRASE}}
