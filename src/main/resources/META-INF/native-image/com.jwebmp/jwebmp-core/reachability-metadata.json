@@ -1,0 +1,13 @@
+{
+  "reflection": [
+    {
+      "type": "com.jwebmp.core.Page",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ]
+}
