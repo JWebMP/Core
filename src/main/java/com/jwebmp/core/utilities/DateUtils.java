@@ -26,51 +26,42 @@ import java.util.logging.Logger;
  * @author GedMarc
  * @since 06 Feb 2017
  */
-public class DateUtils
-{
+public class DateUtils {
 
-	private static Date EndOfTime;
+    private static Date EndOfTime;
 
-	static
-	{
-		try
-		{
-			EndOfTime = new SimpleDateFormat("yyyy/MM/dd hh:mm:ss").parse("2999/12/31 11:59:59");
-		}
-		catch (ParseException ex)
-		{
-			Logger.getLogger(DateUtils.class.getName())
-			      .log(Level.SEVERE, null, ex);
-		}
-	}
+    static {
+        try {
+            EndOfTime = new SimpleDateFormat("yyyy/MM/dd hh:mm:ss").parse("2999/12/31 11:59:59");
+        } catch (ParseException ex) {
+            Logger.getLogger(DateUtils.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
 
-	/**
-	 * Not Needed
-	 */
-	private DateUtils()
-	{
-		//Nothing Needed
-	}
+    /**
+     * Not Needed
+     */
+    private DateUtils() {
+        // Nothing Needed
+    }
 
-	/**
-	 * Returns the end of time specified time
-	 * <p>
-	 * Default 2999/12/31 11:59:59
-	 *
-	 * @return
-	 */
-	public static Date getEndOfTime()
-	{
-		return EndOfTime;
-	}
+    /**
+     * Returns the end of time specified time
+     * <p>
+     * Default 2999/12/31 11:59:59
+     *
+     * @return
+     */
+    public static Date getEndOfTime() {
+        return EndOfTime;
+    }
 
-	/**
-	 * Sets the end of time
-	 *
-	 * @param endOfTime
-	 */
-	public static void setEndOfTime(Date endOfTime)
-	{
-		EndOfTime = endOfTime;
-	}
+    /**
+     * Sets the end of time
+     *
+     * @param endOfTime
+     */
+    public static void setEndOfTime(Date endOfTime) {
+        EndOfTime = endOfTime;
+    }
 }

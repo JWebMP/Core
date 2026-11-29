@@ -57,25 +57,27 @@ import org.apache.commons.text.StringEscapeUtils;
  * @since 2014/06/12
  */
 public class PreFormattedText<J extends PreFormattedText<J>>
-		extends Component<NoChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements BodyChildren, NoNewLineForRawText, NoNewLineBeforeClosingTag, ParagraphChildren, FormChildren, ListItemChildren
-{
-	/**
-	 * Creates a new Pre tag
-	 */
-	public PreFormattedText()
-	{
-		this(null);
-	}
+        extends Component<NoChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements BodyChildren,
+                NoNewLineForRawText,
+                NoNewLineBeforeClosingTag,
+                ParagraphChildren,
+                FormChildren,
+                ListItemChildren {
+    /**
+     * Creates a new Pre tag
+     */
+    public PreFormattedText() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new Pre-formatted Text Object with the given text set as the raw text
-	 *
-	 * @param preFormattedText The text to load
-	 */
-	public PreFormattedText(String preFormattedText)
-	{
-		super(ComponentTypes.PreFormatted);
-		setText(preFormattedText);
-	}
+    /**
+     * Constructs a new Pre-formatted Text Object with the given text set as the raw text
+     *
+     * @param preFormattedText The text to load
+     */
+    public PreFormattedText(String preFormattedText) {
+        super(ComponentTypes.PreFormatted);
+        setText(preFormattedText);
+    }
 }

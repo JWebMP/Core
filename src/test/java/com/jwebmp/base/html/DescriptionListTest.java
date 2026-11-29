@@ -23,19 +23,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class DescriptionListTest
-{
+public class DescriptionListTest {
 
-	public DescriptionListTest()
-	{
-	}
+    public DescriptionListTest() {}
 
-	@Test
-	public void testDescriptionList()
-	{
-		DescriptionList dl = new DescriptionList();
-		dl.add(new DataDescription("Data Description"));
-		System.out.println(dl.toString(true));
-	}
-
+    @Test
+    public void testDescriptionList() {
+        DescriptionList dl = new DescriptionList();
+        dl.add(new DataDescription("Data Description"));
+        System.out.println(dl.toString(true));
+    }
 }

@@ -41,26 +41,23 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class Variable<J extends Variable<J>>
-		extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements PhraseChildren, ParagraphChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
-	/**
-	 * Constructs a new variable tag
-	 */
-	public Variable()
-	{
-		this(null);
-	}
+        extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements PhraseChildren, ParagraphChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText {
+    /**
+     * Constructs a new variable tag
+     */
+    public Variable() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new variable tag
-	 *
-	 * @param text
-	 * 		The text to highlight
-	 */
-	public Variable(String text)
-	{
-		super(ComponentTypes.Variable);
-		setText(text);
-	}
+    /**
+     * Constructs a new variable tag
+     *
+     * @param text
+     * 		The text to highlight
+     */
+    public Variable(String text) {
+        super(ComponentTypes.Variable);
+        setText(text);
+    }
 }

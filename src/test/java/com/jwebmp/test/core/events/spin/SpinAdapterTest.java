@@ -27,25 +27,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class SpinAdapterTest
-        extends BaseTestClass
-{
+public class SpinAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        SpinAdapter aa = new SpinAdapter(test)
-        {
+        SpinAdapter aa = new SpinAdapter(test) {
             @Override
-            public void onSpin(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onSpin(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
-
 }

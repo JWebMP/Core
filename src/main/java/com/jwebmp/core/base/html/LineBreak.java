@@ -49,40 +49,35 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class LineBreak<J extends LineBreak<J>>
-		extends Component<IComponentHierarchyBase<?,?>, NoAttributes, NoFeatures, NoEvents, J>
-		implements NoNewLineBeforeClosingTag, NoClosingTag, NoNewLineForRawText, NoIDTag
-{
+        extends Component<IComponentHierarchyBase<?, ?>, NoAttributes, NoFeatures, NoEvents, J>
+        implements NoNewLineBeforeClosingTag, NoClosingTag, NoNewLineForRawText, NoIDTag {
 
-	private static final LineBreak br = new LineBreak();
+    private static final LineBreak br = new LineBreak();
 
+    /**
+     * Inserts a new object of a line break. Rather access this class statically.
+     */
+    private LineBreak() {
+        super(ComponentTypes.LineBreak);
+    }
 
-	/**
-	 * Inserts a new object of a line break. Rather access this class statically.
-	 */
-	private LineBreak()
-	{
-		super(ComponentTypes.LineBreak);
-	}
+    /**
+     * Returns the instance of a line break
+     * <p>
+     *
+     * @return
+     */
+    public static LineBreak getLineBreak() {
+        return LineBreak.br;
+    }
 
-	/**
-	 * Returns the instance of a line break
-	 * <p>
-	 *
-	 * @return
-	 */
-	public static LineBreak getLineBreak()
-	{
-		return LineBreak.br;
-	}
-
-	/**
-	 * Inserts a new object of a line break. Rather access this class statically if not applying custom styling.
-	 * <p>
-	 *
-	 * @return A new instance of a line break
-	 */
-	public static LineBreak getNewInstance()
-	{
-		return new LineBreak();
-	}
+    /**
+     * Inserts a new object of a line break. Rather access this class statically if not applying custom styling.
+     * <p>
+     *
+     * @return A new instance of a line break
+     */
+    public static LineBreak getNewInstance() {
+        return new LineBreak();
+    }
 }

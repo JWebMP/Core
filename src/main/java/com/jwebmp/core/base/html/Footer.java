@@ -48,16 +48,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class Footer<J extends Footer<J>>
-		extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoIDTag
-{
+        extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J> implements NoIDTag {
 
-
-	/**
-	 * Construct a new instance of a footer
-	 */
-	public Footer()
-	{
-		super(ComponentTypes.Footer);
-	}
+    /**
+     * Construct a new instance of a footer
+     */
+    public Footer() {
+        super(ComponentTypes.Footer);
+    }
 }

@@ -26,39 +26,46 @@ import java.lang.annotation.*;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface TextShadows
-{
+public @interface TextShadows {
 
-	/**
-	 * Required. The position of the horizontal shadow. Negative values are allowed
-	 *
-	 * @return
-	 */
-	MeasurementCSS HShadow();
+    /**
+     * Required. The position of the horizontal shadow. Negative values are allowed
+     *
+     * @return
+     */
+    MeasurementCSS HShadow();
 
-	/**
-	 * Required. The position of the vertical shadow. Negative values are allowed
-	 *
-	 * @return
-	 */
-	MeasurementCSS VShadow();
+    /**
+     * Required. The position of the vertical shadow. Negative values are allowed
+     *
+     * @return
+     */
+    MeasurementCSS VShadow();
 
-	/**
-	 * Optional. The blur radius. Default value is 0
-	 *
-	 * @return
-	 */
-	MeasurementCSS BlurRadius() default @MeasurementCSS;
+    /**
+     * Optional. The blur radius. Default value is 0
+     *
+     * @return
+     */
+    MeasurementCSS BlurRadius() default @MeasurementCSS;
 
-	/**
-	 * Optional. The color of the shadow. Look at CSS Color Values for a complete list of possible color values
-	 *
-	 * @return
-	 */
-	ColourCSS Color() default @ColourCSS;
+    /**
+     * Optional. The color of the shadow. Look at CSS Color Values for a complete list of possible color values
+     *
+     * @return
+     */
+    ColourCSS Color() default @ColourCSS;
 }

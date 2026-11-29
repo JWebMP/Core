@@ -52,14 +52,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class DescriptionTag<J extends DescriptionTag<J>>
-		extends Component<NoChildren, NoAttributes, NoFeatures, NoEvents, J>
-		implements NoIDTag, NoNewLineBeforeClosingTag, NoNewLineForRawText, DescriptionListChildren
-{
-	/**
-	 * Constructs a new Description Tag
-	 */
-	public DescriptionTag()
-	{
-		super(ComponentTypes.DescriptionTag);
-	}
+        extends Component<NoChildren, NoAttributes, NoFeatures, NoEvents, J>
+        implements NoIDTag, NoNewLineBeforeClosingTag, NoNewLineForRawText, DescriptionListChildren {
+    /**
+     * Constructs a new Description Tag
+     */
+    public DescriptionTag() {
+        super(ComponentTypes.DescriptionTag);
+    }
 }

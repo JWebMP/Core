@@ -57,14 +57,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since forever
  */
 public class TableBodyGroup<J extends TableBodyGroup<J>>
-		extends Component<TableBodyGroupChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements TableChildren
-{
-	/**
-	 * Constructs a new instance of a table body group
-	 */
-	public TableBodyGroup()
-	{
-		super(ComponentTypes.TableBodyGroup);
-	}
+        extends Component<TableBodyGroupChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements TableChildren {
+    /**
+     * Constructs a new instance of a table body group
+     */
+    public TableBodyGroup() {
+        super(ComponentTypes.TableBodyGroup);
+    }
 }

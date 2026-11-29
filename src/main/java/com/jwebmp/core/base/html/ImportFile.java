@@ -39,142 +39,129 @@ import java.io.InputStreamReader;
  * @author GedMarc
  * @since 06 Feb 2017
  */
-public class ImportFile<J extends ImportFile<J>>
-		extends Component<NoChildren, NoAttributes, NoFeatures, NoEvents, J>
-		implements BodyChildren, ParagraphChildren, FormChildren, ListItemChildren, PhraseChildren, ListChildren
-{
-	/**
-	 * The actual name for the template
-	 */
-	private String templateName;
+public class ImportFile<J extends ImportFile<J>> extends Component<NoChildren, NoAttributes, NoFeatures, NoEvents, J>
+        implements BodyChildren, ParagraphChildren, FormChildren, ListItemChildren, PhraseChildren, ListChildren {
+    /**
+     * The actual name for the template
+     */
+    private String templateName;
 
-	/**
-	 * Constructs a new instance of an imported file via a stream
-	 */
-	public ImportFile()
-	{
-		//Default Constructor
-	}
+    /**
+     * Constructs a new instance of an imported file via a stream
+     */
+    public ImportFile() {
+        // Default Constructor
+    }
 
-	/**
-	 * Constructs a new instance of an imported file via a stream
-	 *
-	 * @param templateName
-	 * 		The name of the template
-	 * @param inputStream
-	 * 		The given input stream to read from
-	 *
-	 * @throws java.io.IOException
-	 * 		In case of anything
-	 */
-	public ImportFile(@NotNull String templateName, @NotNull InputStream inputStream) throws IOException
-	{
-		super(ComponentTypes.Comment);
-		this.templateName = templateName;
-		setTag("");
-		StringBuilder sb;
-		try (InputStreamReader isr = new InputStreamReader(inputStream); BufferedReader br = new BufferedReader(isr))
-		{
-			sb = new StringBuilder();
-			br.lines()
-			  .forEach(sb::append);
-		}
-		inputStream.close();
-		FileTemplates.setTemplateScript(templateName, sb);
-	}
+    /**
+     * Constructs a new instance of an imported file via a stream
+     *
+     * @param templateName
+     * 		The name of the template
+     * @param inputStream
+     * 		The given input stream to read from
+     *
+     * @throws java.io.IOException
+     * 		In case of anything
+     */
+    public ImportFile(@NotNull String templateName, @NotNull InputStream inputStream) throws IOException {
+        super(ComponentTypes.Comment);
+        this.templateName = templateName;
+        setTag("");
+        StringBuilder sb;
+        try (InputStreamReader isr = new InputStreamReader(inputStream);
+                BufferedReader br = new BufferedReader(isr)) {
+            sb = new StringBuilder();
+            br.lines().forEach(sb::append);
+        }
+        inputStream.close();
+        FileTemplates.setTemplateScript(templateName, sb);
+    }
 
-	/**
-	 * Builds up the HTML for this component and all it's children - Does not perform Pre Configure or Pre Render Use GetHTML() to
-	 * perform a
-	 * pre configure and render
-	 * <p>
-	 * Executes the following methods in order
-	 * <p>
-	 * (1)preRenderHTML - removed. Placed into toString()
-	 * <p>
-	 * (2)renderBeforeTag
-	 * <p>
-	 * (3)renderAdditionalInnerHTMLBeforeChildren
-	 * <p>
-	 * (4)renderAttributeHTML
-	 * <p>
-	 * (5)renderAdditionalInnerHTMLAfterChildren.
-	 * <p>
-	 * (5)postRenderHTML
-	 * <p>
-	 *
-	 * @param tabCount
-	 * 		Indentation depth
-	 * 		<p>
-	 *
-	 * @return The HTML
-	 */
-	@Override
-	@NotNull
-	protected StringBuilder renderHTML(int tabCount)
-	{
-		return FileTemplates.renderTemplateScripts(templateName);
-	}
+    /**
+     * Builds up the HTML for this component and all it's children - Does not perform Pre Configure or Pre Render Use GetHTML() to
+     * perform a
+     * pre configure and render
+     * <p>
+     * Executes the following methods in order
+     * <p>
+     * (1)preRenderHTML - removed. Placed into toString()
+     * <p>
+     * (2)renderBeforeTag
+     * <p>
+     * (3)renderAdditionalInnerHTMLBeforeChildren
+     * <p>
+     * (4)renderAttributeHTML
+     * <p>
+     * (5)renderAdditionalInnerHTMLAfterChildren.
+     * <p>
+     * (5)postRenderHTML
+     * <p>
+     *
+     * @param tabCount
+     * 		Indentation depth
+     * 		<p>
+     *
+     * @return The HTML
+     */
+    @Override
+    @NotNull
+    protected StringBuilder renderHTML(int tabCount) {
+        return FileTemplates.renderTemplateScripts(templateName);
+    }
 
-	/**
-	 * @return hash-int
-	 */
-	@Override
-	public int hashCode()
-	{
-		return templateName.hashCode();
-	}
+    /**
+     * @return hash-int
+     */
+    @Override
+    public int hashCode() {
+        return templateName.hashCode();
+    }
 
-	/**
-	 * Method equals ...
-	 *
-	 * @param o
-	 * 		of type Object
-	 *
-	 * @return boolean
-	 */
-	@Override
-	public boolean equals(Object o)
-	{
-		if (this == o)
-		{
-			return true;
-		}
-		if (!(o instanceof ImportFile))
-		{
-			return false;
-		}
-		if (!super.equals(o))
-		{
-			return false;
-		}
-		ImportFile<?> that = (ImportFile<?>) o;
-		return getTemplateName().equals(that.getTemplateName());
-	}
+    /**
+     * Method equals ...
+     *
+     * @param o
+     * 		of type Object
+     *
+     * @return boolean
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof ImportFile)) {
+            return false;
+        }
+        if (!super.equals(o)) {
+            return false;
+        }
+        ImportFile<?> that = (ImportFile<?>) o;
+        return getTemplateName().equals(that.getTemplateName());
+    }
 
-	/**
-	 * Returns the template name for this file
-	 *
-	 * @return The name of this template
-	 */
-	@SuppressWarnings("WeakerAccess")
-	public String getTemplateName()
-	{
-		return templateName;
-	}
+    /**
+     * Returns the template name for this file
+     *
+     * @return The name of this template
+     */
+    @SuppressWarnings("WeakerAccess")
+    public String getTemplateName() {
+        return templateName;
+    }
 
-	/**
-	 * Sets the template name
-	 *
-	 * @param templateName
-	 * 		THe template name to use. Mandatory
-	 *
-	 * @return Always this
-	 */
-	@SuppressWarnings("unchecked")
-	public @org.jspecify.annotations.NonNull J setTemplateName(String templateName)
-	{
-		this.templateName = templateName;
-		return (J) this;
-	}
+    /**
+     * Sets the template name
+     *
+     * @param templateName
+     * 		THe template name to use. Mandatory
+     *
+     * @return Always this
+     */
+    @SuppressWarnings("unchecked")
+    public @org.jspecify.annotations.NonNull J setTemplateName(String templateName) {
+        this.templateName = templateName;
+        return (J) this;
+    }
 }

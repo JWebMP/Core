@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.base.html;
 
-
 import com.jwebmp.core.base.ComponentHierarchyBase;
 import com.jwebmp.core.base.html.attributes.MetaAttributes;
 import com.jwebmp.core.base.html.interfaces.*;
@@ -56,16 +55,13 @@ import java.util.logging.Level;
  * @since 2013/11/12
  */
 @Log
-public class Meta
-        extends ComponentHierarchyBase<NoChildren, MetaAttributes, NoFeatures, NoEvents, Meta>
-        implements NoIDTag, NoClosingTag, HeadChildren, NoClassAttribute, NoNewLineBeforeClosingTag
-{
+public class Meta extends ComponentHierarchyBase<NoChildren, MetaAttributes, NoFeatures, NoEvents, Meta>
+        implements NoIDTag, NoClosingTag, HeadChildren, NoClassAttribute, NoNewLineBeforeClosingTag {
 
     /**
      * Constructs an empty Meta tag
      */
-    public Meta()
-    {
+    public Meta() {
         super(ComponentTypes.Metadata);
     }
 
@@ -74,8 +70,7 @@ public class Meta
      *
      * @param httpEquivName
      */
-    public Meta(String httpEquivName)
-    {
+    public Meta(String httpEquivName) {
         super(ComponentTypes.Metadata);
         addAttribute(MetaAttributes.Http_Equiv, httpEquivName);
     }
@@ -86,85 +81,64 @@ public class Meta
      * @param field The MetaData tag to generate
      * @param value doh
      */
-    public Meta(MetadataFields field, String value)
-    {
+    public Meta(MetadataFields field, String value) {
         super(ComponentTypes.Metadata);
-        switch (field)
-        {
-            case Charset:
-            {
+        switch (field) {
+            case Charset: {
                 addAttribute(MetaAttributes.Charset, value);
                 break;
             }
             case http_equiv:
-            case XUACompatible:
-            {
+            case XUACompatible: {
                 addAttribute(MetaAttributes.Http_Equiv, MetadataFields.http_equiv.getDataNameField());
                 addAttribute(MetaAttributes.Http_Equiv, value);
                 break;
             }
-            case Author:
-            {
-
+            case Author: {
                 addAttribute(MetaAttributes.Content, value);
                 addAttribute(MetaAttributes.Name, MetadataFields.Author.getDataNameField());
                 break;
             }
-            case Description:
-            {
-
+            case Description: {
                 addAttribute(MetaAttributes.Content, value);
                 addAttribute(MetaAttributes.Name, MetadataFields.Description.getDataNameField());
                 break;
             }
-            case ViewPort:
-            {
-
+            case ViewPort: {
                 addAttribute(MetaAttributes.Content, value);
                 addAttribute(MetaAttributes.Name, MetadataFields.ViewPort.getDataNameField());
                 break;
             }
-            case Keywords:
-            {
+            case Keywords: {
                 addAttribute(MetaAttributes.Content, value);
                 addAttribute(MetaAttributes.Name, MetadataFields.Keywords.getDataNameField());
                 break;
             }
-            default:
-            {
+            default: {
                 break;
             }
         }
-        if (field == MetadataFields.http_equiv)
-        {
+        if (field == MetadataFields.http_equiv) {
             addAttribute(MetaAttributes.Http_Equiv, field.getDataNameField());
-        }
-        else if (field != MetadataFields.Charset)
-        {
+        } else if (field != MetadataFields.Charset) {
             addAttribute(MetaAttributes.Name, field.getDataNameField());
         }
-        if (field != MetadataFields.Charset)
-        {
+        if (field != MetadataFields.Charset) {
             addAttribute(MetaAttributes.Content, value);
         }
         setTiny(true);
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
-        if (o instanceof Meta)
-        {
+    public boolean equals(Object o) {
+        if (o instanceof Meta) {
             Meta m = (Meta) o;
-            return getAttributes().entrySet()
-                                  .equals(m.getAttributes()
-                                           .entrySet());
+            return getAttributes().entrySet().equals(m.getAttributes().entrySet());
         }
         return false;
     }
@@ -177,29 +151,23 @@ public class Meta
      * In XHTML the base tag must be properly closed.
      */
     @Override
-    protected void preConfigure()
-    {
-        try
-        {
-            if (getPage().getHtmlVersion()
-                         .name()
-                         .startsWith("X"))
-            {
+    protected void preConfigure() {
+        try {
+            if (getPage().getHtmlVersion().name().startsWith("X")) {
                 setInlineClosingTag(true);
             }
-        }
-        catch (Exception e)
-        {
-            Meta.log.log(Level.FINE, "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.", e);
+        } catch (Exception e) {
+            Meta.log.log(
+                    Level.FINE,
+                    "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.",
+                    e);
         }
     }
 
     /**
      * A set list of fields available to the Meta tag
      */
-    public enum MetadataFields
-    {
-
+    public enum MetadataFields {
         Application_Name("application-name"),
         Generator("generator"),
         Charset("charset"),
@@ -218,8 +186,7 @@ public class Meta
          *
          * @param dataNameField
          */
-        MetadataFields(String dataNameField)
-        {
+        MetadataFields(String dataNameField) {
             this.dataNameField = dataNameField;
         }
 
@@ -228,8 +195,7 @@ public class Meta
          *
          * @return
          */
-        public String getDataNameField()
-        {
+        public String getDataNameField() {
             return dataNameField;
         }
 
@@ -238,27 +204,22 @@ public class Meta
          *
          * @param dataNameField The name to set the field
          */
-        public void setDataNameField(String dataNameField)
-        {
+        public void setDataNameField(String dataNameField) {
             this.dataNameField = dataNameField;
         }
     }
 
     @Override
-    public @NotNull Integer getSortOrder()
-    {
-        if (getAttributes().containsKey("charset"))
-        {
+    public @NotNull Integer getSortOrder() {
+        if (getAttributes().containsKey("charset")) {
             return 0;
         }
 
-        if (getAttributes().containsValue("viewport"))
-        {
+        if (getAttributes().containsValue("viewport")) {
             return 3;
         }
 
-        if (getAttributes().containsValue("Content-Security-Policy"))
-        {
+        if (getAttributes().containsValue("Content-Security-Policy")) {
             return Integer.MAX_VALUE - 2;
         }
 

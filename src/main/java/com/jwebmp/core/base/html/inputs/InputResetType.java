@@ -25,16 +25,12 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  *
  * @author GedMarc
  */
-public class InputResetType<J extends InputResetType<J>>
-		extends Input<InputResetTypeAttributes, J>
-{
+public class InputResetType<J extends InputResetType<J>> extends Input<InputResetTypeAttributes, J> {
 
-
-	/**
-	 * Constructs a new check box
-	 */
-	public InputResetType()
-	{
-		super(InputTypes.Reset);
-	}
+    /**
+     * Constructs a new check box
+     */
+    public InputResetType() {
+        super(InputTypes.Reset);
+    }
 }

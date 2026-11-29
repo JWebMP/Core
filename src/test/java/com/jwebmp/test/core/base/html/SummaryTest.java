@@ -24,20 +24,15 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class SummaryTest
-{
+public class SummaryTest {
 
-    public SummaryTest()
-    {
-    }
+    public SummaryTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Summary s = new Summary("ssss");
         s.setID("id");
         System.out.println(s.toString(true));
         assertEquals("" + "<summary id=\"id\">ssss</summary>", s.toString(true));
     }
-
 }

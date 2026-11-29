@@ -24,19 +24,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class MapTest
-{
+public class MapTest {
 
-    public MapTest()
-    {
-    }
+    public MapTest() {}
 
     /**
      * Test of preConfigure method, of class Map.
      */
     @Test
-    public void testPreConfigure()
-    {
+    public void testPreConfigure() {
         System.out.println("preConfigure");
         Map instance = new Map();
         instance.setID("id");
@@ -45,5 +41,4 @@ public class MapTest
 
         Assertions.assertEquals("<map id=\"id\" name=\"id\"></map>", instance.toString(true));
     }
-
 }

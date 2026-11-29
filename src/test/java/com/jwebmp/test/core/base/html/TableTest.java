@@ -23,19 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class TableTest
-{
+public class TableTest {
 
-    public TableTest()
-    {
-    }
+    public TableTest() {}
 
     /**
      * Test of getCellSpacing method, of class Table.
      */
     @Test
-    public void testGetCellSpacing()
-    {
+    public void testGetCellSpacing() {
         Table t = new Table();
         t.setCellSpacing(0);
         t.setID("id");

@@ -22,17 +22,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class LegendTest
-{
+public class LegendTest {
 
-    public LegendTest()
-    {
-    }
+    public LegendTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         System.out.println(new Legend().toString(true));
     }
-
 }

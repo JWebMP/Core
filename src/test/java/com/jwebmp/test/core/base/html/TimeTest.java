@@ -22,18 +22,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class TimeTest
-{
+public class TimeTest {
 
-    public TimeTest()
-    {
-    }
+    public TimeTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Time t = new Time();
         System.out.println(t.toString(true));
     }
-
 }

@@ -51,11 +51,12 @@ import static com.jwebmp.core.base.html.attributes.GlobalAttributes.Style;
  * @since 23 Apr 2016
  */
 @Log
-public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions,
-        F extends GlobalFeatures, E extends GlobalEvents, J extends ComponentHTMLAttributeBase<A, F, E, J>>
-        extends ComponentHTMLOptionsBase<F, E, J>
-        implements IComponentHTMLAttributeBase<A, J>
-{
+public class ComponentHTMLAttributeBase<
+                A extends Enum<?> & AttributeDefinitions,
+                F extends GlobalFeatures,
+                E extends GlobalEvents,
+                J extends ComponentHTMLAttributeBase<A, F, E, J>>
+        extends ComponentHTMLOptionsBase<F, E, J> implements IComponentHTMLAttributeBase<A, J> {
     /**
      * The current stored attribute lists
      */
@@ -83,8 +84,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      *
      * @param componentType
      */
-    public ComponentHTMLAttributeBase(ComponentTypes componentType)
-    {
+    public ComponentHTMLAttributeBase(ComponentTypes componentType) {
         super(componentType);
     }
 
@@ -94,8 +94,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      * @return A cleaner version
      */
     @NotNull
-    public IComponentHTMLAttributeBase<?, ?> asAttributeBase()
-    {
+    public IComponentHTMLAttributeBase<?, ?> asAttributeBase() {
         return this;
     }
 
@@ -108,79 +107,64 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @Override
     @NotNull
-    protected StringBuilder renderAttributes(@NotNull StringBuilder sb)
-    {
-        //classes attributes
+    protected StringBuilder renderAttributes(@NotNull StringBuilder sb) {
+        // classes attributes
         StringBuilder sbClasses = renderClasses();
-        if (sbClasses.length() > 0 && !(this instanceof NoClassAttribute))
-        {
+        if (sbClasses.length() > 0 && !(this instanceof NoClassAttribute)) {
             addAttribute(GlobalAttributes.Class, sbClasses.toString());
         }
-        //styles attribute
+        // styles attribute
         StringBuilder stylesString = new StringBuilder();
-        for (Entry<String, String> e : getStyles().entrySet())
-        {
+        for (Entry<String, String> e : getStyles().entrySet()) {
             String property = e.getKey();
             String v = e.getValue();
-            stylesString.append(property)
+            stylesString
+                    .append(property)
                     .append(StaticStrings.STRING_DOUBLE_COLON)
                     .append(v)
                     .append(StaticStrings.STRING_SEMICOLON);
         }
 
-        if (!getStyles().isEmpty())
-        {
+        if (!getStyles().isEmpty()) {
             addAttribute(Style, stylesString.toString());
         }
 
-        if (!getAttributes().isEmpty())
-        {
+        if (!getAttributes().isEmpty()) {
             sb.append(StaticStrings.STRING_SPACE);
         }
 
-        for (Entry<String, String> entry : getAttributes().entrySet())
-        {
+        for (Entry<String, String> entry : getAttributes().entrySet()) {
             String key = entry.getKey();
             String value = entry.getValue();
-            if (value == null)
-            {
+            if (value == null) {
                 continue;
             }
-            if (isInvertColonRender())
-            {
+            if (isInvertColonRender()) {
                 value = value.replaceAll(StaticStrings.STRING_SINGLE_QUOTES, StaticStrings.STRING_DOUBLE_QUOTES);
-            } else
-            {
+            } else {
                 value = value.replaceAll(StaticStrings.STRING_DOUBLE_QUOTES, StaticStrings.STRING_SINGLE_QUOTES);
             }
             boolean isKeyword = value.isEmpty();
-            if (!isKeyword)
-            {
-                if (isInvertColonRender())
-                {
+            if (!isKeyword) {
+                if (isInvertColonRender()) {
                     sb.append(key)
                             .append(StaticStrings.STRING_EQUALS_SINGLE_QUOTES)
                             .append(value)
                             .append(StaticStrings.STRING_SINGLE_QUOTES_SPACE);
-                } else
-                {
+                } else {
                     sb.append(key)
                             .append(StaticStrings.STRING_EQUALS_DOUBLE_QUOTES)
                             .append(value)
                             .append(StaticStrings.STRING_DOUBLE_QUOTES_SPACE);
                 }
-            } else
-            {
-                sb.append(key)
-                        .append(StaticStrings.STRING_SPACE);
+            } else {
+                sb.append(key).append(StaticStrings.STRING_SPACE);
             }
         }
-        if (!getAttributes().isEmpty())
-        {
+        if (!getAttributes().isEmpty()) {
             sb.deleteCharAt(sb.lastIndexOf(StaticStrings.STRING_SPACE));
         }
-        sb = new StringBuilder(sb.toString()
-                .toLowerCase());
+        sb = new StringBuilder(sb.toString().toLowerCase());
         return sb;
     }
 
@@ -188,15 +172,11 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      * Adds the ID attribute to the component
      */
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
-            if (isRenderIDAttibute())
-            {
+    protected void preConfigure() {
+        if (!isConfigured()) {
+            if (isRenderIDAttibute()) {
                 addAttribute(GlobalAttributes.ID, getID());
-            } else
-            {
+            } else {
                 removeAttribute(GlobalAttributes.ID);
             }
         }
@@ -210,13 +190,10 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      * @return
      */
     @SuppressWarnings("all")
-    public boolean isRenderIDAttibute()
-    {
-        if (!renderIDAttibute || NoIDTag.class.isAssignableFrom(getClass()))
-        {
+    public boolean isRenderIDAttibute() {
+        if (!renderIDAttibute || NoIDTag.class.isAssignableFrom(getClass())) {
             return false;
-        } else
-        {
+        } else {
             return renderIDAttibute;
         }
     }
@@ -229,8 +206,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J removeAttribute(GlobalAttributes key)
-    {
+    public J removeAttribute(GlobalAttributes key) {
         getAttributes().remove(key.toString());
         return (J) this;
     }
@@ -240,8 +216,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      *
      * @return An empty string builder
      */
-    protected StringBuilder renderClasses()
-    {
+    protected StringBuilder renderClasses() {
         return new StringBuilder();
     }
 
@@ -256,12 +231,11 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J addAttribute(@NotNull GlobalAttributes attribute, @NotNull String value)
-    {
+    public @org.jspecify.annotations.NonNull J addAttribute(
+            @NotNull GlobalAttributes attribute, @NotNull String value) {
         getAttributes().put(attribute.toString(), value);
         return (J) this;
     }
-
 
     /**
      * Adds an attribute value to the attribute collection, and marks it with a GlobalAttribute Enumeration.
@@ -274,8 +248,8 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J addAttribute(@NotNull GlobalAttributes attribute, @NotNull Object value)
-    {
+    public @org.jspecify.annotations.NonNull J addAttribute(
+            @NotNull GlobalAttributes attribute, @NotNull Object value) {
         getAttributes().put(attribute.toString(), value + "");
         return (J) this;
     }
@@ -286,10 +260,8 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      * @return A Tree Map of Attributes
      */
     @NotNull
-    public Map<String, String> getAttributes()
-    {
-        if (attributes == null)
-        {
+    public Map<String, String> getAttributes() {
+        if (attributes == null) {
             attributes = new TreeMap<>();
         }
         return attributes;
@@ -301,10 +273,8 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      * @return A Tree Map of Attributes
      */
     @NotNull
-    public Map<String, String> getStyles()
-    {
-        if (styles == null)
-        {
+    public Map<String, String> getStyles() {
+        if (styles == null) {
             styles = new TreeMap<>();
         }
         return styles;
@@ -315,8 +285,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      *
      * @return the variable
      */
-    public boolean isInvertColonRender()
-    {
+    public boolean isInvertColonRender() {
         return invertColonRender;
     }
 
@@ -328,8 +297,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setInvertColonRender(boolean invertColonRender)
-    {
+    public @org.jspecify.annotations.NonNull J setInvertColonRender(boolean invertColonRender) {
         this.invertColonRender = invertColonRender;
         return (J) this;
     }
@@ -345,8 +313,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addAttribute(@NotNull A attribute, @NotNull String value)
-    {
+    public J addAttribute(@NotNull A attribute, @NotNull String value) {
 
         getAttributes().put(attribute.toString(), value);
         return (J) this;
@@ -363,10 +330,8 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J addAttribute(String attribute, String value)
-    {
-        if (!Strings.isNullOrEmpty(attribute))
-        {
+    public @org.jspecify.annotations.NonNull J addAttribute(String attribute, String value) {
+        if (!Strings.isNullOrEmpty(attribute)) {
             getAttributes().put(attribute, value);
         }
         return (J) this;
@@ -383,8 +348,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J addAttribute(@NotNull A attribute, @NotNull Integer value)
-    {
+    public @org.jspecify.annotations.NonNull J addAttribute(@NotNull A attribute, @NotNull Integer value) {
         getAttributes().put(attribute.toString(), value.toString());
         return (J) this;
     }
@@ -400,8 +364,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J addAttribute(@NotNull A attribute, @NotNull Boolean value)
-    {
+    public @org.jspecify.annotations.NonNull J addAttribute(@NotNull A attribute, @NotNull Boolean value) {
         getAttributes().put(attribute.toString(), value.toString());
         return (J) this;
     }
@@ -417,8 +380,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @Override
     @NotNull
-    public final Boolean getAttribute(@NotNull GlobalAttributes attribute, @NotNull Boolean bop)
-    {
+    public final Boolean getAttribute(@NotNull GlobalAttributes attribute, @NotNull Boolean bop) {
         return Boolean.parseBoolean(getAttributes().get(attribute.toString()));
     }
 
@@ -433,14 +395,15 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @Override
     @NotNull
-    public final Integer getAttribute(@NotNull GlobalAttributes attribute, @NotNull Integer bop)
-    {
-        try
-        {
+    public final Integer getAttribute(@NotNull GlobalAttributes attribute, @NotNull Integer bop) {
+        try {
             return Integer.parseInt(getAttributes().get(attribute.toString()));
-        } catch (NumberFormatException | NullPointerException nfe)
-        {
-            ComponentHTMLAttributeBase.log.log(Level.FINE, "Invalid Global Attribute Reference [" + getClass().getSimpleName() + "] - [" + attribute + "]. Ignoring.", nfe);
+        } catch (NumberFormatException | NullPointerException nfe) {
+            ComponentHTMLAttributeBase.log.log(
+                    Level.FINE,
+                    "Invalid Global Attribute Reference [" + getClass().getSimpleName() + "] - [" + attribute
+                            + "]. Ignoring.",
+                    nfe);
             return bop;
         }
     }
@@ -454,8 +417,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      * @return HashMap of Attributes with GlobalAttributes Enumeration as Identifier
      */
     @Override
-    public final String getAttribute(@NotNull GlobalAttributes attribute)
-    {
+    public final String getAttribute(@NotNull GlobalAttributes attribute) {
         getAttributes().putIfAbsent(attribute.toString(), StaticStrings.STRING_EMPTY);
         return Strings.nullToEmpty(getAttributes().get(attribute.toString()));
     }
@@ -470,11 +432,9 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @Override
     @NotNull
-    public String getAttribute(@NotNull A attributeValue)
-    {
+    public String getAttribute(@NotNull A attributeValue) {
         String s = getAttributes().get(attributeValue.toString());
-        if (Strings.isNullOrEmpty(s))
-        {
+        if (Strings.isNullOrEmpty(s)) {
             s = StaticStrings.STRING_EMPTY;
         }
         return s;
@@ -486,11 +446,9 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      * @return
      */
     @Override
-    public String getAttribute(String attributeValue)
-    {
+    public String getAttribute(String attributeValue) {
         String s = getAttributes().get(attributeValue);
-        if (Strings.isNullOrEmpty(s))
-        {
+        if (Strings.isNullOrEmpty(s)) {
             s = StaticStrings.STRING_EMPTY;
         }
         return s;
@@ -503,11 +461,9 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      * @return
      */
     @Override
-    public Integer getAttribute(String attributeValue, Integer uselessInt)
-    {
+    public Integer getAttribute(String attributeValue, Integer uselessInt) {
         String s = getAttributes().get(attributeValue);
-        if (Strings.isNullOrEmpty(s))
-        {
+        if (Strings.isNullOrEmpty(s)) {
             s = StaticStrings.STRING_EMPTY;
         }
         return new StringToIntegerRelaxed().convert(s);
@@ -520,11 +476,9 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      * @return
      */
     @Override
-    public Boolean getAttribute(String attributeValue, Boolean uselessInt)
-    {
+    public Boolean getAttribute(String attributeValue, Boolean uselessInt) {
         String s = getAttributes().get(attributeValue);
-        if (Strings.isNullOrEmpty(s))
-        {
+        if (Strings.isNullOrEmpty(s)) {
             s = StaticStrings.STRING_EMPTY;
         }
         return new StringToBoolean().convert(s);
@@ -541,11 +495,9 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @Override
     @NotNull
-    public Integer getAttribute(@NotNull A attributeValue, @NotNull Integer uselessInt)
-    {
+    public Integer getAttribute(@NotNull A attributeValue, @NotNull Integer uselessInt) {
         String s = getAttributes().get(attributeValue.toString());
-        if (Strings.isNullOrEmpty(s))
-        {
+        if (Strings.isNullOrEmpty(s)) {
             s = "0";
         }
         return Integer.valueOf(s);
@@ -562,11 +514,9 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @Override
     @NotNull
-    public Boolean getAttribute(@NotNull A attributeValue, @NotNull Boolean uselessInt)
-    {
+    public Boolean getAttribute(@NotNull A attributeValue, @NotNull Boolean uselessInt) {
         String s = getAttributes().get(attributeValue.toString());
-        if (Strings.isNullOrEmpty(s))
-        {
+        if (Strings.isNullOrEmpty(s)) {
             s = Boolean.toString(false);
         }
         return Boolean.valueOf(s);
@@ -580,13 +530,10 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      * @return This Object
      */
     @NotNull
-    @SuppressWarnings({"unchecked",
-            "unused"})
-    public @org.jspecify.annotations.NonNull J setRenderIDAttribute(boolean renderIDAttribute)
-    {
+    @SuppressWarnings({"unchecked", "unused"})
+    public @org.jspecify.annotations.NonNull J setRenderIDAttribute(boolean renderIDAttribute) {
         renderIDAttibute = renderIDAttribute;
-        if (!renderIDAttibute)
-        {
+        if (!renderIDAttibute) {
             getAttributes().remove(GlobalAttributes.ID.toString());
         }
         return (J) this;
@@ -601,8 +548,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addAttribute(@NotNull A attribute, @NotNull Enum<?> value)
-    {
+    public J addAttribute(@NotNull A attribute, @NotNull Enum<?> value) {
         getAttributes().put(attribute.toString(), value.toString());
         return (J) this;
     }
@@ -615,14 +561,11 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @Override
     @NotNull
-    public @org.jspecify.annotations.NonNull J setID(String id)
-    {
-        if (Strings.isNullOrEmpty(id))
-        {
+    public @org.jspecify.annotations.NonNull J setID(String id) {
+        if (Strings.isNullOrEmpty(id)) {
             removeAttribute(GlobalAttributes.ID);
             setRenderIDAttribute(false);
-        } else
-        {
+        } else {
             addAttribute(GlobalAttributes.ID, id);
             setRenderIDAttribute(true);
         }
@@ -637,8 +580,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J removeAttribute(String key)
-    {
+    public J removeAttribute(String key) {
         getAttributes().remove(key);
         return (J) this;
     }
@@ -651,17 +593,14 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J removeAttribute(A key)
-    {
+    public J removeAttribute(A key) {
         getAttributes().remove(key.toString());
         return (J) this;
     }
 
     @Override
-    public void destroy()
-    {
-        if (attributes != null)
-        {
+    public void destroy() {
+        if (attributes != null) {
             attributes.clear();
             attributes = null;
         }
@@ -676,8 +615,7 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J cloneComponent()
-    {
+    public J cloneComponent() {
         ComponentHTMLAttributeBase<?, ?, ?, ?> cloned = super.cloneComponent();
         cloned.attributes = new TreeMap<>();
         cloned.attributes.putAll(getAttributes());
@@ -685,11 +623,10 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
     }
 
     @Override
-    public boolean hasAttribute(String attribute)
-    {
+    public boolean hasAttribute(String attribute) {
         return attributes.containsKey(attribute);
     }
-    
+
     /**
      * Shortcut to adding a style attribute
      *
@@ -698,10 +635,8 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
     @SuppressWarnings("unchecked")
     @NotNull
     @Override
-    public J addStyle(String property, String value)
-    {
-        if (Strings.isNullOrEmpty(property) || Strings.isNullOrEmpty(value))
-        {
+    public J addStyle(String property, String value) {
+        if (Strings.isNullOrEmpty(property) || Strings.isNullOrEmpty(value)) {
             return (J) this;
         }
         addStyle(property + StaticStrings.STRING_DOUBLE_COLON + value);
@@ -717,57 +652,45 @@ public class ComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions
     @SuppressWarnings("unchecked")
     @NotNull
     @Override
-    public J addStyle(String style)
-    {
-        if (Strings.isNullOrEmpty(style))
-        {
+    public J addStyle(String style) {
+        if (Strings.isNullOrEmpty(style)) {
             return (J) this;
         }
-        if (!style.endsWith(StaticStrings.STRING_SEMICOLON))
-        {
+        if (!style.endsWith(StaticStrings.STRING_SEMICOLON)) {
             style += StaticStrings.STRING_SEMICOLON;
         }
         String[] styles = style.split(";");
-        for (String eachStyle : styles)
-        {
+        for (String eachStyle : styles) {
             String[] propAndValue = eachStyle.split(":");
-            if (!Strings.isNullOrEmpty(propAndValue[0]) && !Strings.isNullOrEmpty(propAndValue[1]))
-            {
+            if (!Strings.isNullOrEmpty(propAndValue[0]) && !Strings.isNullOrEmpty(propAndValue[1])) {
                 getStyles().put(propAndValue[0], propAndValue[1]);
             }
         }
         return (J) this;
     }
 
-    public Map<String, String> getOverrideAttributes()
-    {
-        if (overrideAttributes == null)
-        {
+    public Map<String, String> getOverrideAttributes() {
+        if (overrideAttributes == null) {
             overrideAttributes = new HashMap<>();
         }
         return overrideAttributes;
     }
 
-    public ComponentHTMLAttributeBase<A, F, E, J> setOverrideAttributes(Map<String, String> overrideAttributes)
-    {
+    public ComponentHTMLAttributeBase<A, F, E, J> setOverrideAttributes(Map<String, String> overrideAttributes) {
         this.overrideAttributes = overrideAttributes;
         return this;
     }
 
-    public J addOverrideAttribute(String key, String value)
-    {
+    public J addOverrideAttribute(String key, String value) {
         getOverrideAttributes().put(key, value);
         return (J) this;
     }
 
     @Override
-    public @org.jspecify.annotations.NonNull J setName(String name)
-    {
-        if (!Strings.isNullOrEmpty(name))
-        {
+    public @org.jspecify.annotations.NonNull J setName(String name) {
+        if (!Strings.isNullOrEmpty(name)) {
             addAttribute("name", name);
-        } else
-        {
+        } else {
             removeAttribute("name");
         }
         return super.setName(name);

@@ -24,20 +24,15 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class AsideTest
-{
+public class AsideTest {
 
-    public AsideTest()
-    {
-    }
+    public AsideTest() {}
 
     @Test
-    public void testAside()
-    {
+    public void testAside() {
         Aside a = new Aside("asdf");
         a.setID("ID");
         System.out.println(a.toString(true));
         assertEquals("<aside id=\"ID\">asdf</aside>", a.toString(true));
     }
-
 }

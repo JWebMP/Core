@@ -24,16 +24,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class RubyTest
-{
+public class RubyTest {
 
-    public RubyTest()
-    {
-    }
+    public RubyTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Ruby r = new Ruby();
         RubyNoSupport rns = new RubyNoSupport();
         RubyTranslate rt = new RubyTranslate();
@@ -44,5 +40,4 @@ public class RubyTest
         r.add(rt);
         System.out.println();
     }
-
 }

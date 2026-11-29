@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.create;
 
-
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
 import com.jwebmp.core.base.ajax.AjaxResponse;
@@ -37,38 +36,28 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class CreateAdapter<J extends CreateAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class CreateAdapter<J extends CreateAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public CreateAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public CreateAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.create, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onCreate(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             CreateAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
-
 
     /**
      * Triggers on Click
@@ -82,19 +71,15 @@ public abstract class CreateAdapter<J extends CreateAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnCreateService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                          .getLoader(IOnCreateService.class, ServiceLoader.load(IOnCreateService.class));
+                .getLoader(IOnCreateService.class, ServiceLoader.load(IOnCreateService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -104,10 +89,9 @@ public abstract class CreateAdapter<J extends CreateAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
+    private void onCreate() {
         Set<IOnCreateService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                          .getLoader(IOnCreateService.class, ServiceLoader.load(IOnCreateService.class));
+                .getLoader(IOnCreateService.class, ServiceLoader.load(IOnCreateService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

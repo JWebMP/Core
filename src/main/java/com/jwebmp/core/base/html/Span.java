@@ -54,25 +54,28 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since forever
  */
 public class Span<C extends GlobalChildren, A extends Enum<?> & AttributeDefinitions, J extends Span<C, A, J>>
-		extends Component<C, A, GlobalFeatures, GlobalEvents, J>
-		implements BodyChildren, MapChildren, AreaChildren, ContainerType, ParagraphChildren, ListItemChildren, FormChildren
-{
-	/**
-	 * Constructs a new instance of a Span item
-	 */
-	public Span()
-	{
-		super(ComponentTypes.Span);
-	}
-	
-	/**
-	 * Constructs a new span with the given text
-	 *
-	 * @param text
-	 */
-	public Span(String text)
-	{
-		super(ComponentTypes.Span);
-		setText(text);
-	}
+        extends Component<C, A, GlobalFeatures, GlobalEvents, J>
+        implements BodyChildren,
+                MapChildren,
+                AreaChildren,
+                ContainerType,
+                ParagraphChildren,
+                ListItemChildren,
+                FormChildren {
+    /**
+     * Constructs a new instance of a Span item
+     */
+    public Span() {
+        super(ComponentTypes.Span);
+    }
+
+    /**
+     * Constructs a new span with the given text
+     *
+     * @param text
+     */
+    public Span(String text) {
+        super(ComponentTypes.Span);
+        setText(text);
+    }
 }

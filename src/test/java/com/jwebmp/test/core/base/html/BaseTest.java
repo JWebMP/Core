@@ -30,49 +30,37 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * @author MMagon
  */
-public class BaseTest
-        extends BaseTestClass
-{
+public class BaseTest extends BaseTestClass {
 
     @AfterAll
-    public static void tearDownAll()
-    {
+    public static void tearDownAll() {
         IBaseTest.tearDownAll();
     }
 
     @BeforeAll
-    public static void initializeAll()
-    {
+    public static void initializeAll() {
         IBaseTest.initializeAll();
     }
 
-
     @Override
     @AfterEach
-    public void tearDown()
-    {
+    public void tearDown() {
         super.tearDown();
     }
 
     @Override
     @BeforeEach
-    public void initialize()
-    {
+    public void initialize() {
         super.initialize();
     }
 
-
-    public BaseTest()
-    {
-    }
+    public BaseTest() {}
 
     @Test
-    public void testBaseOutputTiny()
-    {
+    public void testBaseOutputTiny() {
         Page<?> page = getInstance();
         Base instance = new Base();
-        page.getOptions()
-                .setBase(instance);
+        page.getOptions().setBase(instance);
         instance.addAttribute(BaseAttributes.Target, "Target Frame");
         instance.addAttribute(BaseAttributes.HRef, "This is a link to something");
         instance.setTiny(true);
@@ -83,12 +71,10 @@ public class BaseTest
     }
 
     @Test
-    public void testBaseOutputOldBrowsers()
-    {
+    public void testBaseOutputOldBrowsers() {
         Page<?> page = getInstance();
         Base instance = new Base();
-        page.getOptions()
-                .setBase(instance);
+        page.getOptions().setBase(instance);
         instance.addAttribute(BaseAttributes.Target, "Target Frame");
         instance.addAttribute(BaseAttributes.HRef, "This is a link to something");
         /**
@@ -102,12 +88,10 @@ public class BaseTest
     }
 
     @Test
-    public void testBaseOutputOldBrowsersTiny()
-    {
+    public void testBaseOutputOldBrowsersTiny() {
         Page<?> page = getInstance();
         Base instance = new Base();
-        page.getOptions()
-                .setBase(instance);
+        page.getOptions().setBase(instance);
         instance.addAttribute(BaseAttributes.Target, "Target Frame");
         instance.addAttribute(BaseAttributes.HRef, "This is a link to something");
         /**
@@ -121,12 +105,10 @@ public class BaseTest
     }
 
     @Test
-    public void testBaseOutput()
-    {
+    public void testBaseOutput() {
         Page<?> page = getInstance();
         Base instance = new Base();
-        page.getOptions()
-                .setBase(instance);
+        page.getOptions().setBase(instance);
         instance.addAttribute(BaseAttributes.Target, "Target Frame");
         instance.addAttribute(BaseAttributes.HRef, "This is a link to something");
         System.out.println(instance.toString(true));
@@ -136,12 +118,10 @@ public class BaseTest
     }
 
     @Test
-    public void testBaseTiny()
-    {
+    public void testBaseTiny() {
         Page<?> page = getInstance();
         Base instance = new Base();
-        page.getOptions()
-                .setBase(instance);
+        page.getOptions().setBase(instance);
         instance.addAttribute(BaseAttributes.Target, "Target Frame");
         instance.addAttribute(BaseAttributes.HRef, "This is a link to something");
         System.out.println(instance.toString(true));
@@ -149,24 +129,21 @@ public class BaseTest
         String result;
         page.setTiny(false);
         System.out.println(page.toString(true));
-        expResult = "<!DOCTYPE html>\n" +
-                "<html>\n" +
-                "\t<head>\n" +
-                "\t\t<base href=\"This is a link to something\" target=\"Target Frame\">\n" +
-                "\t</head>\n" +
-                "\t<body id=\"body\"></body>\n" +
-                "</html>";
+        expResult = "<!DOCTYPE html>\n" + "<html>\n"
+                + "\t<head>\n"
+                + "\t\t<base href=\"This is a link to something\" target=\"Target Frame\">\n"
+                + "\t</head>\n"
+                + "\t<body id=\"body\"></body>\n"
+                + "</html>";
         result = page.toString(true);
         assertEquals(expResult, result);
     }
 
     @Test
-    public void testBaseTinyPage()
-    {
+    public void testBaseTinyPage() {
         Page<?> page = getInstance();
         Base instance = new Base();
-        page.getOptions()
-                .setBase(instance);
+        page.getOptions().setBase(instance);
         instance.addAttribute(BaseAttributes.Target, "Target Frame");
         instance.addAttribute(BaseAttributes.HRef, "This is a link to something");
         System.out.println(instance.toString(true));
@@ -175,7 +152,8 @@ public class BaseTest
 
         page.setTiny(true);
         System.out.println(page.toString(true));
-        expResult = "<!DOCTYPE html><html><head><base href=\"This is a link to something\" target=\"Target Frame\"></head><body id=\"body\"></body></html>";
+        expResult =
+                "<!DOCTYPE html><html><head><base href=\"This is a link to something\" target=\"Target Frame\"></head><body id=\"body\"></body></html>";
         result = page.toString(true);
         assertEquals(expResult, result);
     }

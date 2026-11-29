@@ -12,12 +12,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * "Hello World" in the body. This runs with the BaseTest lifecycle only
  * (no BrowserStack / network IO), per RULES.md Unit Tests guidance.
  */
-public class HelloWorldPageTest extends BaseTest
-{
+public class HelloWorldPageTest extends BaseTest {
     @Test
     @DisplayName("HelloWorld page renders expected content (unit)")
-    public void helloWorldRenders()
-    {
+    public void helloWorldRenders() {
         Page<?> page = new Page<>();
         page.getBody().add("Hello World");
 
@@ -27,7 +25,8 @@ public class HelloWorldPageTest extends BaseTest
 
         System.out.println(html);
         assertTrue(html.contains("Hello World"), "Rendered HTML should contain 'Hello World' text");
-        assertTrue(html.toLowerCase().contains("<body") && html.toLowerCase().contains("</body>"),
+        assertTrue(
+                html.toLowerCase().contains("<body") && html.toLowerCase().contains("</body>"),
                 "Rendered HTML should include a body element");
     }
 }

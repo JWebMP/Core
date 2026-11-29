@@ -21,17 +21,10 @@ import org.junit.jupiter.api.Test;
 /**
  * @author ged_m
  */
-public class ComponentThemeBaseTest
-{
+public class ComponentThemeBaseTest {
 
-	public ComponentThemeBaseTest()
-	{
-	}
+    public ComponentThemeBaseTest() {}
 
-	@Test
-	public void stuff()
-	{
-
-	}
-
+    @Test
+    public void stuff() {}
 }

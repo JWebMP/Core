@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.search;
 
-
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
 import com.jwebmp.core.base.ajax.AjaxResponse;
@@ -37,35 +36,26 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class SearchAdapter<J extends SearchAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class SearchAdapter<J extends SearchAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public SearchAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public SearchAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.search, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onSearch(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             SearchAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -80,19 +70,15 @@ public abstract class SearchAdapter<J extends SearchAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnSearchService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                          .getLoader(IOnSearchService.class, ServiceLoader.load(IOnSearchService.class));
+                .getLoader(IOnSearchService.class, ServiceLoader.load(IOnSearchService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -102,10 +88,9 @@ public abstract class SearchAdapter<J extends SearchAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
+    private void onCreate() {
         Set<IOnSearchService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                          .getLoader(IOnSearchService.class, ServiceLoader.load(IOnSearchService.class));
+                .getLoader(IOnSearchService.class, ServiceLoader.load(IOnSearchService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

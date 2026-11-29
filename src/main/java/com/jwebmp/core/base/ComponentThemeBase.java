@@ -46,114 +46,101 @@ import java.util.Set;
  * @author GedMarc
  * @since 23 Apr 2016
  */
-public class ComponentThemeBase<A extends Enum<?> & AttributeDefinitions, F extends GlobalFeatures, E extends GlobalEvents,
-		J extends ComponentThemeBase<A, F, E, J>>
-		extends ComponentDataBindingBase<A, F, E, J>
-		implements IComponentThemeBase<J>
-{
-	/**
-	 * The associated theme
-	 */
-	@JsonInclude(JsonInclude.Include.NON_EMPTY)
-	private Set<Theme> themes;
+public class ComponentThemeBase<
+                A extends Enum<?> & AttributeDefinitions,
+                F extends GlobalFeatures,
+                E extends GlobalEvents,
+                J extends ComponentThemeBase<A, F, E, J>>
+        extends ComponentDataBindingBase<A, F, E, J> implements IComponentThemeBase<J> {
+    /**
+     * The associated theme
+     */
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private Set<Theme> themes;
 
-	/**
-	 * Constructs a theme controller for a component
-	 *
-	 * @param componentType
-	 */
-	public ComponentThemeBase(ComponentTypes componentType)
-	{
-		super(componentType);
-	}
+    /**
+     * Constructs a theme controller for a component
+     *
+     * @param componentType
+     */
+    public ComponentThemeBase(ComponentTypes componentType) {
+        super(componentType);
+    }
 
-	/**
-	 * Returns a Theme Base interface of this component
-	 *
-	 * @return
-	 */
-	@SuppressWarnings("unused")
-	public IComponentThemeBase<J> asThemeBase()
-	{
-		return this;
-	}
+    /**
+     * Returns a Theme Base interface of this component
+     *
+     * @return
+     */
+    @SuppressWarnings("unused")
+    public IComponentThemeBase<J> asThemeBase() {
+        return this;
+    }
 
-	/**
-	 * Adds in the JavaScript References for the Features
-	 *
-	 * @return
-	 */
-	@Override
-	@NotNull
-	public Set<CSSReference> getCssReferencesAll()
-	{
-		Set<CSSReference> allCss = super.getCssReferencesAll();
-		getThemes().forEach((Theme feature) ->
-		                    {
-			                    for (CSSReference next : feature.getCssReferences())
-			                    {
-				                    if (allCss.contains(next))
-				                    {
-					                    continue;
-				                    }
-				                    allCss.add(next);
-			                    }
-		                    });
-		return allCss;
-	}
+    /**
+     * Adds in the JavaScript References for the Features
+     *
+     * @return
+     */
+    @Override
+    @NotNull
+    public Set<CSSReference> getCssReferencesAll() {
+        Set<CSSReference> allCss = super.getCssReferencesAll();
+        getThemes().forEach((Theme feature) -> {
+            for (CSSReference next : feature.getCssReferences()) {
+                if (allCss.contains(next)) {
+                    continue;
+                }
+                allCss.add(next);
+            }
+        });
+        return allCss;
+    }
 
-	/**
-	 * Adds in the JavaScript References for the Features
-	 *
-	 * @return
-	 */
-	@Override
-	@NotNull
-	public Set<JavascriptReference> getJavascriptReferencesAll()
-	{
-		Set<JavascriptReference> allJs = super.getJavascriptReferencesAll();
-		getThemes().forEach((Theme feature) -> allJs.addAll(feature
-				                                                    .getJavascriptReferences()));
-		return allJs;
-	}
+    /**
+     * Adds in the JavaScript References for the Features
+     *
+     * @return
+     */
+    @Override
+    @NotNull
+    public Set<JavascriptReference> getJavascriptReferencesAll() {
+        Set<JavascriptReference> allJs = super.getJavascriptReferencesAll();
+        getThemes().forEach((Theme feature) -> allJs.addAll(feature.getJavascriptReferences()));
+        return allJs;
+    }
 
-	/**
-	 * Returns the parents theme or the applied theme
-	 * <p>
-	 *
-	 * @return The theme
-	 */
-	@Override
-	@NotNull
-	public Set<Theme> getThemes()
-	{
-		if (themes == null)
-		{
-			themes = new LinkedHashSet<>();
-		}
-		return themes;
-	}
+    /**
+     * Returns the parents theme or the applied theme
+     * <p>
+     *
+     * @return The theme
+     */
+    @Override
+    @NotNull
+    public Set<Theme> getThemes() {
+        if (themes == null) {
+            themes = new LinkedHashSet<>();
+        }
+        return themes;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public void destroy()
-	{
-		if (themes != null)
-		{
-			themes.clear();
-			themes = null;
-		}
-		super.destroy();
-	}
+    @Override
+    public void destroy() {
+        if (themes != null) {
+            themes.clear();
+            themes = null;
+        }
+        super.destroy();
+    }
 }

@@ -35,88 +35,76 @@ import com.jwebmp.core.htmlbuilder.css.image.ImageCSSImpl;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-public class ListCSSImpl
-		extends CSSImplementationAdapter<ListCSS, ListCSSImpl>
-		implements CSSImplementationClass<ListCSS, ListCSSImpl>
-{
+public class ListCSSImpl extends CSSImplementationAdapter<ListCSS, ListCSSImpl>
+        implements CSSImplementationClass<ListCSS, ListCSSImpl> {
 
+    @CSSDetail(cssName = "list-style-image", cssVersion = CSSVersions.CSS21)
+    private ImageCSSImpl listStyleImage;
 
-	@CSSDetail(cssName = "list-style-image",
-			cssVersion = CSSVersions.CSS21)
-	private ImageCSSImpl listStyleImage;
-	@CSSDetail(cssName = "list-style-position",
-			cssVersion = CSSVersions.CSS21)
-	private ListStylePosition listStylePosition;
-	@CSSDetail(cssName = "list-style-type",
-			cssVersion = CSSVersions.CSS21)
-	private ListStyleType listStyleType;
+    @CSSDetail(cssName = "list-style-position", cssVersion = CSSVersions.CSS21)
+    private ListStylePosition listStylePosition;
 
-	/**
-	 * Construct a new List
-	 */
-	public ListCSSImpl()
-	{
-		//Nothing needed
-	}
+    @CSSDetail(cssName = "list-style-type", cssVersion = CSSVersions.CSS21)
+    private ListStyleType listStyleType;
 
-	/**
-	 * Returns the Image associated with the list style item
-	 *
-	 * @return
-	 */
-	public ImageCSSImpl getListStyleImage()
-	{
-		return listStyleImage;
-	}
+    /**
+     * Construct a new List
+     */
+    public ListCSSImpl() {
+        // Nothing needed
+    }
 
-	/**
-	 * Sets the list style image
-	 *
-	 * @param listStyleImage
-	 */
-	public void setListStyleImage(ImageCSSImpl listStyleImage)
-	{
-		this.listStyleImage = listStyleImage;
-	}
+    /**
+     * Returns the Image associated with the list style item
+     *
+     * @return
+     */
+    public ImageCSSImpl getListStyleImage() {
+        return listStyleImage;
+    }
 
-	/**
-	 * Returns the position for the list bullet
-	 *
-	 * @return
-	 */
-	public ListStylePosition getListStylePosition()
-	{
-		return listStylePosition;
-	}
+    /**
+     * Sets the list style image
+     *
+     * @param listStyleImage
+     */
+    public void setListStyleImage(ImageCSSImpl listStyleImage) {
+        this.listStyleImage = listStyleImage;
+    }
 
-	/**
-	 * Sets the list style position
-	 *
-	 * @param listStylePosition
-	 */
-	public void setListStylePosition(ListStylePosition listStylePosition)
-	{
-		this.listStylePosition = listStylePosition;
-	}
+    /**
+     * Returns the position for the list bullet
+     *
+     * @return
+     */
+    public ListStylePosition getListStylePosition() {
+        return listStylePosition;
+    }
 
-	/**
-	 * Defines the bullet type for a list
-	 *
-	 * @return
-	 */
-	public ListStyleType getListStyleType()
-	{
-		return listStyleType;
-	}
+    /**
+     * Sets the list style position
+     *
+     * @param listStylePosition
+     */
+    public void setListStylePosition(ListStylePosition listStylePosition) {
+        this.listStylePosition = listStylePosition;
+    }
 
-	/**
-	 * Sets the list style type
-	 *
-	 * @param listStyleType
-	 */
-	public void setListStyleType(ListStyleType listStyleType)
-	{
-		this.listStyleType = listStyleType;
-	}
+    /**
+     * Defines the bullet type for a list
+     *
+     * @return
+     */
+    public ListStyleType getListStyleType() {
+        return listStyleType;
+    }
 
+    /**
+     * Sets the list style type
+     *
+     * @param listStyleType
+     */
+    public void setListStyleType(ListStyleType listStyleType) {
+        this.listStyleType = listStyleType;
+    }
 }

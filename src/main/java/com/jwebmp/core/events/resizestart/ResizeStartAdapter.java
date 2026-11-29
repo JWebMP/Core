@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.resizestart;
 
-
 import com.guicedee.client.*;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,36 +37,27 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class ResizeStartAdapter<J extends ResizeStartAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class ResizeStartAdapter<J extends ResizeStartAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public ResizeStartAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public ResizeStartAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.resizeStart, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onResizeStart(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             ResizeStartAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -82,18 +72,15 @@ public abstract class ResizeStartAdapter<J extends ResizeStartAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnResizeStartService> services = IGuiceContext.instance()
-                                                           .getLoader(IOnResizeStartService.class, ServiceLoader.load(IOnResizeStartService.class));
+                .getLoader(IOnResizeStartService.class, ServiceLoader.load(IOnResizeStartService.class));
         services.forEach(service -> service.onCall(this));
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -103,10 +90,8 @@ public abstract class ResizeStartAdapter<J extends ResizeStartAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnResizeStartService> services = IGuiceContext
-                .instance()
+    private void onCreate() {
+        Set<IOnResizeStartService> services = IGuiceContext.instance()
                 .getLoader(IOnResizeStartService.class, ServiceLoader.load(IOnResizeStartService.class));
         services.forEach(service -> service.onCreate(this));
     }

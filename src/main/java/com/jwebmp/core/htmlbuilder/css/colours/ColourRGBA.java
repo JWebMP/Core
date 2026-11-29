@@ -26,14 +26,13 @@ import java.lang.annotation.Documented;
  */
 @CSSAnnotationType
 @Documented
-public @interface ColourRGBA
-{
+public @interface ColourRGBA {
 
-	int Red() default 0;
+    int Red() default 0;
 
-	int Green() default 0;
+    int Green() default 0;
 
-	int Blue() default 0;
+    int Blue() default 0;
 
-	double Alpha() default 0.0;
+    double Alpha() default 0.0;
 }

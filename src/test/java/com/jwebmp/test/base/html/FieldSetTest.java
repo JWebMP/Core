@@ -22,18 +22,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class FieldSetTest
-{
+public class FieldSetTest {
 
-    public FieldSetTest()
-    {
-    }
+    public FieldSetTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         FieldSet fs = new FieldSet();
         System.out.println(fs.toString(true));
     }
-
 }

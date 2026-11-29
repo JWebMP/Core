@@ -21,19 +21,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class WebReferenceTest
-{
+public class WebReferenceTest {
 
-	public WebReferenceTest()
-	{
-	}
+    public WebReferenceTest() {}
 
-	/**
-	 * Test of setLeft method, of class WebReference.
-	 */
-	@Test
-	public void testSetLeft()
-	{
-	}
-
+    /**
+     * Test of setLeft method, of class WebReference.
+     */
+    @Test
+    public void testSetLeft() {}
 }

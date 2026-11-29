@@ -39,13 +39,13 @@ import java.util.logging.Level;
  * @since 22 Apr 2016
  */
 @SuppressWarnings({"MissingClassJavaDoc", "LombokGetterMayBeUsed"})
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
         getterVisibility = JsonAutoDetect.Visibility.NONE,
         setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Log
-public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase<J>
-{
+public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase<J> {
     /**
      * The ID of the component rendering for
      */
@@ -93,10 +93,9 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      *
      * @param componentType
      */
-    public ComponentBase(@NotNull ComponentTypes componentType)
-    {
+    public ComponentBase(@NotNull ComponentTypes componentType) {
         this.componentType = componentType;
-        //direct access, don't enable id tag generation
+        // direct access, don't enable id tag generation
         this.id = GUIDGenerator.generateGuid();
     }
 
@@ -107,8 +106,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @NotNull
     @SuppressWarnings("unused")
-    public IComponentBase<J> asBase()
-    {
+    public IComponentBase<J> asBase() {
         return this;
     }
 
@@ -120,16 +118,12 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @Override
     @SuppressWarnings("unchecked")
-
-    public J cloneComponent()
-    {
+    public J cloneComponent() {
         J component = null;
-        try
-        {
+        try {
             component = (J) clone();
             component.setID(GUIDGenerator.generateGuid());
-        } catch (CloneNotSupportedException ex)
-        {
+        } catch (CloneNotSupportedException ex) {
             ComponentBase.log.log(Level.SEVERE, "Cloning Error in Shell", ex);
         }
         return component;
@@ -143,10 +137,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @Override
     @NotNull
-    public String getID()
-    {
-        if (id == null)
-        {
+    public String getID() {
+        if (id == null) {
             generateID();
         }
         return id;
@@ -158,8 +150,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return
      */
     @SuppressWarnings("unchecked")
-    public J generateID()
-    {
+    public J generateID() {
         id = GUIDGenerator.generateGuid();
         return (J) this;
     }
@@ -174,8 +165,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @Override
     @NotNull
-    public String getID(boolean jQueryHolder)
-    {
+    public String getID(boolean jQueryHolder) {
         return StaticStrings.STRING_HASH + id;
     }
 
@@ -187,8 +177,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @Override
     @NotNull
-    public String getJQueryID()
-    {
+    public String getJQueryID() {
         return "$(\"" + getID(true) + "\").";
     }
 
@@ -200,13 +189,10 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @Override
     @NotNull
-    public String getNewLine()
-    {
-        if (!isTiny())
-        {
+    public String getNewLine() {
+        if (!isTiny()) {
             return StaticStrings.STRING_NEWLINE_TEXT;
-        } else
-        {
+        } else {
             return StaticStrings.STRING_EMPTY;
         }
     }
@@ -218,10 +204,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @Override
     @NotNull
-    public Map<String, Object> getProperties()
-    {
-        if (properties == null)
-        {
+    public Map<String, Object> getProperties() {
+        if (properties == null) {
             properties = new HashMap<>();
         }
         return properties;
@@ -236,8 +220,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @Override
     @NotNull
-    public StringBuilder getText(int tabCounts)
-    {
+    public StringBuilder getText(int tabCounts) {
         StringBuilder sb = new StringBuilder();
         getText(sb);
         return sb;
@@ -252,13 +235,10 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return The current set Raw Text
      */
     @NotNull
-    protected StringBuilder getText(StringBuilder sb)
-    {
-        if (text == null)
-        {
+    protected StringBuilder getText(StringBuilder sb) {
+        if (text == null) {
             return new StringBuilder();
-        } else
-        {
+        } else {
             sb.append(text);
             return sb;
         }
@@ -270,8 +250,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return
      */
     @Override
-    public boolean isConfigured()
-    {
+    public boolean isConfigured() {
         return configured;
     }
 
@@ -283,8 +262,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setConfigured(boolean configured)
-    {
+    public @org.jspecify.annotations.NonNull J setConfigured(boolean configured) {
         this.configured = configured;
         return (J) this;
     }
@@ -296,8 +274,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return If this component will render in production mode
      */
     @Override
-    public boolean isTiny()
-    {
+    public boolean isTiny() {
         return tiny;
     }
 
@@ -310,8 +287,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setTiny(boolean tiny)
-    {
+    public @org.jspecify.annotations.NonNull J setTiny(boolean tiny) {
         this.tiny = tiny;
         return (J) this;
     }
@@ -323,8 +299,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return true if going to be touched
      */
     @Override
-    public boolean isTouched()
-    {
+    public boolean isTouched() {
         return touched;
     }
 
@@ -338,8 +313,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setTouched(boolean touched)
-    {
+    public @org.jspecify.annotations.NonNull J setTouched(boolean touched) {
         this.touched = touched;
         return (J) this;
     }
@@ -348,10 +322,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * Run-Once on creation Executes a piece of code before running any rendering. Call super after your changes Marks the component as
      * configured
      */
-    protected void preConfigure()
-    {
-        if (!isInitialized())
-        {
+    protected void preConfigure() {
+        if (!isInitialized()) {
             init();
         }
         setConfigured(true);
@@ -365,8 +337,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setProperties(Map<String, Object> properties)
-    {
+    public @org.jspecify.annotations.NonNull J setProperties(Map<String, Object> properties) {
         this.properties = properties;
         return (J) this;
     }
@@ -380,8 +351,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setText(String text)
-    {
+    public @org.jspecify.annotations.NonNull J setText(String text) {
         this.text = text;
         return (J) this;
     }
@@ -395,8 +365,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setID(String id)
-    {
+    public @org.jspecify.annotations.NonNull J setID(String id) {
         this.id = id;
         return (J) this;
     }
@@ -407,8 +376,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return
      */
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return getID().hashCode();
     }
 
@@ -419,23 +387,18 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return True if the ID, Type and Text are the same
      */
     @Override
-    public boolean equals(Object obj)
-    {
-        if (this == obj)
-        {
+    public boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        if (obj == null)
-        {
+        if (obj == null) {
             return false;
         }
-        if (getClass() != obj.getClass())
-        {
+        if (getClass() != obj.getClass()) {
             return false;
         }
         ComponentBase<?> other = (ComponentBase<?>) obj;
-        return other.getID()
-                .equals(getID());
+        return other.getID().equals(getID());
     }
 
     /**
@@ -444,8 +407,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return
      */
     @Override
-    public String toString()
-    {
+    public String toString() {
         return getComponentType() + " - " + getID();
     }
 
@@ -454,11 +416,9 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      *
      * @return
      */
-    public String toJson()
-    {
-        if (!isConfigured())
-        {
-            //init();
+    public String toJson() {
+        if (!isConfigured()) {
+            // init();
             preConfigure();
         }
         return new JavaScriptPart<>().objectAsString(this);
@@ -467,8 +427,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     /**
      * Runs before anything Can be used as constructor intializations.
      */
-    protected void init()
-    {
+    protected void init() {
         setInitialized(true);
     }
 
@@ -477,8 +436,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      *
      * @return
      */
-    public String getText()
-    {
+    public String getText() {
         return text;
     }
 
@@ -491,8 +449,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setText(StringBuilder text)
-    {
+    public @org.jspecify.annotations.NonNull J setText(StringBuilder text) {
         this.text = text.toString();
         return (J) this;
     }
@@ -505,8 +462,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @NotNull
     @Override
-    public ComponentTypes getComponentType()
-    {
+    public ComponentTypes getComponentType() {
         return componentType;
     }
 
@@ -519,8 +475,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setComponentType(ComponentTypes componentType)
-    {
+    public @org.jspecify.annotations.NonNull J setComponentType(ComponentTypes componentType) {
         this.componentType = componentType;
         return (J) this;
     }
@@ -530,8 +485,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      *
      * @return
      */
-    public boolean isInitialized()
-    {
+    public boolean isInitialized() {
         return initialized;
     }
 
@@ -543,8 +497,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setInitialized(boolean initialized)
-    {
+    public @org.jspecify.annotations.NonNull J setInitialized(boolean initialized) {
         this.initialized = initialized;
         return (J) this;
     }
@@ -556,8 +509,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      */
     @JsonProperty("componentClass")
     @SuppressWarnings("unused")
-    protected String getComponentClass()
-    {
+    protected String getComponentClass() {
         return getClass().getCanonicalName();
     }
 
@@ -567,8 +519,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @param propertyName
      * @return
      */
-    public boolean hasProperty(String propertyName)
-    {
+    public boolean hasProperty(String propertyName) {
         return getProperties().containsKey(propertyName);
     }
 
@@ -579,10 +530,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return
      */
     @NotNull
-    public String getProperty(String propertyName)
-    {
-        return getProperties().get(propertyName)
-                .toString();
+    public String getProperty(String propertyName) {
+        return getProperties().get(propertyName).toString();
     }
 
     /**
@@ -591,19 +540,13 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return
      */
     @NotNull
-    public String getClassCanonicalName()
-    {
-        try
-        {
-            if (getClass().getCanonicalName() != null)
-            {
-                return getClass().getCanonicalName()
-                        .replace(StaticStrings.CHAR_DOT, StaticStrings.CHAR_UNDERSCORE);
+    public String getClassCanonicalName() {
+        try {
+            if (getClass().getCanonicalName() != null) {
+                return getClass().getCanonicalName().replace(StaticStrings.CHAR_DOT, StaticStrings.CHAR_UNDERSCORE);
             }
-            return getClass().getName()
-                    .replace(StaticStrings.CHAR_DOT, StaticStrings.CHAR_UNDERSCORE);
-        } catch (NullPointerException npe)
-        {
+            return getClass().getName().replace(StaticStrings.CHAR_DOT, StaticStrings.CHAR_UNDERSCORE);
+        } catch (NullPointerException npe) {
             ComponentBase.log.log(Level.FINE, "Null Pointer in getting canonical name", npe);
             return getClass().getTypeName();
         }
@@ -612,8 +555,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     /**
      * Destroys this instance
      */
-    public void destroy()
-    {
+    public void destroy() {
         getProperties().clear();
         setProperties(null);
     }
@@ -624,8 +566,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return startOfRender
      */
     @Override
-    public boolean isStartOfRender()
-    {
+    public boolean isStartOfRender() {
         return startOfRender;
     }
 
@@ -636,8 +577,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
      * @return
      */
     @Override
-    public @org.jspecify.annotations.NonNull J setStartOfRender(boolean startOfRender)
-    {
+    public @org.jspecify.annotations.NonNull J setStartOfRender(boolean startOfRender) {
         this.startOfRender = startOfRender;
         return (J) this;
     }

@@ -25,26 +25,23 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class BlockQuoteTest
-{
+public class BlockQuoteTest {
 
     BlockQuote bq = new BlockQuote();
     Paragraph p = new Paragraph("test");
 
-    public BlockQuoteTest()
-    {
-    }
+    public BlockQuoteTest() {}
 
     @Test
-    public void testBlockQuotes()
-    {
+    public void testBlockQuotes() {
         reset();
         System.out.println(bq.toString(true));
-        Assertions.assertEquals("<blockquote cite=\"cite\" id=\"id\">\n" + "\t<p id=\"id\">test</p>\n" + "</blockquote>", bq.toString(true));
+        Assertions.assertEquals(
+                "<blockquote cite=\"cite\" id=\"id\">\n" + "\t<p id=\"id\">test</p>\n" + "</blockquote>",
+                bq.toString(true));
     }
 
-    private void reset()
-    {
+    private void reset() {
         bq = new BlockQuote();
         bq.addAttribute(BlockQuoteAttributes.Cite, "cite");
         bq.setID("id");
@@ -53,12 +50,11 @@ public class BlockQuoteTest
     }
 
     @Test
-    public void testBlockQuotesTiny()
-    {
+    public void testBlockQuotesTiny() {
         reset();
         bq.setTiny(true);
         System.out.println(bq.toString(true));
-        Assertions.assertEquals("<blockquote cite=\"cite\" id=\"id\"><p id=\"id\">test</p></blockquote>", bq.toString(true));
+        Assertions.assertEquals(
+                "<blockquote cite=\"cite\" id=\"id\"><p id=\"id\">test</p></blockquote>", bq.toString(true));
     }
-
 }

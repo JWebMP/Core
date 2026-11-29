@@ -25,16 +25,12 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class STest
-{
+public class STest {
 
-    public STest()
-    {
-    }
+    public STest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Paragraph p = new Paragraph();
         S s = new S();
         p.setID("id");
@@ -43,5 +39,4 @@ public class STest
         System.out.println(p.toString(true));
         assertEquals("<p id=\"id\">\n" + "	<s id=\"s\"></s>\n" + "</p>", p.toString(true));
     }
-
 }

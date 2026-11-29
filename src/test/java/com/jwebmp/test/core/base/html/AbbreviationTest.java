@@ -23,16 +23,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author MMagon
  */
-public class AbbreviationTest
-{
+public class AbbreviationTest {
 
-    public AbbreviationTest()
-    {
-    }
+    public AbbreviationTest() {}
 
     @Test
-    public void testRender()
-    {
+    public void testRender() {
         Abbreviation abb = new Abbreviation();
         abb.setID("ID");
         abb.setText("A.B.C.");
@@ -40,5 +36,4 @@ public class AbbreviationTest
         String expected = "<abbr id=\"ID\">A.B.C.</abbr>";
         Assertions.assertEquals(expected, abb.toString(true));
     }
-
 }

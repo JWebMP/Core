@@ -35,61 +35,60 @@ import java.lang.annotation.*;
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface CSSDetail
-{
-	/**
-	 * The CSS Version this field applies to. Default 2.1
-	 *
-	 * @return
-	 */
-	CSSVersions cssVersion() default CSSVersions.CSS21;
+public @interface CSSDetail {
+    /**
+     * The CSS Version this field applies to. Default 2.1
+     *
+     * @return
+     */
+    CSSVersions cssVersion() default CSSVersions.CSS21;
 
-	/**
-	 * The name of this CSS class
-	 *
-	 * @return
-	 */
-	String cssName() default "";
+    /**
+     * The name of this CSS class
+     *
+     * @return
+     */
+    String cssName() default "";
 
-	/**
-	 * The JSon name
-	 *
-	 * @return
-	 */
-	String jsonName() default "";
+    /**
+     * The JSon name
+     *
+     * @return
+     */
+    String jsonName() default "";
 
-	/**
-	 * The JavaScript name
-	 *
-	 * @return
-	 */
-	String jsName() default "";
+    /**
+     * The JavaScript name
+     *
+     * @return
+     */
+    String jsName() default "";
 
-	/**
-	 * Tooltip if any
-	 *
-	 * @return
-	 */
-	String tooltip() default "";
+    /**
+     * Tooltip if any
+     *
+     * @return
+     */
+    String tooltip() default "";
 
-	/**
-	 * What to do display when falling back
-	 *
-	 * @return
-	 */
-	String fallback() default "";
+    /**
+     * What to do display when falling back
+     *
+     * @return
+     */
+    String fallback() default "";
 
-	/**
-	 * Referenced Field Name
-	 *
-	 * @return
-	 */
-	String field() default "";
+    /**
+     * Referenced Field Name
+     *
+     * @return
+     */
+    String field() default "";
 
-	/**
-	 * Whether or not this tag is flagged as important
-	 *
-	 * @return
-	 */
-	boolean isImportant() default false;
+    /**
+     * Whether or not this tag is flagged as important
+     *
+     * @return
+     */
+    boolean isImportant() default false;
 }

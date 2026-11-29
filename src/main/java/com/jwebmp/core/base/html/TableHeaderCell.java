@@ -67,107 +67,94 @@ import jakarta.validation.constraints.NotNull;
  * @since 2012/10/01
  */
 public class TableHeaderCell<J extends TableHeaderCell<J>>
-		extends Component<GlobalChildren, TableCellAttributes, GlobalFeatures, GlobalEvents, J>
-		implements TableRowChildren,TableHeaderGroupChildren
-{
+        extends Component<GlobalChildren, TableCellAttributes, GlobalFeatures, GlobalEvents, J>
+        implements TableRowChildren, TableHeaderGroupChildren {
 
-	/**
-	 * Constructs a normal table cell
-	 */
-	public TableHeaderCell()
-	{
-		this((GlobalChildren) null);
-	}
+    /**
+     * Constructs a normal table cell
+     */
+    public TableHeaderCell() {
+        this((GlobalChildren) null);
+    }
 
-	/**
-	 * Constructs a table cell with the given child.
-	 *
-	 * @param dataDisplay
-	 * 		The component that is a child
-	 */
-	public TableHeaderCell(GlobalChildren dataDisplay)
-	{
-		super(ComponentTypes.TableCell);
-		if (dataDisplay != null)
-		{
-			add(dataDisplay);
-		}
-		setTag("th");
-	}
+    /**
+     * Constructs a table cell with the given child.
+     *
+     * @param dataDisplay
+     * 		The component that is a child
+     */
+    public TableHeaderCell(GlobalChildren dataDisplay) {
+        super(ComponentTypes.TableCell);
+        if (dataDisplay != null) {
+            add(dataDisplay);
+        }
+        setTag("th");
+    }
 
-	/**
-	 * A paragraph as a child. Good for testing or Render on Load
-	 *
-	 * @param dataDisplay
-	 */
-	public TableHeaderCell(String dataDisplay)
-	{
-		this(new Paragraph<>(dataDisplay)
-				     .setTextOnly(true));
-	}
+    /**
+     * A paragraph as a child. Good for testing or Render on Load
+     *
+     * @param dataDisplay
+     */
+    public TableHeaderCell(String dataDisplay) {
+        this(new Paragraph<>(dataDisplay).setTextOnly(true));
+    }
 
-	/**
-	 * Returns this table cell column span
-	 *
-	 * @return Integer of Column Span
-	 */
-	public int getColumnSpan()
-	{
-		String s = getAttribute(TableCellAttributes.ColSpan);
-		if (s == null || s.isEmpty())
-		{
-			s = "0";
-		}
-		return Integer.parseInt(s);
-	}
+    /**
+     * Returns this table cell column span
+     *
+     * @return Integer of Column Span
+     */
+    public int getColumnSpan() {
+        String s = getAttribute(TableCellAttributes.ColSpan);
+        if (s == null || s.isEmpty()) {
+            s = "0";
+        }
+        return Integer.parseInt(s);
+    }
 
-	/**
-	 * @param columnSpan
-	 * 		Sets this table cells column span
-	 */
-	@SuppressWarnings("unchecked")
-	public @org.jspecify.annotations.NonNull J setColumnSpan(int columnSpan)
-	{
-		addAttribute(TableCellAttributes.ColSpan, columnSpan);
-		return (J) this;
-	}
+    /**
+     * @param columnSpan
+     * 		Sets this table cells column span
+     */
+    @SuppressWarnings("unchecked")
+    public @org.jspecify.annotations.NonNull J setColumnSpan(int columnSpan) {
+        addAttribute(TableCellAttributes.ColSpan, columnSpan);
+        return (J) this;
+    }
 
-	/**
-	 * Gets this table cells row span
-	 *
-	 * @return Integer of Row Span
-	 */
-	public int getRowSpan()
-	{
-		return Integer.parseInt(getAttribute(TableCellAttributes.RowSpan));
-	}
+    /**
+     * Gets this table cells row span
+     *
+     * @return Integer of Row Span
+     */
+    public int getRowSpan() {
+        return Integer.parseInt(getAttribute(TableCellAttributes.RowSpan));
+    }
 
-	/**
-	 * Sets this objects row span
-	 *
-	 * @param rowSpan
-	 * 		Integer that is row span
-	 */
-	@SuppressWarnings("unchecked")
-	public @org.jspecify.annotations.NonNull J setRowSpan(int rowSpan)
-	{
-		addAttribute(TableCellAttributes.RowSpan, Integer.toString(rowSpan));
-		return (J) this;
-	}
+    /**
+     * Sets this objects row span
+     *
+     * @param rowSpan
+     * 		Integer that is row span
+     */
+    @SuppressWarnings("unchecked")
+    public @org.jspecify.annotations.NonNull J setRowSpan(int rowSpan) {
+        addAttribute(TableCellAttributes.RowSpan, Integer.toString(rowSpan));
+        return (J) this;
+    }
 
-	@Override
-	@SuppressWarnings("unchecked")
-	public J add(@NotNull String textToAdd)
-	{
-		setText(textToAdd);
-		return (J) this;
-	}
+    @Override
+    @SuppressWarnings("unchecked")
+    public J add(@NotNull String textToAdd) {
+        setText(textToAdd);
+        return (J) this;
+    }
 
-	@Override
-	@SuppressWarnings("unchecked")
-	public J add(String textToAdd, boolean inline)
-	{
-		setText(textToAdd);
-		return (J) this;
-	}
+    @Override
+    @SuppressWarnings("unchecked")
+    public J add(String textToAdd, boolean inline) {
+        setText(textToAdd);
+        return (J) this;
+    }
 }

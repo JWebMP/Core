@@ -66,13 +66,11 @@ import jakarta.validation.constraints.NotNull;
 @SuppressWarnings("MissingClassJavaDoc")
 public class TableCell<J extends TableCell<J>>
         extends Component<GlobalChildren, TableCellAttributes, GlobalFeatures, GlobalEvents, J>
-        implements TableRowChildren
-{
+        implements TableRowChildren {
     /**
      * Constructs a normal table cell
      */
-    public TableCell()
-    {
+    public TableCell() {
         this((GlobalChildren) null);
     }
 
@@ -81,11 +79,9 @@ public class TableCell<J extends TableCell<J>>
      *
      * @param dataDisplay The component that is a child
      */
-    public TableCell(GlobalChildren dataDisplay)
-    {
+    public TableCell(GlobalChildren dataDisplay) {
         super(ComponentTypes.TableCell);
-        if (dataDisplay != null)
-        {
+        if (dataDisplay != null) {
             add(dataDisplay);
         }
     }
@@ -95,8 +91,7 @@ public class TableCell<J extends TableCell<J>>
      *
      * @param dataDisplay The display for the table cell
      */
-    public TableCell(String dataDisplay)
-    {
+    public TableCell(String dataDisplay) {
         this((GlobalChildren) null);
         setText(dataDisplay);
     }
@@ -106,11 +101,9 @@ public class TableCell<J extends TableCell<J>>
      *
      * @return Integer of Column Span
      */
-    public int getColumnSpan()
-    {
+    public int getColumnSpan() {
         String s = getAttribute(TableCellAttributes.ColSpan);
-        if (Strings.isNullOrEmpty(s))
-        {
+        if (Strings.isNullOrEmpty(s)) {
             s = "0";
         }
         return Integer.parseInt(s);
@@ -121,8 +114,7 @@ public class TableCell<J extends TableCell<J>>
      */
     @NotNull
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setColumnSpan(int columnSpan)
-    {
+    public @org.jspecify.annotations.NonNull J setColumnSpan(int columnSpan) {
         addAttribute(TableCellAttributes.ColSpan, columnSpan);
         return (J) this;
     }
@@ -132,8 +124,7 @@ public class TableCell<J extends TableCell<J>>
      *
      * @return Integer of Row Span
      */
-    public int getRowSpan()
-    {
+    public int getRowSpan() {
         return Integer.parseInt(getAttribute(TableCellAttributes.RowSpan));
     }
 
@@ -144,15 +135,13 @@ public class TableCell<J extends TableCell<J>>
      */
     @NotNull
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setRowSpan(int rowSpan)
-    {
+    public @org.jspecify.annotations.NonNull J setRowSpan(int rowSpan) {
         addAttribute(TableCellAttributes.RowSpan, Integer.toString(rowSpan));
         return (J) this;
     }
 
     @Override
-    public J bind(String variableName)
-    {
+    public J bind(String variableName) {
         setText("{{" + variableName + "}}");
         return (J) this;
     }

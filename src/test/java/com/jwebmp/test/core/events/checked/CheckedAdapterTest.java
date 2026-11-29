@@ -10,43 +10,29 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class CheckedAdapterTest
-        extends BaseTestClass
-{
+public class CheckedAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        CheckedAdapter aa = new CheckedAdapter(test)
-        {
+        CheckedAdapter aa = new CheckedAdapter(test) {
             @Override
-            public void onChecked(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onChecked(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
 
     @Test
-    public void testDirective()
-    {
+    public void testDirective() {
         Div test = new DivSimple<>();
         test.setID("test");
 
-        CheckedAdapter aa = new CheckedAdapter(test)
-        {
+        CheckedAdapter aa = new CheckedAdapter(test) {
             @Override
-            public void onChecked(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onChecked(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
         System.out.println(test.toString(0));
-
     }
 }

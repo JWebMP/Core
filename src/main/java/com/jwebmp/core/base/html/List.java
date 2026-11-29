@@ -54,55 +54,55 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @param <J>
  * @author GedMarc
  */
-public class List<C extends ListChildren, A extends Enum<?> & AttributeDefinitions, E extends GlobalEvents, J extends List<C,A, E, J>>
-		extends Component<C, A, GlobalFeatures, E, J>
-		implements ListChildren, DisplayObjectType, ListItemChildren
-{
-	/**
-	 * Constructs an unordered list
-	 */
-	public List()
-	{
-		this(false);
-	}
-	
-	/**
-	 * Specifies if the list is ordered or unordered
-	 *
-	 * @param orderedList
-	 */
-	public List(boolean orderedList)
-	{
-		super(orderedList ? "ol" : "ul", orderedList ? ComponentTypes.OrderedList : ComponentTypes.UnorderedList, false);
-	}
-	
-	/**
-	 * Adds a list item to this list
-	 *
-	 * @param textToAdd
-	 * @return
-	 */
-	public ListItem<?> addItem(String textToAdd)
-	{
-		ListItem<?> li = new ListItem<>(textToAdd);
-		add((C)li);
-		return li;
-	}
-	
-	/**
-	 * Returns a list of the specified text
-	 *
-	 * @param textToAdd
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	public List<?,?, ?, ?> addList(String textToAdd)
-	{
-		ListItem<?> lit = new ListItem<>(textToAdd);
-		List<?,?,?,?> li = new List<>(false);
-		lit.add(li);
-		add((C)lit);
-		return li;
-	}
-	
+public class List<
+                C extends ListChildren,
+                A extends Enum<?> & AttributeDefinitions,
+                E extends GlobalEvents,
+                J extends List<C, A, E, J>>
+        extends Component<C, A, GlobalFeatures, E, J> implements ListChildren, DisplayObjectType, ListItemChildren {
+    /**
+     * Constructs an unordered list
+     */
+    public List() {
+        this(false);
+    }
+
+    /**
+     * Specifies if the list is ordered or unordered
+     *
+     * @param orderedList
+     */
+    public List(boolean orderedList) {
+        super(
+                orderedList ? "ol" : "ul",
+                orderedList ? ComponentTypes.OrderedList : ComponentTypes.UnorderedList,
+                false);
+    }
+
+    /**
+     * Adds a list item to this list
+     *
+     * @param textToAdd
+     * @return
+     */
+    public ListItem<?> addItem(String textToAdd) {
+        ListItem<?> li = new ListItem<>(textToAdd);
+        add((C) li);
+        return li;
+    }
+
+    /**
+     * Returns a list of the specified text
+     *
+     * @param textToAdd
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    public List<?, ?, ?, ?> addList(String textToAdd) {
+        ListItem<?> lit = new ListItem<>(textToAdd);
+        List<?, ?, ?, ?> li = new List<>(false);
+        lit.add(li);
+        add((C) lit);
+        return li;
+    }
 }

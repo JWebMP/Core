@@ -61,105 +61,93 @@ import java.util.Objects;
  * @version 1.0
  * @since 2014/10/26
  */
-public class DocumentType<J extends DocumentType<J>>
-		extends ComponentHTMLBase<GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineForRawText
-{
+public class DocumentType<J extends DocumentType<J>> extends ComponentHTMLBase<GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineForRawText {
 
+    private final HTMLVersions clientHtmlVersion;
 
-	private final HTMLVersions clientHtmlVersion;
+    /**
+     * Constructs a new document type for the HTML Component
+     *
+     * @param clientHtmlVersion
+     * 		The browser HTML version to render for, usually the clients. This gets set by the JWebSwing Servlet.
+     */
+    public DocumentType(HTMLVersions clientHtmlVersion) {
+        super(ComponentTypes.Feature);
+        this.clientHtmlVersion = clientHtmlVersion;
+    }
 
-	/**
-	 * Constructs a new document type for the HTML Component
-	 *
-	 * @param clientHtmlVersion
-	 * 		The browser HTML version to render for, usually the clients. This gets set by the JWebSwing Servlet.
-	 */
-	public DocumentType(HTMLVersions clientHtmlVersion)
-	{
-		super(ComponentTypes.Feature);
-		this.clientHtmlVersion = clientHtmlVersion;
-	}
+    /**
+     * Method for the attribute handling, Empty in the HTML base
+     *
+     * @param sb
+     * 		The string builder to append attributes to
+     *
+     * @return A complete string for the attribute
+     */
+    @Override
+    protected @NotNull StringBuilder renderAttributes(StringBuilder sb) {
+        return new StringBuilder();
+    }
 
-	/**
-	 * Method for the attribute handling, Empty in the HTML base
-	 *
-	 * @param sb
-	 * 		The string builder to append attributes to
-	 *
-	 * @return A complete string for the attribute
-	 */
-	@Override
-	protected @NotNull StringBuilder renderAttributes(StringBuilder sb)
-	{
-		return new StringBuilder();
-	}
-	
-	@Override
-	protected StringBuilder renderOptions(StringBuilder sb)
-	{
-		return sb;
-	}
-	
-	/**
-	 * Renders the DTD Clause
-	 *
-	 * @param outputHtml
-	 *
-	 * @return
-	 */
-	@Override
-	@NotNull
-	public String toString(boolean outputHtml)
-	{
-		return toString();
-	}
+    @Override
+    protected StringBuilder renderOptions(StringBuilder sb) {
+        return sb;
+    }
 
-	/**
-	 * Renders the DTD clause
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		return (clientHtmlVersion.getDtd());
-	}
+    /**
+     * Renders the DTD Clause
+     *
+     * @param outputHtml
+     *
+     * @return
+     */
+    @Override
+    @NotNull
+    public String toString(boolean outputHtml) {
+        return toString();
+    }
 
-	/**
-	 * Renders the DTD Clause
-	 *
-	 * @param tabCount
-	 *
-	 * @return
-	 */
-	@Override
-	@NotNull
-	public String toString(Integer tabCount)
-	{
-		return toString();
-	}
+    /**
+     * Renders the DTD clause
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        return (clientHtmlVersion.getDtd());
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return Objects.hashCode(this);
-	}
+    /**
+     * Renders the DTD Clause
+     *
+     * @param tabCount
+     *
+     * @return
+     */
+    @Override
+    @NotNull
+    public String toString(Integer tabCount) {
+        return toString();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(this);
+    }
 
-	/**
-	 * Returns the connected client browser version
-	 * <p>
-	 *
-	 * @return The HTML version that the client browser is running
-	 */
-	public HTMLVersions getClientHtmlVersion()
-	{
-		return clientHtmlVersion;
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
+
+    /**
+     * Returns the connected client browser version
+     * <p>
+     *
+     * @return The HTML version that the client browser is running
+     */
+    public HTMLVersions getClientHtmlVersion() {
+        return clientHtmlVersion;
+    }
 }

@@ -36,63 +36,54 @@ import com.guicedee.modules.services.jsonrepresentation.json.StaticStrings;
  *
  * @author GedMarc
  */
-public enum FontVariants
-		implements CSSEnumeration<FontVariants>
-{
-	/**
-	 * The browser displays a normal font. This is default
-	 */
-	Normal,
-	/**
-	 * The browser displays a small-caps font
-	 */
-	Small_Caps,
-	/**
-	 * Sets this property to its default value
-	 * <p>
-	 * see http://www.w3schools.com/cssref/css_initial.asp
-	 */
-	Initial,
-	/**
-	 * Inherits this property from its parent element.
-	 * <p>
-	 * see http://www.w3schools.com/cssref/css_inherit.asp
-	 */
-	Inherit,
-	/**
-	 * Sets this field as not set
-	 */
-	Unset;
+public enum FontVariants implements CSSEnumeration<FontVariants> {
+    /**
+     * The browser displays a normal font. This is default
+     */
+    Normal,
+    /**
+     * The browser displays a small-caps font
+     */
+    Small_Caps,
+    /**
+     * Sets this property to its default value
+     * <p>
+     * see http://www.w3schools.com/cssref/css_initial.asp
+     */
+    Initial,
+    /**
+     * Inherits this property from its parent element.
+     * <p>
+     * see http://www.w3schools.com/cssref/css_inherit.asp
+     */
+    Inherit,
+    /**
+     * Sets this field as not set
+     */
+    Unset;
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, StaticStrings.CHAR_DASH);
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, StaticStrings.CHAR_DASH);
+    }
 
-	@Override
-	public String getJavascriptSyntax()
-	{
-		return "style.fontVariant";
-	}
+    @Override
+    public String getJavascriptSyntax() {
+        return "style.fontVariant";
+    }
 
-	@Override
-	public CSSVersions getCSSVersion()
-	{
-		return CSSVersions.CSS1;
-	}
+    @Override
+    public CSSVersions getCSSVersion() {
+        return CSSVersions.CSS1;
+    }
 
-	@Override
-	public String getValue()
-	{
-		return name();
-	}
+    @Override
+    public String getValue() {
+        return name();
+    }
 
-	@Override
-	public FontVariants getDefault()
-	{
-		return Unset;
-	}
-
+    @Override
+    public FontVariants getDefault() {
+        return Unset;
+    }
 }

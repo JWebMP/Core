@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.stop;
 
-
 import com.guicedee.client.*;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,34 +37,26 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class StopAdapter<J extends StopAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class StopAdapter<J extends StopAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public StopAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public StopAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.stop, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onStop(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             StopAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -80,18 +71,15 @@ public abstract class StopAdapter<J extends StopAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
-        Set<IOnStopService> services = IGuiceContext.instance()
-                                                    .getLoader(IOnStopService.class, ServiceLoader.load(IOnStopService.class));
+    private void onCall() {
+        Set<IOnStopService> services =
+                IGuiceContext.instance().getLoader(IOnStopService.class, ServiceLoader.load(IOnStopService.class));
         services.forEach(service -> service.onCall(this));
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -101,11 +89,9 @@ public abstract class StopAdapter<J extends StopAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnStopService> services = IGuiceContext
-                .instance()
-                .getLoader(IOnStopService.class, ServiceLoader.load(IOnStopService.class));
+    private void onCreate() {
+        Set<IOnStopService> services =
+                IGuiceContext.instance().getLoader(IOnStopService.class, ServiceLoader.load(IOnStopService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

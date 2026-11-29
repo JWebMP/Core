@@ -24,25 +24,20 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class StyleTest
-{
+public class StyleTest {
 
-    public StyleTest()
-    {
-    }
+    public StyleTest() {}
 
     /**
      * Test of getCSS method, of class Style.
      */
     @Test
     @Disabled
-    public void testGetCSS()
-    {
+    public void testGetCSS() {
         System.out.println("getCSS");
-        Style<?,?> s = new Style<>();
+        Style<?, ?> s = new Style<>();
         s.setCSS(".class");
         System.out.println(s.toString(true));
         Assertions.assertEquals("" + "<style type=\"text/css\">.class</style>", s.toString(true));
     }
-
 }

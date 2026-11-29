@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.mousedown;
 
-
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
 import com.jwebmp.core.base.ajax.AjaxResponse;
@@ -37,27 +36,21 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class MouseDownAdapter<J extends MouseDownAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class MouseDownAdapter<J extends MouseDownAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public MouseDownAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public MouseDownAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.mouseDown, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
         return onMouseDown(call, response).invoke(_ -> onCall());
-
     }
 
     /**
@@ -72,18 +65,15 @@ public abstract class MouseDownAdapter<J extends MouseDownAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnMouseDownService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                             .getLoader(IOnMouseDownService.class, ServiceLoader.load(IOnMouseDownService.class));
+                .getLoader(IOnMouseDownService.class, ServiceLoader.load(IOnMouseDownService.class));
         services.forEach(service -> service.onCall(this));
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -93,10 +83,9 @@ public abstract class MouseDownAdapter<J extends MouseDownAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
+    private void onCreate() {
         Set<IOnMouseDownService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                             .getLoader(IOnMouseDownService.class, ServiceLoader.load(IOnMouseDownService.class));
+                .getLoader(IOnMouseDownService.class, ServiceLoader.load(IOnMouseDownService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

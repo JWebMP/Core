@@ -27,25 +27,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class DragStartAdapterTest
-        extends BaseTestClass
-{
+public class DragStartAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        DragStartAdapter aa = new DragStartAdapter(test)
-        {
+        DragStartAdapter aa = new DragStartAdapter(test) {
             @Override
-            public void onDragStart(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onDragStart(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
-
 }

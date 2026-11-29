@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.dragstart;
 
-
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
 import com.jwebmp.core.base.ajax.AjaxResponse;
@@ -37,34 +36,26 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class DragStartAdapter<J extends DragStartAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class DragStartAdapter<J extends DragStartAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public DragStartAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public DragStartAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.dragStart, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onDragStart(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -79,18 +70,15 @@ public abstract class DragStartAdapter<J extends DragStartAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnDragStartService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                             .getLoader(IOnDragStartService.class, ServiceLoader.load(IOnDragStartService.class));
+                .getLoader(IOnDragStartService.class, ServiceLoader.load(IOnDragStartService.class));
         services.forEach(service -> service.onCall(this));
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -100,10 +88,9 @@ public abstract class DragStartAdapter<J extends DragStartAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
+    private void onCreate() {
         Set<IOnDragStartService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                             .getLoader(IOnDragStartService.class, ServiceLoader.load(IOnDragStartService.class));
+                .getLoader(IOnDragStartService.class, ServiceLoader.load(IOnDragStartService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

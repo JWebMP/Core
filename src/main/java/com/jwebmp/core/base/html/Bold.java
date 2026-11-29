@@ -49,27 +49,23 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  *
  * @author GedMarc
  */
-public class Bold<J extends Bold<J>>
-		extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements ParagraphChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText, NoIDTag
-{
-	/**
-	 * Constructs a bold section of text
-	 */
-	public Bold()
-	{
-		this("");
-		setTiny(true);
-	}
+public class Bold<J extends Bold<J>> extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements ParagraphChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText, NoIDTag {
+    /**
+     * Constructs a bold section of text
+     */
+    public Bold() {
+        this("");
+        setTiny(true);
+    }
 
-	/**
-	 * Specifies the text as bold
-	 *
-	 * @param text
-	 */
-	public Bold(String text)
-	{
-		super(ComponentTypes.Bold);
-		setText(text);
-	}
+    /**
+     * Specifies the text as bold
+     *
+     * @param text
+     */
+    public Bold(String text) {
+        super(ComponentTypes.Bold);
+        setText(text);
+    }
 }

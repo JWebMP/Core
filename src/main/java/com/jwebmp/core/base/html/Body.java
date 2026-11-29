@@ -86,7 +86,6 @@ public class Body<F extends BodyFeatures, J extends Body<F, J>>
             setPage(page);
         }
         setID("body");
-
     }
 
     @SuppressWarnings("unchecked")

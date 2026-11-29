@@ -25,7 +25,4 @@ package com.jwebmp.core.htmlbuilder.css;
  * @since Forever
  */
 @CSS()
-public class CSSHolder
-{
-
-}
+public class CSSHolder {}

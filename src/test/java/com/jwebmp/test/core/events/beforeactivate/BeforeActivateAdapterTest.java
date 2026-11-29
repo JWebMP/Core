@@ -10,25 +10,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class BeforeActivateAdapterTest
-        extends BaseTestClass
-{
+public class BeforeActivateAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        BeforeActivateAdapter aa = new BeforeActivateAdapter(test)
-        {
+        BeforeActivateAdapter aa = new BeforeActivateAdapter(test) {
             @Override
-            public void onBeforeActivate(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onBeforeActivate(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
-
 }

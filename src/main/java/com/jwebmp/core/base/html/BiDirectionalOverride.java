@@ -49,28 +49,25 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class BiDirectionalOverride<J extends BiDirectionalOverride<J>>
-		extends Component<BiDirectionalOverrideChildren, BiDirectionalOverrideAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText, NoIDTag
-{
+        extends Component<
+                BiDirectionalOverrideChildren, BiDirectionalOverrideAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText, NoIDTag {
 
+    /**
+     * Constructs a bold section of text
+     */
+    public BiDirectionalOverride() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a bold section of text
-	 */
-	public BiDirectionalOverride()
-	{
-		this(null);
-	}
-
-	/**
-	 * Specifies the text as bold
-	 * <p>
-	 *
-	 * @param text
-	 */
-	public BiDirectionalOverride(String text)
-	{
-		super(ComponentTypes.BiDirectionalOverride.getComponentTag(), ComponentTypes.BiDirectionalOverride);
-		setText(text);
-	}
+    /**
+     * Specifies the text as bold
+     * <p>
+     *
+     * @param text
+     */
+    public BiDirectionalOverride(String text) {
+        super(ComponentTypes.BiDirectionalOverride.getComponentTag(), ComponentTypes.BiDirectionalOverride);
+        setText(text);
+    }
 }

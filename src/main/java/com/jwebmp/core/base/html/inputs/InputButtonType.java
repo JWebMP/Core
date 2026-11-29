@@ -25,28 +25,22 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  *
  * @author GedMarc
  */
-public class InputButtonType<J extends InputButtonType<J>>
-		extends Input<InputButtonTypeAttributes, J>
-{
+public class InputButtonType<J extends InputButtonType<J>> extends Input<InputButtonTypeAttributes, J> {
 
+    /**
+     * Constructs a new instance of a button type
+     */
+    public InputButtonType() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new instance of a button type
-	 */
-	public InputButtonType()
-	{
-		this(null);
-	}
-
-	/**
-	 * Constructs a new button with the given text
-	 *
-	 * @param text
-	 */
-	public InputButtonType(String text)
-	{
-		super(InputTypes.Button);
-		addAttribute(InputButtonTypeAttributes.Value, text);
-	}
-
+    /**
+     * Constructs a new button with the given text
+     *
+     * @param text
+     */
+    public InputButtonType(String text) {
+        super(InputTypes.Button);
+        addAttribute(InputButtonTypeAttributes.Value, text);
+    }
 }

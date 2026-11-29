@@ -24,39 +24,32 @@ import java.util.Comparator;
  * @author GedMarc
  * @since 28 Apr 2016
  */
-public class EnumerationUtils
-{
-	public static final EnumerationNameSorter enumNameSorter = new EnumerationNameSorter();
+public class EnumerationUtils {
+    public static final EnumerationNameSorter enumNameSorter = new EnumerationNameSorter();
 
-	/**
-	 * Instance only construction
-	 */
-	private EnumerationUtils()
-	{
-		//No construction
-	}
+    /**
+     * Instance only construction
+     */
+    private EnumerationUtils() {
+        // No construction
+    }
 
-	/**
-	 * Returns a static instance of the sorter
-	 *
-	 * @return
-	 */
-	public static EnumerationNameSorter getEnumNameSorter()
-	{
-		return enumNameSorter;
-	}
+    /**
+     * Returns a static instance of the sorter
+     *
+     * @return
+     */
+    public static EnumerationNameSorter getEnumNameSorter() {
+        return enumNameSorter;
+    }
 
-	/**
-	 * A sorter for an enumeration name by name
-	 */
-	public static class EnumerationNameSorter
-			implements Comparator<Enum>
-	{
-		@Override
-		public int compare(Enum o1, Enum o2)
-		{
-			return o1.name()
-			         .compareTo(o2.name());
-		}
-	}
+    /**
+     * A sorter for an enumeration name by name
+     */
+    public static class EnumerationNameSorter implements Comparator<Enum> {
+        @Override
+        public int compare(Enum o1, Enum o2) {
+            return o1.name().compareTo(o2.name());
+        }
+    }
 }

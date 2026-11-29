@@ -57,32 +57,29 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  * @since 2014/12/20
  */
-public class Button<C extends GlobalChildren,
-		A extends Enum<?> & AttributeDefinitions,
-		F extends GlobalFeatures,
-		E extends GlobalEvents,
-		J extends Button<C, A, F, E, J>>
-		extends Component<C, A, F, E, J>
-		implements ListItemChildren, FormChildren, BodyChildren
-{
-	/**
-	 * Constructs a new button object with no text
-	 */
-	public Button()
-	{
-		this("");
-	}
-	
-	/**
-	 * Constructs a new button object with the given text
-	 * <p>
-	 *
-	 * @param text The text to show on the button
-	 */
-	public Button(String text)
-	{
-		super(ComponentTypes.Button);
-		addAttribute("type", "button");
-		setText(text);
-	}
+public class Button<
+                C extends GlobalChildren,
+                A extends Enum<?> & AttributeDefinitions,
+                F extends GlobalFeatures,
+                E extends GlobalEvents,
+                J extends Button<C, A, F, E, J>>
+        extends Component<C, A, F, E, J> implements ListItemChildren, FormChildren, BodyChildren {
+    /**
+     * Constructs a new button object with no text
+     */
+    public Button() {
+        this("");
+    }
+
+    /**
+     * Constructs a new button object with the given text
+     * <p>
+     *
+     * @param text The text to show on the button
+     */
+    public Button(String text) {
+        super(ComponentTypes.Button);
+        addAttribute("type", "button");
+        setText(text);
+    }
 }

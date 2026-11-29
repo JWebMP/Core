@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.drag;
 
-
 import com.guicedee.client.IGuiceContext;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,35 +37,26 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class DragAdapter<J extends DragAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class DragAdapter<J extends DragAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public DragAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public DragAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.drag, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onDrag(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             DragAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -81,19 +71,15 @@ public abstract class DragAdapter<J extends DragAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
-        Set<IOnDragService> services = IGuiceContext.instance()
-                                                    .getLoader(IOnDragService.class, ServiceLoader.load(IOnDragService.class));
+    private void onCall() {
+        Set<IOnDragService> services =
+                IGuiceContext.instance().getLoader(IOnDragService.class, ServiceLoader.load(IOnDragService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -103,12 +89,9 @@ public abstract class DragAdapter<J extends DragAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnDragService> services = IGuiceContext
-                .instance()
-                .getLoader(IOnDragService.class, ServiceLoader.load(IOnDragService.class));
+    private void onCreate() {
+        Set<IOnDragService> services =
+                IGuiceContext.instance().getLoader(IOnDragService.class, ServiceLoader.load(IOnDragService.class));
         services.forEach(service -> service.onCreate(this));
     }
-
 }

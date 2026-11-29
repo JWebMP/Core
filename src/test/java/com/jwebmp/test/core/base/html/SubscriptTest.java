@@ -23,20 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class SubscriptTest
-{
+public class SubscriptTest {
 
-    public SubscriptTest()
-    {
-    }
+    public SubscriptTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Subscript s = new Subscript("subs");
         s.setID("id");
         System.out.println(s.toString(true));
         Assertions.assertEquals("" + "<sub id=\"id\">subs</sub>", s.toString(true));
     }
-
 }

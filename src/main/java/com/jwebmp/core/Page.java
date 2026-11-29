@@ -63,16 +63,13 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 @SuppressWarnings({"unused"})
 @PageConfiguration
 @Log
-public class Page<J extends Page<J>>
-        extends Html<PageChildren, J>
-        implements IPage<J> {
+public class Page<J extends Page<J>> extends Html<PageChildren, J> implements IPage<J> {
     /**
      * The options available
      */
     private PageOptions<?> options;
 
     private ContentSecurityPolicy contentSecurityPolicy;
-
 
     /**
      * If this page has already gone through initialization
@@ -95,12 +92,9 @@ public class Page<J extends Page<J>>
      * @param base              Sets the base tag for the page. Convenience Parameter
      */
     public Page(Title<?> title, InternetExplorerCompatibilityMode compatibilityMode, Base<?> base) {
-        this.getOptions()
-                .setTitle(title);
-        this.getOptions()
-                .setCompatibilityMode(compatibilityMode);
-        this.getOptions()
-                .setBase(base);
+        this.getOptions().setTitle(title);
+        this.getOptions().setCompatibilityMode(compatibilityMode);
+        this.getOptions().setBase(base);
         setID("jwPage");
     }
 
@@ -144,7 +138,7 @@ public class Page<J extends Page<J>>
      * Initializes the page
      */
     public void initialize() {
-        //Interception Marker
+        // Interception Marker
     }
 
     public Body<?, ?> getBody() {
@@ -359,7 +353,6 @@ public class Page<J extends Page<J>>
         return new DocumentType<>(getBrowser().getHtmlVersion());
     }
 
-
     /**
      * Returns if the user agent string registered the device as mobile
      *
@@ -368,11 +361,11 @@ public class Page<J extends Page<J>>
      */
     @Override
     public boolean isMobileOrSmartTablet() {
-        Set<ReadableDeviceCategory.Category> mobiles = EnumSet.of(ReadableDeviceCategory.Category.SMARTPHONE,
+        Set<ReadableDeviceCategory.Category> mobiles = EnumSet.of(
+                ReadableDeviceCategory.Category.SMARTPHONE,
                 ReadableDeviceCategory.Category.SMART_TV,
                 ReadableDeviceCategory.Category.TABLET);
-        return mobiles.contains(getUserAgent().getDeviceCategory()
-                .getCategory());
+        return mobiles.contains(getUserAgent().getDeviceCategory().getCategory());
     }
 
     /**
@@ -426,7 +419,6 @@ public class Page<J extends Page<J>>
         return this;
     }
 
-
     /**
      * Initialize all children
      */
@@ -436,14 +428,12 @@ public class Page<J extends Page<J>>
             configurePageHeader();
             addVariablesScriptToPage();
 
-            if (!getHead().getChildren()
-                    .isEmpty()) {
+            if (!getHead().getChildren().isEmpty()) {
                 add(0, getHead());
-                //getHead().toString(0);
+                // getHead().toString(0);
             }
             // getBody().toString(0);
-            if (!getBody().getChildren()
-                    .isEmpty()) {
+            if (!getBody().getChildren().isEmpty()) {
                 add(getBody());
             }
             configurePage();
@@ -469,8 +459,7 @@ public class Page<J extends Page<J>>
      * @return if the body is empty
      */
     private boolean isBodyEmpty() {
-        return getBody().getChildren()
-                .isEmpty();
+        return getBody().getChildren().isEmpty();
     }
 
     /**
@@ -479,8 +468,7 @@ public class Page<J extends Page<J>>
      * @return if the head is empty
      */
     private boolean isHeadEmpty() {
-        return getHead().getChildren()
-                .isEmpty();
+        return getHead().getChildren().isEmpty();
     }
 
     /**
@@ -488,13 +476,15 @@ public class Page<J extends Page<J>>
      */
     private void configurePage() {
         @SuppressWarnings("rawtypes")
-        Set<IPageConfigurator> sortedConfigurators = IGuiceContext.loaderToSetNoInjection(ServiceLoader.load(IPageConfigurator.class));
-        //new LinkedHashSet<>(IGuiceContext.get(IPageConfiguratorsKey));
+        Set<IPageConfigurator> sortedConfigurators =
+                IGuiceContext.loaderToSetNoInjection(ServiceLoader.load(IPageConfigurator.class));
+        // new LinkedHashSet<>(IGuiceContext.get(IPageConfiguratorsKey));
         sortedConfigurators.removeIf(a -> !a.enabled());
         for (IPageConfigurator<?> sortedConfigurator : sortedConfigurators) {
-            Page.log.log(Level.FINEST, "Loading IPageConfigurator - " +
-                    sortedConfigurator.getClass()
-                            .getSimpleName());
+            Page.log.log(
+                    Level.FINEST,
+                    "Loading IPageConfigurator - "
+                            + sortedConfigurator.getClass().getSimpleName());
             sortedConfigurator.configure(this);
         }
     }
@@ -503,55 +493,35 @@ public class Page<J extends Page<J>>
      * Builds up the Header Tag
      */
     private void configurePageHeader() {
-        if (this.getOptions()
-                .getTitle() != null) {
-            getHead().add(this.getOptions()
-                    .getTitle());
+        if (this.getOptions().getTitle() != null) {
+            getHead().add(this.getOptions().getTitle());
         }
-        if (this.getOptions()
-                .getBase() != null) {
-            getHead().add(this.getOptions()
-                    .getBase());
+        if (this.getOptions().getBase() != null) {
+            getHead().add(this.getOptions().getBase());
         }
-        if (this.getOptions()
-                .getHttpEquivMeta() != null) {
-            getHead().add(this.getOptions()
-                    .getHttpEquivMeta());
+        if (this.getOptions().getHttpEquivMeta() != null) {
+            getHead().add(this.getOptions().getHttpEquivMeta());
         }
-        if (this.getOptions()
-                .getCacheControl() != null) {
-            getHead().add(this.getOptions()
-                    .getCacheControl());
+        if (this.getOptions().getCacheControl() != null) {
+            getHead().add(this.getOptions().getCacheControl());
         }
-        if (this.getOptions()
-                .getAuthor() != null) {
-            getHead().add(this.getOptions()
-                    .getAuthor());
+        if (this.getOptions().getAuthor() != null) {
+            getHead().add(this.getOptions().getAuthor());
         }
-        if (this.getOptions()
-                .getApplicationName() != null) {
-            getHead().add(this.getOptions()
-                    .getApplicationName());
+        if (this.getOptions().getApplicationName() != null) {
+            getHead().add(this.getOptions().getApplicationName());
         }
-        if (this.getOptions()
-                .getGenerator() != null) {
-            getHead().add(this.getOptions()
-                    .getGenerator());
+        if (this.getOptions().getGenerator() != null) {
+            getHead().add(this.getOptions().getGenerator());
         }
-        if (this.getOptions()
-                .getDescription() != null) {
-            getHead().add(this.getOptions()
-                    .getDescription());
+        if (this.getOptions().getDescription() != null) {
+            getHead().add(this.getOptions().getDescription());
         }
-        if (this.getOptions()
-                .getKeywords() != null) {
-            getHead().add(this.getOptions()
-                    .getKeywords());
+        if (this.getOptions().getKeywords() != null) {
+            getHead().add(this.getOptions().getKeywords());
         }
-        if (this.getOptions()
-                .getFavIconLink() != null) {
-            getHead().add(this.getOptions()
-                    .getFavIconLink());
+        if (this.getOptions().getFavIconLink() != null) {
+            getHead().add(this.getOptions().getFavIconLink());
         }
     }
 
@@ -573,9 +543,7 @@ public class Page<J extends Page<J>>
         StringBuilder variablesScriptBuilder = new StringBuilder();
         for (Object o : getBody().getVariablesAll()) {
             String var = (String) o;
-            variablesScriptBuilder.append("var ")
-                    .append(var)
-                    .append(STRING_SEMICOLON);
+            variablesScriptBuilder.append("var ").append(var).append(STRING_SEMICOLON);
         }
         if (!variablesScriptBuilder.isEmpty()) {
             Script<?, ?> variablesScript = new Script<>();
@@ -583,8 +551,7 @@ public class Page<J extends Page<J>>
             variablesScript.setNewLineForRawText(true);
             variablesScript.addAttribute(ScriptAttributes.Type, StaticStrings.HTML_HEADER_JAVASCRIPT);
             variablesScript.setText(variablesScriptBuilder.toString());
-            if (!getHead().getChildren()
-                    .contains(variablesScript)) {
+            if (!getHead().getChildren().contains(variablesScript)) {
                 getHead().add(variablesScript);
             }
         }
@@ -599,5 +566,4 @@ public class Page<J extends Page<J>>
         this.contentSecurityPolicy = contentSecurityPolicy;
         return (J) this;
     }
-
 }

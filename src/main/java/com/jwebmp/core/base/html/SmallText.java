@@ -47,28 +47,24 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class SmallText<J extends SmallText<J>>
-		extends Component<IComponentHierarchyBase<?,?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements ParagraphChildren, PhraseChildren
-{
+        extends Component<IComponentHierarchyBase<?, ?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements ParagraphChildren, PhraseChildren {
 
+    /**
+     * Construct a new instance of the small text
+     */
+    public SmallText() {
+        this(null);
+    }
 
-	/**
-	 * Construct a new instance of the small text
-	 */
-	public SmallText()
-	{
-		this(null);
-	}
-
-	/**
-	 * Specifies some small text
-	 *
-	 * @param text
-	 * 		The raw text for the small text
-	 */
-	public SmallText(String text)
-	{
-		super(ComponentTypes.SmallText);
-		setText(text);
-	}
+    /**
+     * Specifies some small text
+     *
+     * @param text
+     * 		The raw text for the small text
+     */
+    public SmallText(String text) {
+        super(ComponentTypes.SmallText);
+        setText(text);
+    }
 }

@@ -37,88 +37,75 @@ import static com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL;
  * @author GedMarc
  * @since 25 Jan 2017
  */
-@JsonAutoDetect(fieldVisibility = PUBLIC_ONLY,
-		getterVisibility = NONE,
-		setterVisibility = NONE)
+@JsonAutoDetect(fieldVisibility = PUBLIC_ONLY, getterVisibility = NONE, setterVisibility = NONE)
 @JsonInclude(NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 @Log
-public class RegularExpressionsDTO
-		extends JavaScriptPart<RegularExpressionsDTO>
-{
+public class RegularExpressionsDTO extends JavaScriptPart<RegularExpressionsDTO> {
 
-	/**
-	 * Default regular expressions
-	 */
-	@JsonValue
-	private static final Map<String, Object> regularExpressions = new HashMap<>();
+    /**
+     * Default regular expressions
+     */
+    @JsonValue
+    private static final Map<String, Object> regularExpressions = new HashMap<>();
 
-	/**
-	 * Constructs a new instance of the regular expression dto
-	 */
-	public RegularExpressionsDTO()
-	{
-		addDefaults();
-	}
+    /**
+     * Constructs a new instance of the regular expression dto
+     */
+    public RegularExpressionsDTO() {
+        addDefaults();
+    }
 
-	/**
-	 * Adds the text, alpha numeric and email field patterns to this dto
-	 *
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	public RegularExpressionsDTO addDefaults()
-	{
-		Map<String, Pattern> patterns = new LinkedHashMap<>();
-		Set<IRegularExpressions> regess = IGuiceContext
-				                                  .instance()
-				                                  .getLoader(IRegularExpressions.class, ServiceLoader.load(IRegularExpressions.class));
-		regess.forEach(regexConfig ->
-		               {
-			               RegularExpressionsDTO.log.finer("Regex Config Found [" + regexConfig.getClass()
-			                                                                                   .getSimpleName() + "]");
-			               patterns.putAll(regexConfig.addPatterns());
-		               });
-		for (Map.Entry<String, Pattern> entry : patterns.entrySet())
-		{
-			RegularExpressionsDTO.log.finer("Client RegEx [" + entry.getKey() + "] bound to registered pattern");
-			addExpression(entry.getKey(), entry.getValue()
-			                                   .toString());
-		}
+    /**
+     * Adds the text, alpha numeric and email field patterns to this dto
+     *
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    public RegularExpressionsDTO addDefaults() {
+        Map<String, Pattern> patterns = new LinkedHashMap<>();
+        Set<IRegularExpressions> regess = IGuiceContext.instance()
+                .getLoader(IRegularExpressions.class, ServiceLoader.load(IRegularExpressions.class));
+        regess.forEach(regexConfig -> {
+            RegularExpressionsDTO.log.finer(
+                    "Regex Config Found [" + regexConfig.getClass().getSimpleName() + "]");
+            patterns.putAll(regexConfig.addPatterns());
+        });
+        for (Map.Entry<String, Pattern> entry : patterns.entrySet()) {
+            RegularExpressionsDTO.log.finer("Client RegEx [" + entry.getKey() + "] bound to registered pattern");
+            addExpression(entry.getKey(), entry.getValue().toString());
+        }
 
-		return this;
-	}
+        return this;
+    }
 
-	/**
-	 * @param name
-	 * @param expression
-	 *
-	 * @return
-	 */
-	public RegularExpressionsDTO addExpression(String name, String expression)
-	{
-		getRegularExpressions().put(name, expression);
-		return this;
-	}
+    /**
+     * @param name
+     * @param expression
+     *
+     * @return
+     */
+    public RegularExpressionsDTO addExpression(String name, String expression) {
+        getRegularExpressions().put(name, expression);
+        return this;
+    }
 
-	/**
-	 * Returns the regular expression map
-	 *
-	 * @return
-	 */
-	public Map<String, Object> getRegularExpressions()
-	{
-		return regularExpressions;
-	}
+    /**
+     * Returns the regular expression map
+     *
+     * @return
+     */
+    public Map<String, Object> getRegularExpressions() {
+        return regularExpressions;
+    }
 
-	@SuppressWarnings("ResultOfMethodCallIgnored")
-	public RegularExpressionsDTO addPasswordRegex(int minLength, boolean specialChars, boolean numbers, boolean lowerCase, boolean upperCase)
-	{
-		String pattern = "" + (specialChars ? "(?=.*[$@!%^&*()])" : "") + (numbers ? "(?=.*[0-9])" : "") + (lowerCase ? "(?=.*[a-z])" : "") + (upperCase
-		                                                                                                                                       ? "(?=.*[A-Z])"
-		                                                                                                                                       : "") + ".{" + minLength + ",}";
-		Pattern.compile(pattern);
-		addExpression("password", pattern);
-		return this;
-	}
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    public RegularExpressionsDTO addPasswordRegex(
+            int minLength, boolean specialChars, boolean numbers, boolean lowerCase, boolean upperCase) {
+        String pattern = "" + (specialChars ? "(?=.*[$@!%^&*()])" : "") + (numbers ? "(?=.*[0-9])" : "")
+                + (lowerCase ? "(?=.*[a-z])" : "") + (upperCase ? "(?=.*[A-Z])" : "") + ".{" + minLength + ",}";
+        Pattern.compile(pattern);
+        addExpression("password", pattern);
+        return this;
+    }
 }

@@ -41,27 +41,23 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class Strong<J extends Strong<J>>
-		extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements PhraseChildren, ParagraphChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
-	/**
-	 * Constructs a blank instance of strong
-	 */
-	public Strong()
-	{
-		this(null);
-	}
+        extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements PhraseChildren, ParagraphChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText {
+    /**
+     * Constructs a blank instance of strong
+     */
+    public Strong() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new strong text
-	 *
-	 * @param text
-	 * 		The text to highlight
-	 */
-	public Strong(String text)
-	{
-		super(ComponentTypes.Strong);
-		setText(text);
-	}
-
+    /**
+     * Constructs a new strong text
+     *
+     * @param text
+     * 		The text to highlight
+     */
+    public Strong(String text) {
+        super(ComponentTypes.Strong);
+        setText(text);
+    }
 }

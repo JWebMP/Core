@@ -22,19 +22,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class NoScriptTest
-{
+public class NoScriptTest {
 
-    public NoScriptTest()
-    {
-    }
+    public NoScriptTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         NoScript ns = new NoScript();
         ns.add("JavaScript not enabled");
         System.out.println(ns.toString(true));
     }
-
 }

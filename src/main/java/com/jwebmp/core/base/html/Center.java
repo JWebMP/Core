@@ -42,39 +42,35 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class Center<J extends Center<J>>
-		extends Component<IComponentHierarchyBase<?,?>, NoAttributes, NoFeatures, NoEvents, J>
-		implements NoIDTag, NoClassAttribute, NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
+        extends Component<IComponentHierarchyBase<?, ?>, NoAttributes, NoFeatures, NoEvents, J>
+        implements NoIDTag, NoClassAttribute, NoNewLineBeforeClosingTag, NoNewLineForRawText {
 
-	private static final Center centerInstance = new Center();
+    private static final Center centerInstance = new Center();
 
-	/**
-	 * Constructs a new centerInstance placement. Better to use the static option
-	 */
-	private Center()
-	{
-		super(ComponentTypes.Center);
-	}
+    /**
+     * Constructs a new centerInstance placement. Better to use the static option
+     */
+    private Center() {
+        super(ComponentTypes.Center);
+    }
 
-	/**
-	 * Return a centerInstance placement object
-	 * <p>
-	 *
-	 * @return
-	 */
-	public static Center getCenterInstance()
-	{
-		return Center.centerInstance;
-	}
+    /**
+     * Return a centerInstance placement object
+     * <p>
+     *
+     * @return
+     */
+    public static Center getCenterInstance() {
+        return Center.centerInstance;
+    }
 
-	/**
-	 * Returns a new instance of the centerInstance object. Better to reference the static field.
-	 * <p>
-	 *
-	 * @return
-	 */
-	public static Center getNewInstance()
-	{
-		return new Center();
-	}
+    /**
+     * Returns a new instance of the centerInstance object. Better to reference the static field.
+     * <p>
+     *
+     * @return
+     */
+    public static Center getNewInstance() {
+        return new Center();
+    }
 }

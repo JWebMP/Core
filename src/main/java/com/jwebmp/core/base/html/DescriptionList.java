@@ -29,16 +29,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class DescriptionList<J extends DescriptionList<J>>
-		extends Component<DescriptionListChildren, NoAttributes, NoFeatures, NoEvents, J>
-		implements NoIDTag
-{
-	
-	
-	/**
-	 * Construct a new Definition List
-	 */
-	public DescriptionList()
-	{
-		super(ComponentTypes.DescriptionList);
-	}
+        extends Component<DescriptionListChildren, NoAttributes, NoFeatures, NoEvents, J> implements NoIDTag {
+
+    /**
+     * Construct a new Definition List
+     */
+    public DescriptionList() {
+        super(ComponentTypes.DescriptionList);
+    }
 }

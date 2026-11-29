@@ -49,28 +49,23 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since forever
  */
 public class Subscript<J extends Subscript<J>>
-		extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
+        extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText {
 
+    /**
+     * Constructs an empty sub script
+     */
+    public Subscript() {
+        this(null);
+    }
 
-	/**
-	 * Constructs an empty sub script
-	 */
-	public Subscript()
-	{
-		this(null);
-	}
-
-	/**
-	 * Constructs a new subscript section with the relevant text as raw text
-	 *
-	 * @param text
-	 */
-	public Subscript(String text)
-	{
-		super("sub", ComponentTypes.Subscript);
-		setText(text);
-	}
-
+    /**
+     * Constructs a new subscript section with the relevant text as raw text
+     *
+     * @param text
+     */
+    public Subscript(String text) {
+        super("sub", ComponentTypes.Subscript);
+        setText(text);
+    }
 }

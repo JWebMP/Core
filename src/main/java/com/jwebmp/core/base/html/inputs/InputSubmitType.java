@@ -25,16 +25,12 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  *
  * @author GedMarc
  */
-public class InputSubmitType<J extends InputSubmitType<J>>
-		extends Input<InputSubmitTypeAttributes, J>
-{
+public class InputSubmitType<J extends InputSubmitType<J>> extends Input<InputSubmitTypeAttributes, J> {
 
-
-	/**
-	 * Constructs a search type input field
-	 */
-	public InputSubmitType()
-	{
-		super(InputTypes.Submit);
-	}
+    /**
+     * Constructs a search type input field
+     */
+    public InputSubmitType() {
+        super(InputTypes.Submit);
+    }
 }

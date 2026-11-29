@@ -24,21 +24,16 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class ArticleTest
-{
+public class ArticleTest {
 
-    public ArticleTest()
-    {
-    }
+    public ArticleTest() {}
 
     @Test
-    public void testArticle()
-    {
+    public void testArticle() {
         Article art = new Article("this is an article");
         art.setID("ID");
         System.out.println(art.toString(true));
         assertEquals("<article id=\"ID\">this is an article</article>", art.toString(true));
         //  fail("");
     }
-
 }

@@ -11,16 +11,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author MMagon
  */
-public class ImageTest
-{
+public class ImageTest {
 
-    public ImageTest()
-    {
-    }
+    public ImageTest() {}
 
     @Test
-    public void testImage()
-    {
+    public void testImage() {
         Image image = new Image("image");
         image.setID("id");
         System.out.println(image.toString(true));

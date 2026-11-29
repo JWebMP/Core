@@ -17,18 +17,13 @@
 
 package com.jwebmp.test;
 
-
 import com.guicedee.client.IGuiceContext;
 import org.junit.jupiter.api.Test;
 
-class PlaceHolderTest
-        extends BaseTestClass
-{
+class PlaceHolderTest extends BaseTestClass {
 
     @Test
-    public void testGuice()
-    {
-        IGuiceContext.instance()
-                     .inject();
+    public void testGuice() {
+        IGuiceContext.instance().inject();
     }
 }

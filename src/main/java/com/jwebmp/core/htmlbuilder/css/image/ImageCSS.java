@@ -27,12 +27,19 @@ import java.lang.annotation.*;
  * @since 17 Jan 2016
  */
 @CSSAnnotationType
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @Documented
-public @interface ImageCSS
-{
+public @interface ImageCSS {
 
-	String value() default "";
+    String value() default "";
 }

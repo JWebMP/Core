@@ -28,42 +28,38 @@ import tools.jackson.databind.JsonNode;
 /**
  * @author ged_m
  */
-public class ComponentFeatureBaseTest
-		extends BaseTestClass
-{
+public class ComponentFeatureBaseTest extends BaseTestClass {
 
-	public ComponentFeatureBaseTest()
-	{
-	}
+    public ComponentFeatureBaseTest() {}
 
-	@Test
-	public void testFeatureComponentBuild()
-	{
-		ComponentFeatureBase cfb = new ComponentFeatureBase(ComponentTypes.Abbreviation);
-		cfb.setID("testComp");
-		cfb.addFeature(getFeature());
-		JsonNode json = json(cfb.toJson());
-		Assertions.assertEquals("testComp", json.get("id").asText());
-		Assertions.assertEquals(ComponentFeatureBase.class.getCanonicalName(), json.get("componentClass").asText());
-		Assertions.assertFalse(json.get("renderAfterLoad").asBoolean());
+    @Test
+    public void testFeatureComponentBuild() {
+        ComponentFeatureBase cfb = new ComponentFeatureBase(ComponentTypes.Abbreviation);
+        cfb.setID("testComp");
+        cfb.addFeature(getFeature());
+        JsonNode json = json(cfb.toJson());
+        Assertions.assertEquals("testComp", json.get("id").asText());
+        Assertions.assertEquals(
+                ComponentFeatureBase.class.getCanonicalName(),
+                json.get("componentClass").asText());
+        Assertions.assertFalse(json.get("renderAfterLoad").asBoolean());
 
-		JsonNode feature = json.get("features").get(0);
-		Assertions.assertEquals("featureTest", feature.get("id").asText());
-		Assertions.assertEquals("Test Feature", feature.get("name").asText());
-		Assertions.assertEquals("Query Added" + StaticStrings.STRING_NEWLINE_TEXT, feature.get("queries").get(0).asText());
-		ComponentFeatureBase featureComponent = (ComponentFeatureBase) cfb.getFeatures().iterator().next();
-		Assertions.assertTrue(featureComponent.renderJavascript().toString().contains("Query Added"));
-	}
+        JsonNode feature = json.get("features").get(0);
+        Assertions.assertEquals("featureTest", feature.get("id").asText());
+        Assertions.assertEquals("Test Feature", feature.get("name").asText());
+        Assertions.assertEquals(
+                "Query Added" + StaticStrings.STRING_NEWLINE_TEXT,
+                feature.get("queries").get(0).asText());
+        ComponentFeatureBase featureComponent =
+                (ComponentFeatureBase) cfb.getFeatures().iterator().next();
+        Assertions.assertTrue(featureComponent.renderJavascript().toString().contains("Query Added"));
+    }
 
-	private JsonNode json(String value)
-	{
-		try
-		{
-			return IJsonRepresentation.getObjectMapper().readTree(value);
-		}
-		catch (Exception e)
-		{
-			throw new AssertionError("Feature JSON must be valid", e);
-		}
-	}
+    private JsonNode json(String value) {
+        try {
+            return IJsonRepresentation.getObjectMapper().readTree(value);
+        } catch (Exception e) {
+            throw new AssertionError("Feature JSON must be valid", e);
+        }
+    }
 }

@@ -28,52 +28,48 @@ import org.junit.jupiter.api.Test;
 /**
  * @author ged_m
  */
-public class ComponentHierarchyBaseTest
-        extends BaseTestClass
-{
+public class ComponentHierarchyBaseTest extends BaseTestClass {
 
-    public ComponentHierarchyBaseTest()
-    {
-    }
+    public ComponentHierarchyBaseTest() {}
 
     @Test
-    public void test()
-    {
-        com.jwebmp.core.base.ComponentHierarchyBase head = new com.jwebmp.core.base.ComponentHierarchyBase(ComponentTypes.Head);
+    public void test() {
+        com.jwebmp.core.base.ComponentHierarchyBase head =
+                new com.jwebmp.core.base.ComponentHierarchyBase(ComponentTypes.Head);
         head.add(new Meta("name"));
         head.add(new Meta(Meta.MetadataFields.Author, "Author Me"));
-        com.jwebmp.core.base.ComponentHierarchyBase body = new com.jwebmp.core.base.ComponentHierarchyBase(ComponentTypes.Body);
+        com.jwebmp.core.base.ComponentHierarchyBase body =
+                new com.jwebmp.core.base.ComponentHierarchyBase(ComponentTypes.Body);
         System.out.println(head.toJson());
         System.out.println(head.toString(true));
         System.out.println(body.toString(true));
     }
 
     @Test
-    public void testChildrenPreConfigure()
-    {
+    public void testChildrenPreConfigure() {
         Body b = getInstance().getBody();
         Paragraph p = new Paragraph("Text");
         b.add(p);
-        //b.preConfigure();
+        // b.preConfigure();
         System.out.println(p.toString(0));
-        //System.out.println(b.getPage().toString(true));
+        // System.out.println(b.getPage().toString(true));
     }
 
     @Test
-    public void testClasses()
-    {
-        com.jwebmp.core.base.ComponentHierarchyBase tag = new com.jwebmp.core.base.ComponentHierarchyBase(ComponentTypes.Area);
+    public void testClasses() {
+        com.jwebmp.core.base.ComponentHierarchyBase tag =
+                new com.jwebmp.core.base.ComponentHierarchyBase(ComponentTypes.Area);
         tag.setID("testTag");
         tag.addClass("This is a class");
         tag.addClass("KKKKKKK");
         System.out.println(tag);
         System.out.println(tag.toString(true));
-        Assertions.assertEquals("<area class=\"This is a class KKKKKKK\" id=\"testTag\">" + "</area>", tag.toString(true));
+        Assertions.assertEquals(
+                "<area class=\"This is a class KKKKKKK\" id=\"testTag\">" + "</area>", tag.toString(true));
     }
 
     @Test
-    public void testClassesTiny()
-    {
+    public void testClassesTiny() {
         com.jwebmp.core.base.ComponentHierarchyBase tag = new ComponentHierarchyBase(ComponentTypes.Area);
         tag.setID("testTag");
         tag.setTiny(true);
@@ -83,5 +79,4 @@ public class ComponentHierarchyBaseTest
         System.out.println(tag.toString(true));
         Assertions.assertEquals("<area class=\"Class1 Class2\" id=\"testTag\"></area>", tag.toString(true));
     }
-
 }

@@ -27,25 +27,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class SortAdapterTest
-        extends BaseTestClass
-{
+public class SortAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        SortAdapter aa = new SortAdapter(test)
-        {
+        SortAdapter aa = new SortAdapter(test) {
             @Override
-            public void onSort(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onSort(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
-
 }

@@ -72,15 +72,12 @@ import com.jwebmp.core.services.IHead;
  * @version 1.0
  * @since 2013/11/12
  */
-public class Head<J extends Head<J>>
-        extends ComponentHierarchyBase<HeadChildren, NoAttributes, NoFeatures, NoEvents, J>
-        implements NoIDTag, HtmlChildren, NoClassAttribute, PageChildren, IHead
-{
+public class Head<J extends Head<J>> extends ComponentHierarchyBase<HeadChildren, NoAttributes, NoFeatures, NoEvents, J>
+        implements NoIDTag, HtmlChildren, NoClassAttribute, PageChildren, IHead {
     /**
      * Constructs a new Head Tag
      */
-    public Head()
-    {
+    public Head() {
         super(ComponentTypes.Head);
     }
 }

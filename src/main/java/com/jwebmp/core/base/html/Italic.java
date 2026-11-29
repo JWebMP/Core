@@ -63,37 +63,40 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class Italic<J extends Italic<J>>
-		extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText, NoIDTag, ParagraphChildren, ListItemChildren, FormChildren, IIcon<IComponentHierarchyBase<?,?>,J>
-{
-	/**
-	 * Constructs a new paragraph child of Italic
-	 */
-	public Italic()
-	{
-		this(null);
-	}
+        extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag,
+                NoNewLineForRawText,
+                NoIDTag,
+                ParagraphChildren,
+                ListItemChildren,
+                FormChildren,
+                IIcon<IComponentHierarchyBase<?, ?>, J> {
+    /**
+     * Constructs a new paragraph child of Italic
+     */
+    public Italic() {
+        this(null);
+    }
 
-	/**
-	 * *
-	 * Constructs a new italic section with the given text
-	 * <p>
-	 *
-	 * @param text
-	 */
-	public Italic(String text)
-	{
-		super(ComponentTypes.Italic);
-		setText(text);
-	}
+    /**
+     * *
+     * Constructs a new italic section with the given text
+     * <p>
+     *
+     * @param text
+     */
+    public Italic(String text) {
+        super(ComponentTypes.Italic);
+        setText(text);
+    }
 
-	@Override
-	public String getClassName() {
-		return "";
-	}
+    @Override
+    public String getClassName() {
+        return "";
+    }
 
-	@Override
-	public IComponentHierarchyBase<?, ?> getIconComponent() {
-		return this;
-	}
+    @Override
+    public IComponentHierarchyBase<?, ?> getIconComponent() {
+        return this;
+    }
 }

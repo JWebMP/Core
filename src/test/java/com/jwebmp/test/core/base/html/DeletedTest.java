@@ -22,18 +22,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class DeletedTest
-{
+public class DeletedTest {
 
-    public DeletedTest()
-    {
-    }
+    public DeletedTest() {}
 
     @Test
-    public void testDeleted()
-    {
+    public void testDeleted() {
         Deleted d = new Deleted("deleted text");
         System.out.println(d.toString(true));
     }
-
 }

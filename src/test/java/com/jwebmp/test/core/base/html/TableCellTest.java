@@ -23,19 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class TableCellTest
-{
+public class TableCellTest {
 
-    public TableCellTest()
-    {
-    }
+    public TableCellTest() {}
 
     /**
      * Test of getColumnSpan method, of class TableCell.
      */
     @Test
-    public void testGetColumnSpan()
-    {
+    public void testGetColumnSpan() {
         TableCell tc = new TableCell("blah");
         tc.setID("id");
         tc.setID("id");
@@ -46,5 +42,4 @@ public class TableCellTest
         System.out.println(tc.toString(true));
         Assertions.assertEquals("<td colspan=\"0\" id=\"id\">blah</td>", tc.toString(true));
     }
-
 }

@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.receive;
 
-
 import com.guicedee.client.*;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,36 +37,27 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class ReceiveAdapter<J extends ReceiveAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
-
+public abstract class ReceiveAdapter<J extends ReceiveAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public ReceiveAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public ReceiveAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.receive, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onReceive(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             ReceiveAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -82,18 +72,15 @@ public abstract class ReceiveAdapter<J extends ReceiveAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnReceiveService> services = IGuiceContext.instance()
-                                                       .getLoader(IOnReceiveService.class, ServiceLoader.load(IOnReceiveService.class));
+                .getLoader(IOnReceiveService.class, ServiceLoader.load(IOnReceiveService.class));
         services.forEach(service -> service.onCall(this));
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -103,10 +90,8 @@ public abstract class ReceiveAdapter<J extends ReceiveAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnReceiveService> services = IGuiceContext
-                .instance()
+    private void onCreate() {
+        Set<IOnReceiveService> services = IGuiceContext.instance()
                 .getLoader(IOnReceiveService.class, ServiceLoader.load(IOnReceiveService.class));
         services.forEach(service -> service.onCreate(this));
     }

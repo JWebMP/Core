@@ -33,20 +33,15 @@ import org.junit.jupiter.api.Test;
  * @version 1.0
  * @since 2014/12/29
  */
-public class ObjectTagTest
-{
+public class ObjectTagTest {
 
-    public ObjectTagTest()
-    {
-    }
+    public ObjectTagTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         ObjectTag ot = new ObjectTag();
         ot.setID("id");
         System.out.println(ot.toString(true));
         Assertions.assertEquals("" + "<object id=\"id\"></object>", ot.toString(true));
     }
-
 }

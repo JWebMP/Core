@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.activate;
 
-
 import com.guicedee.client.IGuiceContext;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,42 +37,32 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class ActivateAdapter<J extends ActivateAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class ActivateAdapter<J extends ActivateAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public ActivateAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public ActivateAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.activate, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onActivate(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             ActivateAdapter.log.log(Level.WARNING, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -83,11 +72,10 @@ public abstract class ActivateAdapter<J extends ActivateAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
+    private void onCreate() {
         @SuppressWarnings("rawtypes")
         Set<IOnActivateService> services = IGuiceContext.instance()
-                                                        .getLoader(IOnActivateService.class, ServiceLoader.load(IOnActivateService.class));
+                .getLoader(IOnActivateService.class, ServiceLoader.load(IOnActivateService.class));
         services.forEach(service -> service.onCreate(this));
     }
 
@@ -104,11 +92,9 @@ public abstract class ActivateAdapter<J extends ActivateAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCall()
-    {
+    private void onCall() {
         @SuppressWarnings("rawtypes")
-        Set<IOnActivateService> services = IGuiceContext
-                .instance()
+        Set<IOnActivateService> services = IGuiceContext.instance()
                 .getLoader(IOnActivateService.class, ServiceLoader.load(IOnActivateService.class));
         services.forEach(service -> service.onCall(this));
     }

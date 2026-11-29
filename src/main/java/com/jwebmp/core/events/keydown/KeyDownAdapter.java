@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.keydown;
 
-
 import com.guicedee.client.*;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,36 +37,27 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class KeyDownAdapter<J extends KeyDownAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class KeyDownAdapter<J extends KeyDownAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public KeyDownAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public KeyDownAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.keyDown, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onKeyDown(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             KeyDownAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
-
 
     /**
      * Triggers on Click
@@ -81,19 +71,15 @@ public abstract class KeyDownAdapter<J extends KeyDownAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnKeyDownService> services = IGuiceContext.instance()
-                                                       .getLoader(IOnKeyDownService.class, ServiceLoader.load(IOnKeyDownService.class));
+                .getLoader(IOnKeyDownService.class, ServiceLoader.load(IOnKeyDownService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -103,10 +89,8 @@ public abstract class KeyDownAdapter<J extends KeyDownAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnKeyDownService> services = IGuiceContext
-                .instance()
+    private void onCreate() {
+        Set<IOnKeyDownService> services = IGuiceContext.instance()
                 .getLoader(IOnKeyDownService.class, ServiceLoader.load(IOnKeyDownService.class));
         services.forEach(service -> service.onCreate(this));
     }

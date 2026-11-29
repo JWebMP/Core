@@ -32,21 +32,17 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since @version @author MMagon
  */
 public class Applet<J extends Applet<J>>
-		extends Component<IComponentHierarchyBase<?,?>, AppletAttributes, GlobalFeatures, GlobalEvents, J>
-{
+        extends Component<IComponentHierarchyBase<?, ?>, AppletAttributes, GlobalFeatures, GlobalEvents, J> {
 
-	/**
-	 * Serial Version for all Components and their compatibility
-	 */
+    /**
+     * Serial Version for all Components and their compatibility
+     */
 
-
-	/**
-	 * Constructs a new applet
-	 */
-	public Applet()
-	{
-		super(ComponentTypes.Applet.getComponentTag(), ComponentTypes.Applet);
-		setTiny(true);
-	}
-
+    /**
+     * Constructs a new applet
+     */
+    public Applet() {
+        super(ComponentTypes.Applet.getComponentTag(), ComponentTypes.Applet);
+        setTiny(true);
+    }
 }

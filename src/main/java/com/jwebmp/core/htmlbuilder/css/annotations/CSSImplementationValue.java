@@ -21,7 +21,4 @@ package com.jwebmp.core.htmlbuilder.css.annotations;
  *
  * @author GedMarc
  */
-public interface CSSImplementationValue
-{
-
-}
+public interface CSSImplementationValue {}

@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.close;
 
-
 import com.guicedee.client.IGuiceContext;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,35 +37,27 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class CloseAdapter<J extends CloseAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class CloseAdapter<J extends CloseAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public CloseAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public CloseAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.contextmenu, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onClose(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             CloseAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -81,19 +72,15 @@ public abstract class CloseAdapter<J extends CloseAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
-        Set<IOnCloseService> services = IGuiceContext.instance()
-                                                     .getLoader(IOnCloseService.class, ServiceLoader.load(IOnCloseService.class));
+    private void onCall() {
+        Set<IOnCloseService> services =
+                IGuiceContext.instance().getLoader(IOnCloseService.class, ServiceLoader.load(IOnCloseService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -103,11 +90,9 @@ public abstract class CloseAdapter<J extends CloseAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnCloseService> services = IGuiceContext
-                .instance()
-                .getLoader(IOnCloseService.class, ServiceLoader.load(IOnCloseService.class));
+    private void onCreate() {
+        Set<IOnCloseService> services =
+                IGuiceContext.instance().getLoader(IOnCloseService.class, ServiceLoader.load(IOnCloseService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

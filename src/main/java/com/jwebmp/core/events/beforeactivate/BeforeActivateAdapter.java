@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.beforeactivate;
 
-
 import com.guicedee.client.IGuiceContext;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,36 +37,27 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class BeforeActivateAdapter<J extends BeforeActivateAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class BeforeActivateAdapter<J extends BeforeActivateAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public BeforeActivateAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public BeforeActivateAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.beforeActivate, component);
     }
 
-
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onBeforeActivate(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             BeforeActivateAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -79,19 +69,15 @@ public abstract class BeforeActivateAdapter<J extends BeforeActivateAdapter<J>>
      */
     public abstract void onBeforeActivate(AjaxCall<?> call, AjaxResponse<?> response);
 
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnBeforeActivateService> services = IGuiceContext.instance()
-                                                              .getLoader(IOnBeforeActivateService.class, ServiceLoader.load(IOnBeforeActivateService.class));
+                .getLoader(IOnBeforeActivateService.class, ServiceLoader.load(IOnBeforeActivateService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -101,12 +87,9 @@ public abstract class BeforeActivateAdapter<J extends BeforeActivateAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnBeforeActivateService> services = IGuiceContext
-                .instance()
+    private void onCreate() {
+        Set<IOnBeforeActivateService> services = IGuiceContext.instance()
                 .getLoader(IOnBeforeActivateService.class, ServiceLoader.load(IOnBeforeActivateService.class));
         services.forEach(service -> service.onCreate(this));
     }
-
 }

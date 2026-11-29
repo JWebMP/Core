@@ -65,11 +65,9 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Feb 9, 2015
  */
 public class ObjectTag<J extends ObjectTag<J>>
-		extends Component<ObjectTagChildren, ObjectAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineForRawText
-{
-	public ObjectTag()
-	{
-		super(ComponentTypes.Object);
-	}
+        extends Component<ObjectTagChildren, ObjectAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineForRawText {
+    public ObjectTag() {
+        super(ComponentTypes.Object);
+    }
 }

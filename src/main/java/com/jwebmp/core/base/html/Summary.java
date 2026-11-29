@@ -49,26 +49,21 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * 		<p>
  * @since Mar 1, 2015
  */
-public class Summary<J extends Summary<J>>
-		extends Component<NoChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements DetailsChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
-	/**
-	 * Constructs a new instance of summary
-	 */
-	public Summary()
-	{
-		this(null);
-	}
+public class Summary<J extends Summary<J>> extends Component<NoChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements DetailsChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText {
+    /**
+     * Constructs a new instance of summary
+     */
+    public Summary() {
+        this(null);
+    }
 
-	/**
-	 * @param text
-	 * 		The raw text
-	 */
-	public Summary(String text)
-	{
-		super(ComponentTypes.Summary);
-		setText(text);
-	}
-
+    /**
+     * @param text
+     * 		The raw text
+     */
+    public Summary(String text) {
+        super(ComponentTypes.Summary);
+        setText(text);
+    }
 }

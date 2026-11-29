@@ -26,28 +26,22 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class BiDirectionalIsolationTest
-        extends BaseTestClass
-{
+public class BiDirectionalIsolationTest extends BaseTestClass {
 
     private BiDirectionalIsolation bdi = new BiDirectionalIsolation();
     private Page<?> p = new Page();
     private Body b = new Body(p);
 
-    public BiDirectionalIsolationTest()
-    {
-    }
+    public BiDirectionalIsolationTest() {}
 
     /**
      * Test of setText method, of class BiDirectionalIsolation.
      */
     @Test
-    public void testSetText()
-    {
+    public void testSetText() {
         getInstance();
         bdi.setText("set text demo");
         System.out.println(bdi.toString(true));
         Assertions.assertEquals("<bdi>set text demo</bdi>", bdi.toString(true));
     }
-
 }

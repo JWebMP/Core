@@ -61,27 +61,23 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since 2014/10/26
  */
 public class Audio<J extends Audio<J>>
-		extends Component<AudioChildren, AudioAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
-	/**
-	 * Constructs a new instance of audio
-	 */
-	public Audio()
-	{
-		this(null);
-	}
+        extends Component<AudioChildren, AudioAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText {
+    /**
+     * Constructs a new instance of audio
+     */
+    public Audio() {
+        this(null);
+    }
 
-	/**
-	 * The audio source of the file
-	 * <p>
-	 *
-	 * @param src
-	 */
-	public Audio(String src)
-	{
-		super(ComponentTypes.Audio);
-		addAttribute(AudioAttributes.Src, src);
-	}
-
+    /**
+     * The audio source of the file
+     * <p>
+     *
+     * @param src
+     */
+    public Audio(String src) {
+        super(ComponentTypes.Audio);
+        addAttribute(AudioAttributes.Src, src);
+    }
 }

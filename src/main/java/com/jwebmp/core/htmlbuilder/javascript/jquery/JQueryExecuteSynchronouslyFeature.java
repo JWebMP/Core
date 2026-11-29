@@ -32,55 +32,46 @@ import java.util.List;
  * @author MMagon
  */
 public class JQueryExecuteSynchronouslyFeature
-		extends Feature<JQueryExecuteSynchronouslyFeature, JavaScriptPart<?>, JQueryExecuteSynchronouslyFeature>
-{
+        extends Feature<JQueryExecuteSynchronouslyFeature, JavaScriptPart<?>, JQueryExecuteSynchronouslyFeature> {
 
-	private final List<IComponentFeatureBase<?,?>> orderedWhenList = new ArrayList<>();
-	private final List<IComponentFeatureBase<?,?>> orderedThenList = new ArrayList<>();
+    private final List<IComponentFeatureBase<?, ?>> orderedWhenList = new ArrayList<>();
+    private final List<IComponentFeatureBase<?, ?>> orderedThenList = new ArrayList<>();
 
-	public JQueryExecuteSynchronouslyFeature()
-	{
-		super("JQueryWhenThen");
-	}
+    public JQueryExecuteSynchronouslyFeature() {
+        super("JQueryWhenThen");
+    }
 
-	public boolean addFeatureToWhen(IComponentFeatureBase<?,?> newWhen)
-	{
-		orderedWhenList.add(newWhen);
-		return true;
-	}
+    public boolean addFeatureToWhen(IComponentFeatureBase<?, ?> newWhen) {
+        orderedWhenList.add(newWhen);
+        return true;
+    }
 
-	public boolean addFeatureToThen(IComponentFeatureBase<?,?> newWhen)
-	{
-		orderedThenList.add(newWhen);
-		return true;
-	}
+    public boolean addFeatureToThen(IComponentFeatureBase<?, ?> newWhen) {
+        orderedThenList.add(newWhen);
+        return true;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object obj)
-	{
-		return super.equals(obj);
-	}
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		StringBuilder query = new StringBuilder("$.when(");
-		for (IComponentFeatureBase<?,?> feature : orderedWhenList)
-		{
-			query.append(feature.renderJavascript());
-		}
-		query.append(").then(");
-		for (IComponentFeatureBase<?,?> feature : orderedThenList)
-		{
-			query.append(feature.renderJavascript());
-		}
-		query.append(");");
-		addQuery(query);
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        StringBuilder query = new StringBuilder("$.when(");
+        for (IComponentFeatureBase<?, ?> feature : orderedWhenList) {
+            query.append(feature.renderJavascript());
+        }
+        query.append(").then(");
+        for (IComponentFeatureBase<?, ?> feature : orderedThenList) {
+            query.append(feature.renderJavascript());
+        }
+        query.append(");");
+        addQuery(query);
+    }
 }

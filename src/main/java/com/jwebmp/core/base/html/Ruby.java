@@ -53,16 +53,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * 		<p>
  * @since Mar 1, 2015
  */
-public class Ruby<J extends Ruby<J>>
-		extends Component<RubyChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-{
+public class Ruby<J extends Ruby<J>> extends Component<RubyChildren, NoAttributes, GlobalFeatures, GlobalEvents, J> {
 
-
-	/**
-	 * Constructs a new Ruby process
-	 */
-	public Ruby()
-	{
-		super(ComponentTypes.Ruby);
-	}
+    /**
+     * Constructs a new Ruby process
+     */
+    public Ruby() {
+        super(ComponentTypes.Ruby);
+    }
 }

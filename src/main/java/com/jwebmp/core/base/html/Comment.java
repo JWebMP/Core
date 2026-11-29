@@ -31,37 +31,35 @@ import jakarta.validation.constraints.NotNull;
  * @author GedMarc
  */
 public class Comment<J extends Comment<J>>
-		extends ComponentHierarchyBase<NoChildren, NoAttributes, NoFeatures, NoEvents, J>
-		implements HtmlChildren, HeadChildren, ImageMapChildren, BodyChildren, PageChildren
-{
-	/**
-	 * Adds the specified comment in a comment block for HTML
-	 * <p>
-	 *
-	 * @param comment
-	 */
-	public Comment(String comment)
-	{
-		super(ComponentTypes.Comment);
-		setText(comment);
-	}
-	
-	/**
-	 * Over-rides the render HTML tag
-	 * <p>
-	 *
-	 * @param tabCount The specified tab count
-	 *                 <p>
-	 * @return A customized string for comments
-	 */
-	@Override
-	@NotNull
-	protected StringBuilder renderHTML(int tabCount)
-	{
-		if (getText(0).length() == 0)
-		{
-			return new StringBuilder();
-		}
-		return !isTiny() ? new StringBuilder(TextUtilities.getTabString(tabCount) + "<!-- " + getText(0) + " -->") : new StringBuilder();
-	}
+        extends ComponentHierarchyBase<NoChildren, NoAttributes, NoFeatures, NoEvents, J>
+        implements HtmlChildren, HeadChildren, ImageMapChildren, BodyChildren, PageChildren {
+    /**
+     * Adds the specified comment in a comment block for HTML
+     * <p>
+     *
+     * @param comment
+     */
+    public Comment(String comment) {
+        super(ComponentTypes.Comment);
+        setText(comment);
+    }
+
+    /**
+     * Over-rides the render HTML tag
+     * <p>
+     *
+     * @param tabCount The specified tab count
+     *                 <p>
+     * @return A customized string for comments
+     */
+    @Override
+    @NotNull
+    protected StringBuilder renderHTML(int tabCount) {
+        if (getText(0).length() == 0) {
+            return new StringBuilder();
+        }
+        return !isTiny()
+                ? new StringBuilder(TextUtilities.getTabString(tabCount) + "<!-- " + getText(0) + " -->")
+                : new StringBuilder();
+    }
 }

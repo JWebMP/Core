@@ -6,40 +6,32 @@ import com.jwebmp.core.implementations.JWebMPPreStartup;
 import com.jwebmp.core.implementations.JWebMPServicesBindings;
 
 module com.jwebmp.core {
-
     requires static lombok;
-
     requires transitive com.jwebmp.client;
-
     requires transitive com.guicedee.vertx;
 
-    //requires transitive com.guicedee.guicedservlets;
+    // requires transitive com.guicedee.guicedservlets;
     requires transitive jakarta.validation;
-    //requires transitive jakarta.servlet;
-    //requires transitive com.google.guice.extensions.servlet;
-
-
+    // requires transitive jakarta.servlet;
+    // requires transitive com.google.guice.extensions.servlet;
 
     requires static jdk.httpserver;
     requires static java.net.http;
 
+    // requires com.guicedee.vertx;
+    // requires com.guicedee.vertx.sockets;
 
-
-    //requires com.guicedee.vertx;
-    //requires com.guicedee.vertx.sockets;
-
-    //requires jakarta.websocket;
-    //requires jakarta.websocket.client;
+    // requires jakarta.websocket;
+    // requires jakarta.websocket.client;
 
     requires io.vertx.web;
-
     requires org.apache.commons.io;
     requires org.apache.commons.lang3;
     requires org.apache.commons.text;
 
     exports com.jwebmp.core;
     exports com.jwebmp.core.base;
-    //exports com.jwebmp.core.base.ajax;
+    // exports com.jwebmp.core.base.ajax;
 
     // exports com.jwebmp.core.base.client;
     // exports com.jwebmp.core.services;
@@ -61,8 +53,8 @@ module com.jwebmp.core {
     //   exports com.jwebmp.core.base.servlets.enumarations;
     //  exports com.jwebmp.core.base.servlets.interfaces;
 
-    //exports com.jwebmp.core.base.servlets.options;
-    //exports com.jwebmp.core.databind;
+    // exports com.jwebmp.core.base.servlets.options;
+    // exports com.jwebmp.core.databind;
 
     exports com.jwebmp.core.events.activate;
     exports com.jwebmp.core.events.beforeactivate;
@@ -148,28 +140,25 @@ module com.jwebmp.core {
     exports com.jwebmp.core.htmlbuilder.javascript.events.enumerations;
     //   exports com.jwebmp.core.htmlbuilder.javascript.events.interfaces;
 
-//    exports com.jwebmp.core.plugins;
+    //    exports com.jwebmp.core.plugins;
 
     exports com.jwebmp.core.utilities;
     exports com.jwebmp.core.utilities.dualquickpivot;
     exports com.jwebmp.core.utilities.regex;
 
-//	exports com.jwebmp.core.services.scopes;
+    //	exports com.jwebmp.core.services.scopes;
 
     //  exports com.jwebmp.core.base.references;
 
- /*   uses com.jwebmp.interception.services.AjaxCallIntercepter;
-    uses com.jwebmp.interception.services.DataCallIntercepter;
-    uses com.jwebmp.interception.services.SiteCallIntercepter;
-*/
+    /*   uses com.jwebmp.interception.services.AjaxCallIntercepter;
+        uses com.jwebmp.interception.services.DataCallIntercepter;
+        uses com.jwebmp.interception.services.SiteCallIntercepter;
+    */
 
     uses com.jwebmp.core.databind.IOnComponentConfigured;
-
     uses com.jwebmp.core.services.IRegularExpressions;
-
     uses com.jwebmp.core.services.IPageConfigurator;
     uses com.jwebmp.core.services.IPage;
-
     uses com.jwebmp.core.services.IErrorPage;
     uses com.jwebmp.core.services.RenderBeforeLinks;
     uses com.jwebmp.core.services.RenderAfterLinks;
@@ -177,7 +166,6 @@ module com.jwebmp.core {
     uses com.jwebmp.core.services.RenderAfterScripts;
     uses com.jwebmp.core.services.RenderAfterDynamicScripts;
     uses com.jwebmp.core.services.RenderBeforeScripts;
-
     uses IOnActivateService;
     uses IOnBeforeActivateService;
     uses IOnBeforeCloseService;
@@ -229,7 +217,6 @@ module com.jwebmp.core {
     uses IOnUpdateService;
     uses com.jwebmp.core.databind.IOnDataBind;
     uses com.jwebmp.core.databind.IOnDataBindCloak;
-
     uses com.jwebmp.core.services.IDynamicRenderingServlet;
     uses IOnDropOutService;
     uses IOnMouseDownService;
@@ -239,57 +226,88 @@ module com.jwebmp.core {
     uses com.jwebmp.core.databind.IOnComponentAdded;
     uses com.jwebmp.core.databind.IAfterRenderComplete;
 
+    provides IGuiceModule with
+            JWebMPServicesBindings;
+    provides IGuicePreStartup with
+            JWebMPPreStartup;
+    provides IGuiceScanModuleInclusions with
+            com.jwebmp.core.implementations.JWebMPModuleInclusions;
+    provides com.jwebmp.core.services.IRegularExpressions with
+            com.jwebmp.core.utilities.regex.TextRegExPatterns,
+            com.jwebmp.core.utilities.regex.EmailAddressRegExPatterns,
+            com.jwebmp.core.utilities.regex.DateFormatRegExPatterns;
+    provides com.jwebmp.core.services.IPageConfigurator with
+            com.jwebmp.core.base.page.ScriptsDynamicPageConfigurator,
+            com.jwebmp.core.base.page.CSSLinksInsertPageConfigurator,
+            com.jwebmp.core.base.page.ScriptsInsertPageConfigurator,
+            com.jwebmp.core.base.page.TopShelfScriptsInsertPageConfigurator;
 
-    provides IGuiceModule with JWebMPServicesBindings;
-    provides IGuicePreStartup with JWebMPPreStartup;
-
-    provides IGuiceScanModuleInclusions with com.jwebmp.core.implementations.JWebMPModuleInclusions;
-
-    provides com.jwebmp.core.services.IRegularExpressions with com.jwebmp.core.utilities.regex.TextRegExPatterns, com.jwebmp.core.utilities.regex.EmailAddressRegExPatterns, com.jwebmp.core.utilities.regex.DateFormatRegExPatterns;
-
-    provides com.jwebmp.core.services.IPageConfigurator with com.jwebmp.core.base.page.ScriptsDynamicPageConfigurator, com.jwebmp.core.base.page.CSSLinksInsertPageConfigurator, com.jwebmp.core.base.page.ScriptsInsertPageConfigurator, com.jwebmp.core.base.page.TopShelfScriptsInsertPageConfigurator;
-
-    opens com.jwebmp.core.base.page to com.google.guice;
+    opens com.jwebmp.core.base.page to
+            com.google.guice;
     //  opens com.jwebmp.core.base.ajax to tools.jackson.databind;
-    opens com.jwebmp.core.base.html to tools.jackson.databind;
+    opens com.jwebmp.core.base.html to
+            tools.jackson.databind;
     //  opens com.jwebmp.core.htmlbuilder.javascript to tools.jackson.databind;
-    opens com.jwebmp.core.base to tools.jackson.databind;
+    opens com.jwebmp.core.base to
+            tools.jackson.databind;
+    opens com.jwebmp.core to
+            com.google.guice,
+            tools.jackson.databind;
+    opens com.jwebmp.core.implementations to
+            com.google.guice,
+            tools.jackson.databind;
+    //	opens com.jwebmp.core.services.scopes to com.google.guice, tools.jackson.databind;
 
-    opens com.jwebmp.core to com.google.guice, tools.jackson.databind;
-    opens com.jwebmp.core.implementations to com.google.guice, tools.jackson.databind;
-//	opens com.jwebmp.core.services.scopes to com.google.guice, tools.jackson.databind;
-
-    opens com.jwebmp.core.htmlbuilder.css to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.annotations to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.interfaces to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.animatable to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.backgrounds to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.borders to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.colours to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.composer to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.displays to tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.annotations to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.interfaces to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.animatable to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.backgrounds to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.borders to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.colours to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.composer to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.displays to
+            tools.jackson.databind;
     // opens com.jwebmp.core.htmlbuilder.css.enumarations to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.fonts to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.heightwidth to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.image to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.lists to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.margins to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.measurement to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.outline to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.padding to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.tables to tools.jackson.databind;
-    opens com.jwebmp.core.htmlbuilder.css.text to tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.fonts to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.heightwidth to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.image to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.lists to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.margins to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.measurement to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.outline to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.padding to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.tables to
+            tools.jackson.databind;
+    opens com.jwebmp.core.htmlbuilder.css.text to
+            tools.jackson.databind;
     //  opens com.jwebmp.core.htmlbuilder.css.themes to tools.jackson.databind;
 
     //  opens com.jwebmp.core.base.client to tools.jackson.databind;
 
     //  opens com.jwebmp.core.base.servlets.interfaces to tools.jackson.databind;
 
-    opens com.jwebmp.core.utilities.regex to tools.jackson.databind;
+    opens com.jwebmp.core.utilities.regex to
+            tools.jackson.databind;
 
     exports com.jwebmp.core.components;
     exports com.jwebmp.core.events;
     exports com.jwebmp.core.enumerations;
     exports com.jwebmp.core.implementations;
-
 }

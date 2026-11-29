@@ -51,19 +51,16 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  * @since 2014/12/21
  */
-public class Definition<J extends Definition<J>>
-		extends Component<NoChildren, NoAttributes, NoFeatures, NoEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText, ParagraphChildren, NoIDTag
-{
-	/**
-	 * Specifies text that is defined as a definition
-	 * <p>
-	 *
-	 * @param text
-	 */
-	public Definition(String text)
-	{
-		super(ComponentTypes.Definition);
-		setText(text);
-	}
+public class Definition<J extends Definition<J>> extends Component<NoChildren, NoAttributes, NoFeatures, NoEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText, ParagraphChildren, NoIDTag {
+    /**
+     * Specifies text that is defined as a definition
+     * <p>
+     *
+     * @param text
+     */
+    public Definition(String text) {
+        super(ComponentTypes.Definition);
+        setText(text);
+    }
 }

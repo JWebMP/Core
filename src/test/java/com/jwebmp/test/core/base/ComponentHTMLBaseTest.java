@@ -33,27 +33,22 @@ import org.junit.jupiter.api.Test;
 /**
  * @author ged_m
  */
-public class ComponentHTMLBaseTest
-{
+public class ComponentHTMLBaseTest {
 
-    public ComponentHTMLBaseTest()
-    {
-    }
+    public ComponentHTMLBaseTest() {}
 
     @Test
-    public void testInlineClosingTag()
-    {
+    public void testInlineClosingTag() {
         ComponentHTMLBase tag = new ComponentHTMLAttributeBase(ComponentTypes.Area);
-        //tag.setInlineClosingTag(true);
+        // tag.setInlineClosingTag(true);
         tag.setID("testTag");
-        //System.out.println(tag.toString());
+        // System.out.println(tag.toString());
         System.out.println(tag.toString(4));
         Assertions.assertEquals("				<area id=\"testTag\">\n" + "				</area>", tag.toString(4));
     }
 
     @Test
-    public void testInlineClosingTagTiny()
-    {
+    public void testInlineClosingTagTiny() {
         ComponentHTMLBase tag = new ComponentHTMLAttributeBase(ComponentTypes.Area);
         // tag.setInlineClosingTag(true);
         tag.setTiny(true);
@@ -63,8 +58,7 @@ public class ComponentHTMLBaseTest
     }
 
     @Test
-    public void testTabIndentRawText()
-    {
+    public void testTabIndentRawText() {
         ComponentHTMLBase tag = new ComponentHTMLAttributeBase(ComponentTypes.Area);
         tag.setText("Raw Text");
         tag.setID("testTag");
@@ -73,8 +67,7 @@ public class ComponentHTMLBaseTest
     }
 
     @Test
-    public void testTabIndent()
-    {
+    public void testTabIndent() {
         ComponentHTMLBase tag = new ComponentHTMLAttributeBase(ComponentTypes.Area);
         tag.setID("testTag");
         System.out.println(tag.toString(4));
@@ -82,8 +75,7 @@ public class ComponentHTMLBaseTest
     }
 
     @Test
-    public void testTabIndentTiny()
-    {
+    public void testTabIndentTiny() {
         ComponentHTMLBase tag = new ComponentHTMLAttributeBase(ComponentTypes.Area);
         tag.setID("testTag");
         tag.setTiny(true);
@@ -92,36 +84,28 @@ public class ComponentHTMLBaseTest
     }
 
     @Test
-    public void testTagRendering()
-    {
+    public void testTagRendering() {
         ComponentHTMLBase tag = new ComponentHTMLAttributeBase(ComponentTypes.Area);
         tag.setID("testTag");
         tag.setTiny(true);
         Assertions.assertEquals("<area id=\"testTag\"></area>", tag.toString(true));
         Assertions.assertTrue(tag.toJson().contains("\"componentClass\""));
-
     }
 
     @Test
-    public void testClone()
-    {
+    public void testClone() {
         Div shell = new Div();
 
         shell.setID("shell");
-        //shell.addJavaScriptReference(JQueryReferencePool.JQueryV2.getJavaScriptReference());
-        shell.addEvent(new ClickAdapter(new Div())
-        {
+        // shell.addJavaScriptReference(JQueryReferencePool.JQueryV2.getJavaScriptReference());
+        shell.addEvent(new ClickAdapter(new Div()) {
             @Override
-            public Uni<Void> onClick(AjaxCall call, AjaxResponse response)
-            {
-                throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+            public Uni<Void> onClick(AjaxCall call, AjaxResponse response) {
+                throw new UnsupportedOperationException(
+                        "Not supported yet."); // To change body of generated methods, choose Tools | Templates.
             }
         });
-        Event.class.cast(shell.getEvents()
-                              .stream()
-                              .findFirst()
-                              .get())
-                   .setID("clickEvent");
+        Event.class.cast(shell.getEvents().stream().findFirst().get()).setID("clickEvent");
         String eventJson = shell.toJson();
         Assertions.assertTrue(eventJson.contains("\"events\""));
         Assertions.assertTrue(eventJson.contains("\"clickEvent\""));
@@ -132,58 +116,56 @@ public class ComponentHTMLBaseTest
         Assertions.assertEquals(1, ((Div) shell2).getEvents().size());
         System.out.println(shell);
         System.out.println(shell2);
-        String shellExpected = "{\n" +
-                "  \"id\" : \"shell\",\n" +
-                "  \"componentType\" : \"abbreviation\",\n" +
-                "  \"tiny\" : false,\n" +
-                "  \"configured\" : true,\n" +
-                "  \"initialized\" : true,\n" +
-                "  \"touched\" : false,\n" +
-                "  \"sortOrder\" : 1000,\n" +
-                "  \"renderAfterLoad\" : false,\n" +
-                "  \"javascriptRenderedElsewhere\" : false,\n" +
-                "  \"events\" : [ {\n" +
-                "    \"id\" : \"clickEvent\",\n" +
-                "    \"componentType\" : \"event\",\n" +
-                "    \"tiny\" : false,\n" +
-                "    \"configured\" : true,\n" +
-                "    \"initialized\" : true,\n" +
-                "    \"touched\" : false,\n" +
-                "    \"sortOrder\" : 1000,\n" +
-                "    \"name\" : \"click\",\n" +
-                "    \"renderAfterLoad\" : false,\n" +
-                "    \"javascriptRenderedElsewhere\" : false,\n" +
-                "    \"registeredComponents\" : [ \"com.jwebmp.core.base.html.Div\" ],\n" +
-                "    \"eventType\" : \"click\"\n" +
-                "  } ],\n" +
-                "  \"componentClass\" : \"com.jwebmp.core.base.ComponentEventBase\"\n" +
-                "}";
-        String shell2Expected = "{\n" +
-                "  \"id\" : \"shell2\",\n" +
-                "  \"componentType\" : \"abbreviation\",\n" +
-                "  \"tiny\" : false,\n" +
-                "  \"configured\" : true,\n" +
-                "  \"initialized\" : true,\n" +
-                "  \"touched\" : false,\n" +
-                "  \"sortOrder\" : 1000,\n" +
-                "  \"renderAfterLoad\" : false,\n" +
-                "  \"javascriptRenderedElsewhere\" : false,\n" +
-                "  \"events\" : [ {\n" +
-                "    \"id\" : \"clickEvent\",\n" +
-                "    \"componentType\" : \"event\",\n" +
-                "    \"tiny\" : false,\n" +
-                "    \"configured\" : true,\n" +
-                "    \"initialized\" : true,\n" +
-                "    \"touched\" : false,\n" +
-                "    \"sortOrder\" : 1000,\n" +
-                "    \"name\" : \"click\",\n" +
-                "    \"renderAfterLoad\" : false,\n" +
-                "    \"javascriptRenderedElsewhere\" : false,\n" +
-                "    \"registeredComponents\" : [ \"com.jwebmp.core.base.html.Div\" ],\n" +
-                "    \"eventType\" : \"click\"\n" +
-                "  } ],\n" +
-                "  \"componentClass\" : \"com.jwebmp.core.base.ComponentEventBase\"\n" +
-                "}";
+        String shellExpected = "{\n" + "  \"id\" : \"shell\",\n"
+                + "  \"componentType\" : \"abbreviation\",\n"
+                + "  \"tiny\" : false,\n"
+                + "  \"configured\" : true,\n"
+                + "  \"initialized\" : true,\n"
+                + "  \"touched\" : false,\n"
+                + "  \"sortOrder\" : 1000,\n"
+                + "  \"renderAfterLoad\" : false,\n"
+                + "  \"javascriptRenderedElsewhere\" : false,\n"
+                + "  \"events\" : [ {\n"
+                + "    \"id\" : \"clickEvent\",\n"
+                + "    \"componentType\" : \"event\",\n"
+                + "    \"tiny\" : false,\n"
+                + "    \"configured\" : true,\n"
+                + "    \"initialized\" : true,\n"
+                + "    \"touched\" : false,\n"
+                + "    \"sortOrder\" : 1000,\n"
+                + "    \"name\" : \"click\",\n"
+                + "    \"renderAfterLoad\" : false,\n"
+                + "    \"javascriptRenderedElsewhere\" : false,\n"
+                + "    \"registeredComponents\" : [ \"com.jwebmp.core.base.html.Div\" ],\n"
+                + "    \"eventType\" : \"click\"\n"
+                + "  } ],\n"
+                + "  \"componentClass\" : \"com.jwebmp.core.base.ComponentEventBase\"\n"
+                + "}";
+        String shell2Expected = "{\n" + "  \"id\" : \"shell2\",\n"
+                + "  \"componentType\" : \"abbreviation\",\n"
+                + "  \"tiny\" : false,\n"
+                + "  \"configured\" : true,\n"
+                + "  \"initialized\" : true,\n"
+                + "  \"touched\" : false,\n"
+                + "  \"sortOrder\" : 1000,\n"
+                + "  \"renderAfterLoad\" : false,\n"
+                + "  \"javascriptRenderedElsewhere\" : false,\n"
+                + "  \"events\" : [ {\n"
+                + "    \"id\" : \"clickEvent\",\n"
+                + "    \"componentType\" : \"event\",\n"
+                + "    \"tiny\" : false,\n"
+                + "    \"configured\" : true,\n"
+                + "    \"initialized\" : true,\n"
+                + "    \"touched\" : false,\n"
+                + "    \"sortOrder\" : 1000,\n"
+                + "    \"name\" : \"click\",\n"
+                + "    \"renderAfterLoad\" : false,\n"
+                + "    \"javascriptRenderedElsewhere\" : false,\n"
+                + "    \"registeredComponents\" : [ \"com.jwebmp.core.base.html.Div\" ],\n"
+                + "    \"eventType\" : \"click\"\n"
+                + "  } ],\n"
+                + "  \"componentClass\" : \"com.jwebmp.core.base.ComponentEventBase\"\n"
+                + "}";
         //		Assertions.assertEquals(shell.toString(), shellExpected);
         //		Assertions.assertEquals(shell2.toString(), shell2Expected);
     }

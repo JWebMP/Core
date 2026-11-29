@@ -24,20 +24,15 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class QuotationTest
-{
+public class QuotationTest {
 
-    public QuotationTest()
-    {
-    }
+    public QuotationTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Quotation q = new Quotation("q");
         q.setID("id");
         System.out.println(q.toString(true));
         assertEquals("" + "<q id=\"id\"></q>", q.toString(true));
     }
-
 }

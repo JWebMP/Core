@@ -52,20 +52,18 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class WordBreak<J extends WordBreak<J>>
-		extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoIDTag, NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
+        extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoIDTag, NoNewLineBeforeClosingTag, NoNewLineForRawText {
 
-	/**
-	 * Static instance of Word Break
-	 */
-	public static final WordBreak wordBreakInstance = new WordBreak();
-	
-	/**
-	 * Singleton instance of word breaks
-	 */
-	private WordBreak()
-	{
-		super(ComponentTypes.WordBreak);
-	}
+    /**
+     * Static instance of Word Break
+     */
+    public static final WordBreak wordBreakInstance = new WordBreak();
+
+    /**
+     * Singleton instance of word breaks
+     */
+    private WordBreak() {
+        super(ComponentTypes.WordBreak);
+    }
 }

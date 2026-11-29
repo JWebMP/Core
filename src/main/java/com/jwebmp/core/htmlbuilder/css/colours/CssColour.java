@@ -24,8 +24,4 @@ import com.jwebmp.core.htmlbuilder.css.enumarations.CSSAnnotationType;
  * @author GedMarc
  */
 @CSSAnnotationType
-public interface CssColour<T extends CSSEnumeration>
-		extends CSSEnumeration<T>
-{
-
-}
+public interface CssColour<T extends CSSEnumeration> extends CSSEnumeration<T> {}

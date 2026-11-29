@@ -30,12 +30,9 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * @author MMagon
  */
-public class HtmlTest
-        extends BaseTestClass
-{
+public class HtmlTest extends BaseTestClass {
 
-    public HtmlTest()
-    {
+    public HtmlTest() {
         System.out.println("Testing <HTML> Tag");
     }
 
@@ -43,9 +40,8 @@ public class HtmlTest
      * Test of getMinimumBrowserSupport method, of class HTML.
      */
     @Test
-    public void testGetMinimumBrowserSupport()
-    {
-        //System.out.println("getMinimumBrowserSupport");
+    public void testGetMinimumBrowserSupport() {
+        // System.out.println("getMinimumBrowserSupport");
         Html instance = new HtmlImpl();
         instance.setBrowser(Browsers.Firefox19);
         Browsers expResult = Browsers.Firefox19;
@@ -57,9 +53,8 @@ public class HtmlTest
      * Test of setMinimumBrowserSupport method, of class HTML.
      */
     @Test
-    public void testSetMinimumBrowserSupport()
-    {
-        //System.out.println("setMinimumBrowserSupport");
+    public void testSetMinimumBrowserSupport() {
+        // System.out.println("setMinimumBrowserSupport");
         Browsers minimumBrowserSupport = null;
         Html instance = new HtmlImpl();
         instance.setBrowser(Browsers.Firefox19);
@@ -69,17 +64,13 @@ public class HtmlTest
     }
 
     @Test
-    public void testOutput()
-    {
-        //System.out.println("testOutput");
+    public void testOutput() {
+        // System.out.println("testOutput");
         Html instance = new HtmlImpl();
         instance.setBrowser(Browsers.Firefox19);
         System.out.println(instance.toString(true));
-        String expResult = "<!DOCTYPE html>\n" +
-                "<html>\n" +
-                "\t<head></head>\n" +
-                "\t<body id=\"body\"></body>\n" +
-                "</html>";
+        String expResult =
+                "<!DOCTYPE html>\n" + "<html>\n" + "\t<head></head>\n" + "\t<body id=\"body\"></body>\n" + "</html>";
         String result = instance.toString(true);
         assertEquals(expResult, result);
 
@@ -90,12 +81,9 @@ public class HtmlTest
         assertEquals(expResult, result);
     }
 
-    public class HtmlImpl
-            extends Page<HtmlImpl>
-    {
+    public class HtmlImpl extends Page<HtmlImpl> {
 
-        public HtmlImpl()
-        {
+        public HtmlImpl() {
             super();
             setBrowser(Browsers.Chrome);
         }

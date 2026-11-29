@@ -27,10 +27,8 @@ import com.jwebmp.core.htmlbuilder.css.annotations.CSSImplementationValue;
  *
  * @author GedMarc
  */
-public class ColourCSSImpl
-        extends CSSImplementationAdapter<ColourCSS, ColourCSSImpl>
-        implements CSSImplementationValue, CSSImplementationClass<ColourCSS, ColourCSSImpl>
-{
+public class ColourCSSImpl extends CSSImplementationAdapter<ColourCSS, ColourCSSImpl>
+        implements CSSImplementationValue, CSSImplementationClass<ColourCSS, ColourCSSImpl> {
     /**
      * The actual value
      */
@@ -39,9 +37,8 @@ public class ColourCSSImpl
     /**
      * Constructs a new Colour CSS
      */
-    public ColourCSSImpl()
-    {
-        //No need for anything here
+    public ColourCSSImpl() {
+        // No need for anything here
     }
 
     /**
@@ -49,8 +46,7 @@ public class ColourCSSImpl
      *
      * @param value
      */
-    public ColourCSSImpl(String value)
-    {
+    public ColourCSSImpl(String value) {
         this.value = value;
     }
 
@@ -59,18 +55,17 @@ public class ColourCSSImpl
      *
      * @param value
      */
-    public void setValue(String value)
-    {
+    public void setValue(String value) {
         this.value = value;
     }
 
-    public ColourCSSImpl setValue(ColourRGBAImpl value)
-    {
-        this.value = new ColourRGBAImpl().setBlue(value.Blue())
-                                         .setGreen(value.Green())
-                                         .setRed(value.Red())
-                                         .setAlpha(value.Alpha())
-                                         .toString();
+    public ColourCSSImpl setValue(ColourRGBAImpl value) {
+        this.value = new ColourRGBAImpl()
+                .setBlue(value.Blue())
+                .setGreen(value.Green())
+                .setRed(value.Red())
+                .setAlpha(value.Alpha())
+                .toString();
         return this;
     }
 
@@ -80,8 +75,7 @@ public class ColourCSSImpl
      * @param value
      * @return
      */
-    public ColourCSSImpl setValue(ColourCSSImpl value)
-    {
+    public ColourCSSImpl setValue(ColourCSSImpl value) {
         this.value = value.value();
         return this;
     }
@@ -91,8 +85,8 @@ public class ColourCSSImpl
      * Returns the actual value
      *
      * @return
-     */ public String value()
-    {
+     */
+    public String value() {
         return value;
     }
 
@@ -102,8 +96,7 @@ public class ColourCSSImpl
      * @param value
      * @return
      */
-    public ColourCSSImpl setValue(ColourNames value)
-    {
+    public ColourCSSImpl setValue(ColourNames value) {
         this.value = value.toString();
         return this;
     }
@@ -114,8 +107,7 @@ public class ColourCSSImpl
      * @param value
      * @return
      */
-    public ColourCSSImpl setValue(ColourHexImpl value)
-    {
+    public ColourCSSImpl setValue(ColourHexImpl value) {
         this.value = value.toString();
         return this;
     }
@@ -126,12 +118,12 @@ public class ColourCSSImpl
      * @param value
      * @return
      */
-    public ColourCSSImpl setValue(ColourRGBImpl value)
-    {
-        this.value = new ColourRGBImpl().setBlue(value.Blue())
-                                        .setGreen(value.Green())
-                                        .setRed(value.Red())
-                                        .toString();
+    public ColourCSSImpl setValue(ColourRGBImpl value) {
+        this.value = new ColourRGBImpl()
+                .setBlue(value.Blue())
+                .setGreen(value.Green())
+                .setRed(value.Red())
+                .toString();
         return this;
     }
 
@@ -141,9 +133,7 @@ public class ColourCSSImpl
      * @return
      */
     @Override
-    public String toString()
-    {
+    public String toString() {
         return value == null ? "" : value;
     }
-
 }

@@ -53,9 +53,7 @@ import com.jwebmp.core.htmlbuilder.javascript.events.commandevent.OnComponentLoa
  *
  * @author GedMarc
  */
-public enum EventTypes
-        implements Comparable<EventTypes>, com.jwebmp.core.services.IEventTypes<EventTypes>
-{
+public enum EventTypes implements Comparable<EventTypes>, com.jwebmp.core.services.IEventTypes<EventTypes> {
     /**
      * Sends an Ajax call to the server to perform any command on document render. Very flexible, Maybe overly so
      */
@@ -263,8 +261,7 @@ public enum EventTypes
      * @param classType
      * @param groupedType
      */
-    EventTypes(Class classType, Class groupedType)
-    {
+    EventTypes(Class classType, Class groupedType) {
         this.classType = classType;
         ajaxOptionsReturn = groupedType;
     }
@@ -275,8 +272,7 @@ public enum EventTypes
      * @return Get the class type that this AJAX event type is matched to
      */
     @Override
-    public Class getClassType()
-    {
+    public Class getClassType() {
         return classType;
     }
 
@@ -286,22 +282,18 @@ public enum EventTypes
      * @return Gets the Ajax Event Types that this event is linked to
      */
     @Override
-    public Class getAjaxOptionsReturn()
-    {
+    public Class getAjaxOptionsReturn() {
         return ajaxOptionsReturn;
     }
 
     @Override
-    public Enum from(String s)
-    {
+    public Enum from(String s) {
         return valueOf(s);
     }
 
     @Override
     @JsonValue
-    public String toString()
-    {
+    public String toString() {
         return name().toLowerCase();
     }
-
 }

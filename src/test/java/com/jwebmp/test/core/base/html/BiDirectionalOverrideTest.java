@@ -23,23 +23,18 @@ import org.junit.jupiter.api.Test;
 /**
  * @author MMagon
  */
-public class BiDirectionalOverrideTest
-{
+public class BiDirectionalOverrideTest {
 
-    public BiDirectionalOverrideTest()
-    {
-    }
+    public BiDirectionalOverrideTest() {}
 
     /**
      * Test of setText method, of class BiDirectionalIsolation.
      */
     @Test
-    public void testSetText()
-    {
+    public void testSetText() {
         BiDirectionalOverride bdo = new BiDirectionalOverride();
         bdo.setText("set text demo");
         System.out.println(bdo.toString(true));
         Assertions.assertEquals("<bdo>set text demo</bdo>", bdo.toString(true));
     }
-
 }

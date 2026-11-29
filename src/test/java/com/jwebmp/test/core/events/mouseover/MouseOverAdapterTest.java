@@ -27,42 +27,28 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MouseOverAdapterTest
-        extends BaseTestClass
-{
+public class MouseOverAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        MouseOverAdapter aa = new MouseOverAdapter(test)
-        {
+        MouseOverAdapter aa = new MouseOverAdapter(test) {
             @Override
-            public void onMouseOver(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onMouseOver(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
 
     @Test
-    public void testDirective()
-    {
+    public void testDirective() {
         Div test = new DivSimple<>();
         test.setID("test");
 
-        MouseOverAdapter aa = new MouseOverAdapter(test)
-        {
+        MouseOverAdapter aa = new MouseOverAdapter(test) {
             @Override
-            public void onMouseOver(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onMouseOver(AjaxCall call, AjaxResponse response) {}
         };
         System.out.println(test.toString(0));
-
     }
 }

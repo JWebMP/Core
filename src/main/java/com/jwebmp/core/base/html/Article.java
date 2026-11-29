@@ -66,26 +66,22 @@ import java.io.Serializable;
  * @since 2014/10/26
  */
 public class Article<J extends Article<J>>
-		extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText, Serializable
-{
-	/**
-	 * Constructs a new instance of article
-	 */
-	public Article()
-	{
-		this(null);
-	}
+        extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText, Serializable {
+    /**
+     * Constructs a new instance of article
+     */
+    public Article() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new article instance
-	 *
-	 * @param text
-	 */
-	public Article(String text)
-	{
-		super(ComponentTypes.Article.getComponentTag(), ComponentTypes.Article);
-		setText(text);
-	}
-
+    /**
+     * Constructs a new article instance
+     *
+     * @param text
+     */
+    public Article(String text) {
+        super(ComponentTypes.Article.getComponentTag(), ComponentTypes.Article);
+        setText(text);
+    }
 }

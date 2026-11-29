@@ -23,21 +23,16 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class FigureCaptionTest
-{
+public class FigureCaptionTest {
 
-    public FigureCaptionTest()
-    {
-    }
+    public FigureCaptionTest() {}
 
     @Test
-    public void testFigureCaption()
-    {
+    public void testFigureCaption() {
         FigureCaption fc = new FigureCaption();
         fc.setID("id");
         fc.setText("This is FC");
         System.out.println(fc.toString(true));
         Assertions.assertEquals("<figcaption id=\"id\">This is FC</figcaption>", fc.toString(true));
     }
-
 }

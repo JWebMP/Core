@@ -34,40 +34,46 @@ import java.lang.annotation.*;
  * @since 18 Jan 2016
  * 		see http://www.w3schools.com/css/css_border.asp
  */
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface BorderLeftCSS
-{
+public @interface BorderLeftCSS {
 
-	/**
-	 * Sets the colour of the left border
-	 *
-	 * @return
-	 */
-	ColourCSS BorderLeftColor() default @ColourCSS;
+    /**
+     * Sets the colour of the left border
+     *
+     * @return
+     */
+    ColourCSS BorderLeftColor() default @ColourCSS;
 
-	/**
-	 * Sets the colour of the left border
-	 *
-	 * @return
-	 */
-	ColourNames BorderLeftColor$() default ColourNames.Unset;
+    /**
+     * Sets the colour of the left border
+     *
+     * @return
+     */
+    ColourNames BorderLeftColor$() default ColourNames.Unset;
 
-	/**
-	 * Sets the style of the left border
-	 *
-	 * @return
-	 */
-	BorderStyles BorderLeftStyle() default BorderStyles.Unset;
+    /**
+     * Sets the style of the left border
+     *
+     * @return
+     */
+    BorderStyles BorderLeftStyle() default BorderStyles.Unset;
 
-	/**
-	 * Sets the width of the left border
-	 *
-	 * @return
-	 */
-	MeasurementCSS BorderLeftWidth() default @MeasurementCSS;
-
+    /**
+     * Sets the width of the left border
+     *
+     * @return
+     */
+    MeasurementCSS BorderLeftWidth() default @MeasurementCSS;
 }

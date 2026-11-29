@@ -22,19 +22,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class RegularExpressionsTest
-{
+public class RegularExpressionsTest {
 
-	public RegularExpressionsTest()
-	{
-	}
+    public RegularExpressionsTest() {}
 
-	@Test
-	public void testSomeMethod()
-	{
-		RegularExpressionsDTO re = new RegularExpressionsDTO();
-		re.addExpression("TextField", "asdf");
-		System.out.println(re.toString());
-	}
-
+    @Test
+    public void testSomeMethod() {
+        RegularExpressionsDTO re = new RegularExpressionsDTO();
+        re.addExpression("TextField", "asdf");
+        System.out.println(re.toString());
+    }
 }

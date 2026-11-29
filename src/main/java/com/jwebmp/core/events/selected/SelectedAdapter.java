@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.selected;
 
-
 import com.guicedee.client.*;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -41,34 +40,26 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class SelectedAdapter<J extends SelectedAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class SelectedAdapter<J extends SelectedAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public SelectedAdapter(Option component)
-    {
+    public SelectedAdapter(Option component) {
         super(EventTypes.selected, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onSelected(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             SelectedAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -80,23 +71,18 @@ public abstract class SelectedAdapter<J extends SelectedAdapter<J>>
      */
     public abstract void onSelected(AjaxCall<?> call, AjaxResponse<?> response);
 
-
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnSelectedService> services = IGuiceContext.instance()
-                                                        .getLoader(IOnSelectedService.class, ServiceLoader.load(IOnSelectedService.class));
+                .getLoader(IOnSelectedService.class, ServiceLoader.load(IOnSelectedService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -106,10 +92,8 @@ public abstract class SelectedAdapter<J extends SelectedAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnSelectedService> services = IGuiceContext
-                .instance()
+    private void onCreate() {
+        Set<IOnSelectedService> services = IGuiceContext.instance()
                 .getLoader(IOnSelectedService.class, ServiceLoader.load(IOnSelectedService.class));
         services.forEach(service -> service.onCreate(this));
     }

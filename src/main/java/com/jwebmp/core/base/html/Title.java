@@ -51,49 +51,49 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since 2013/11/12
  */
 public class Title<J extends Title<J>>
-		extends Component<IComponentHierarchyBase<?,?>, NoAttributes, NoFeatures, NoEvents, J>
-		implements NoIDTag, HeadChildren, OneValidTag, NoClassAttribute, NoNewLineForRawText, NoNewLineBeforeChildren, NoNewLineBeforeClosingTag
-{
+        extends Component<IComponentHierarchyBase<?, ?>, NoAttributes, NoFeatures, NoEvents, J>
+        implements NoIDTag,
+                HeadChildren,
+                OneValidTag,
+                NoClassAttribute,
+                NoNewLineForRawText,
+                NoNewLineBeforeChildren,
+                NoNewLineBeforeClosingTag {
 
+    /**
+     * Constructs a blank title
+     */
+    public Title() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a blank title
-	 */
-	public Title()
-	{
-		this(null);
-	}
+    /**
+     * Constructs a header title
+     *
+     * @param title
+     * 		The title of the page
+     */
+    public Title(String title) {
+        super("title", ComponentTypes.HeadTitle);
+        setText(title);
+    }
 
-	/**
-	 * Constructs a header title
-	 *
-	 * @param title
-	 * 		The title of the page
-	 */
-	public Title(String title)
-	{
-		super("title", ComponentTypes.HeadTitle);
-		setText(title);
-	}
+    /**
+     * Returns the current set title
+     *
+     * @return
+     */
+    public String getTitle() {
+        return getText(0).toString();
+    }
 
-	/**
-	 * Returns the current set title
-	 *
-	 * @return
-	 */
-	public String getTitle()
-	{
-		return getText(0).toString();
-	}
-
-	/**
-	 * Sets the pages title.
-	 *
-	 * @param title
-	 * 		The title of the page
-	 */
-	public void setTitle(String title)
-	{
-		setText(title);
-	}
+    /**
+     * Sets the pages title.
+     *
+     * @param title
+     * 		The title of the page
+     */
+    public void setTitle(String title) {
+        setText(title);
+    }
 }

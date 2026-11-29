@@ -35,157 +35,164 @@ import java.lang.annotation.*;
  * 		see http://www.w3schools.com/css/css_border.asp
  */
 @CSSAnnotationType
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @Documented
-public @interface BorderCSS
-{
+public @interface BorderCSS {
 
-	/**
-	 * The border shorthand property sets all the border properties in one declaration.
-	 *
-	 * @return
-	 */
-	Border Border() default @Border;
+    /**
+     * The border shorthand property sets all the border properties in one declaration.
+     *
+     * @return
+     */
+    Border Border() default @Border;
 
-	/**
-	 * The border-top shorthand property sets all the top border properties in one declaration.
-	 *
-	 * @return
-	 */
-	BorderBottomCSS BorderBottom() default @BorderBottomCSS;
+    /**
+     * The border-top shorthand property sets all the top border properties in one declaration.
+     *
+     * @return
+     */
+    BorderBottomCSS BorderBottom() default @BorderBottomCSS;
 
-	/**
-	 * The border-top shorthand property sets all the top border properties in one declaration.
-	 *
-	 * @return
-	 */
-	BorderBottomCSS BorderLeft() default @BorderBottomCSS;
+    /**
+     * The border-top shorthand property sets all the top border properties in one declaration.
+     *
+     * @return
+     */
+    BorderBottomCSS BorderLeft() default @BorderBottomCSS;
 
-	/**
-	 * The border-top shorthand property sets all the top border properties in one declaration.
-	 *
-	 * @return
-	 */
-	BorderBottomCSS BorderRight() default @BorderBottomCSS;
+    /**
+     * The border-top shorthand property sets all the top border properties in one declaration.
+     *
+     * @return
+     */
+    BorderBottomCSS BorderRight() default @BorderBottomCSS;
 
-	/**
-	 * The border-top shorthand property sets all the top border properties in one declaration.
-	 *
-	 * @return
-	 */
-	BorderBottomCSS BorderTop() default @BorderBottomCSS;
+    /**
+     * The border-top shorthand property sets all the top border properties in one declaration.
+     *
+     * @return
+     */
+    BorderBottomCSS BorderTop() default @BorderBottomCSS;
 
-	/**
-	 * Sets the color of the bottom border
-	 *
-	 * @return
-	 */
-	ColourCSS BorderBottomColor() default @ColourCSS;
+    /**
+     * Sets the color of the bottom border
+     *
+     * @return
+     */
+    ColourCSS BorderBottomColor() default @ColourCSS;
 
-	/**
-	 * Sets the color of the bottom border
-	 *
-	 * @return
-	 */
-	ColourNames BorderBottomColor$() default ColourNames.Unset;
+    /**
+     * Sets the color of the bottom border
+     *
+     * @return
+     */
+    ColourNames BorderBottomColor$() default ColourNames.Unset;
 
-	/**
-	 * Sets the Style of the bottom border
-	 *
-	 * @return
-	 */
-	BorderStyles BorderBottomStyle() default BorderStyles.Unset;
+    /**
+     * Sets the Style of the bottom border
+     *
+     * @return
+     */
+    BorderStyles BorderBottomStyle() default BorderStyles.Unset;
 
-	/**
-	 * Sets the width of the bottom border
-	 *
-	 * @return
-	 */
-	MeasurementCSS BorderBottomWidth() default @MeasurementCSS;
+    /**
+     * Sets the width of the bottom border
+     *
+     * @return
+     */
+    MeasurementCSS BorderBottomWidth() default @MeasurementCSS;
 
-	/**
-	 * Sets the colour of the left border
-	 *
-	 * @return
-	 */
-	ColourCSS BorderLeftColor() default @ColourCSS;
+    /**
+     * Sets the colour of the left border
+     *
+     * @return
+     */
+    ColourCSS BorderLeftColor() default @ColourCSS;
 
-	/**
-	 * Sets the colour of the left border
-	 *
-	 * @return
-	 */
-	ColourNames BorderLeftColor$() default ColourNames.Unset;
+    /**
+     * Sets the colour of the left border
+     *
+     * @return
+     */
+    ColourNames BorderLeftColor$() default ColourNames.Unset;
 
-	/**
-	 * Sets the style of the left border
-	 *
-	 * @return
-	 */
-	BorderStyles BorderLeftStyle() default BorderStyles.Unset;
+    /**
+     * Sets the style of the left border
+     *
+     * @return
+     */
+    BorderStyles BorderLeftStyle() default BorderStyles.Unset;
 
-	/**
-	 * Sets the width of the left border
-	 *
-	 * @return
-	 */
-	MeasurementCSS BorderLeftWidth() default @MeasurementCSS;
+    /**
+     * Sets the width of the left border
+     *
+     * @return
+     */
+    MeasurementCSS BorderLeftWidth() default @MeasurementCSS;
 
-	/**
-	 * Sets the color of the right border
-	 *
-	 * @return
-	 */
-	ColourCSS BorderRightColor() default @ColourCSS;
+    /**
+     * Sets the color of the right border
+     *
+     * @return
+     */
+    ColourCSS BorderRightColor() default @ColourCSS;
 
-	/**
-	 * Sets the color of the right border
-	 *
-	 * @return
-	 */
-	ColourNames BorderRightColor$() default ColourNames.Unset;
+    /**
+     * Sets the color of the right border
+     *
+     * @return
+     */
+    ColourNames BorderRightColor$() default ColourNames.Unset;
 
-	/**
-	 * Sets the style of the right border
-	 *
-	 * @return
-	 */
-	BorderStyles BorderRightStyle() default BorderStyles.Unset;
+    /**
+     * Sets the style of the right border
+     *
+     * @return
+     */
+    BorderStyles BorderRightStyle() default BorderStyles.Unset;
 
-	/**
-	 * Sets the style of the right border
-	 *
-	 * @return
-	 */
-	MeasurementCSS BorderRightWidth() default @MeasurementCSS;
+    /**
+     * Sets the style of the right border
+     *
+     * @return
+     */
+    MeasurementCSS BorderRightWidth() default @MeasurementCSS;
 
-	/**
-	 * Sets the color of the top border
-	 *
-	 * @return
-	 */
-	ColourCSS BorderTopColor() default @ColourCSS;
+    /**
+     * Sets the color of the top border
+     *
+     * @return
+     */
+    ColourCSS BorderTopColor() default @ColourCSS;
 
-	/**
-	 * Sets the color of the top border
-	 *
-	 * @return
-	 */
-	ColourNames BorderTopColor$() default ColourNames.Unset;
+    /**
+     * Sets the color of the top border
+     *
+     * @return
+     */
+    ColourNames BorderTopColor$() default ColourNames.Unset;
 
-	/**
-	 * Sets the style of the top border
-	 *
-	 * @return
-	 */
-	BorderStyles BorderTopStyle() default BorderStyles.Unset;
+    /**
+     * Sets the style of the top border
+     *
+     * @return
+     */
+    BorderStyles BorderTopStyle() default BorderStyles.Unset;
 
-	/**
-	 * Sets the width of the top border
-	 *
-	 * @return
-	 */
-	MeasurementCSS BorderTopWidth() default @MeasurementCSS;
+    /**
+     * Sets the width of the top border
+     *
+     * @return
+     */
+    MeasurementCSS BorderTopWidth() default @MeasurementCSS;
 }

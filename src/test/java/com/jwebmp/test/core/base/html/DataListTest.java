@@ -24,25 +24,21 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class DataListTest
-{
+public class DataListTest {
 
-    public DataListTest()
-    {
-    }
+    public DataListTest() {}
 
     @Test
-    public void testdatalist()
-    {
+    public void testdatalist() {
         DataList dl = new DataList("browsers");
         Option o = new Option("option 1");
         dl.add(o);
         o.setID("id");
         System.out.println(dl.toString(true));
-        Assertions.assertEquals("<datalist id=\"browsers\">\n" +
-                        "\t<option id=\"id\" label=\"option 1\" value=\"option 1\">option 1</option>\n" +
-                        "</datalist>",
+        Assertions.assertEquals(
+                "<datalist id=\"browsers\">\n"
+                        + "\t<option id=\"id\" label=\"option 1\" value=\"option 1\">option 1</option>\n"
+                        + "</datalist>",
                 dl.toString(true));
     }
-
 }

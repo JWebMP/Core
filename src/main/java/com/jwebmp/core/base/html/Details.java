@@ -47,14 +47,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class Details<J extends Details<J>>
-		extends Component<DetailsChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements ParagraphChildren, PhraseChildren
-{
-	/**
-	 * Constructs a new Details section.
-	 */
-	public Details()
-	{
-		super(ComponentTypes.Details);
-	}
+        extends Component<DetailsChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements ParagraphChildren, PhraseChildren {
+    /**
+     * Constructs a new Details section.
+     */
+    public Details() {
+        super(ComponentTypes.Details);
+    }
 }

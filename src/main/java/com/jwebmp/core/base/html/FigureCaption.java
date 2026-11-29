@@ -41,14 +41,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class FigureCaption<J extends FigureCaption<J>>
-		extends Component<GlobalChildren, NoAttributes, NoFeatures, NoEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
-	/**
-	 * Defines a new Figure Captions
-	 */
-	public FigureCaption()
-	{
-		super(ComponentTypes.FigureCaption);
-	}
+        extends Component<GlobalChildren, NoAttributes, NoFeatures, NoEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText {
+    /**
+     * Defines a new Figure Captions
+     */
+    public FigureCaption() {
+        super(ComponentTypes.FigureCaption);
+    }
 }

@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.base.html;
 
-
 import com.jwebmp.core.Component;
 import com.jwebmp.core.base.html.attributes.LinkAttributes;
 import com.jwebmp.core.base.html.interfaces.GlobalChildren;
@@ -62,12 +61,8 @@ import lombok.extern.java.Log;
  * @author GedMarc
  */
 @Log
-public class Link<J extends Link<J>>
-        extends Component<GlobalChildren, LinkAttributes, GlobalFeatures, GlobalEvents, J>
-        implements BodyChildren, NoNewLineForRawText,
-                   ListItemChildren,
-                   ListChildren, FormChildren, HeadChildren
-{
+public class Link<J extends Link<J>> extends Component<GlobalChildren, LinkAttributes, GlobalFeatures, GlobalEvents, J>
+        implements BodyChildren, NoNewLineForRawText, ListItemChildren, ListChildren, FormChildren, HeadChildren {
     /**
      * The address directing to
      */
@@ -80,8 +75,7 @@ public class Link<J extends Link<J>>
     /**
      * Constructs a new A tag
      */
-    public Link()
-    {
+    public Link() {
         super("a", ComponentTypes.Link);
     }
 
@@ -91,8 +85,7 @@ public class Link<J extends Link<J>>
      *
      * @param directToAddress The address to redirect to
      */
-    public Link(String directToAddress)
-    {
+    public Link(String directToAddress) {
         this(directToAddress, null);
     }
 
@@ -103,8 +96,7 @@ public class Link<J extends Link<J>>
      * @param directToAddress The address to redirect to
      * @param targetFrameName The frame to redirect
      */
-    public Link(String directToAddress, String targetFrameName)
-    {
+    public Link(String directToAddress, String targetFrameName) {
         this(directToAddress, targetFrameName, (String) null);
     }
 
@@ -116,17 +108,14 @@ public class Link<J extends Link<J>>
      * @param targetFrameName The frame to redirect
      * @param text            Includes raw text in the link
      */
-    public Link(String directToAddress, String targetFrameName, String text)
-    {
+    public Link(String directToAddress, String targetFrameName, String text) {
         super("a", ComponentTypes.Link);
         this.directToAddress = directToAddress;
         this.targetFrameName = targetFrameName;
-        if (directToAddress != null)
-        {
+        if (directToAddress != null) {
             addAttribute(LinkAttributes.HRef, directToAddress);
         }
-        if (targetFrameName != null)
-        {
+        if (targetFrameName != null) {
             addAttribute(LinkAttributes.Target, targetFrameName);
         }
         setText(text);
@@ -140,17 +129,14 @@ public class Link<J extends Link<J>>
      * @param targetFrameName The frame to redirect
      * @param component       Includes raw text in the link
      */
-    public Link(String directToAddress, String targetFrameName, IComponentHierarchyBase<?, ?> component)
-    {
+    public Link(String directToAddress, String targetFrameName, IComponentHierarchyBase<?, ?> component) {
         super("a", ComponentTypes.Link);
         this.directToAddress = directToAddress;
         this.targetFrameName = targetFrameName;
-        if (directToAddress != null)
-        {
+        if (directToAddress != null) {
             addAttribute(LinkAttributes.HRef, directToAddress);
         }
-        if (targetFrameName != null)
-        {
+        if (targetFrameName != null) {
             addAttribute(LinkAttributes.Target, targetFrameName);
         }
         add(component);
@@ -162,8 +148,7 @@ public class Link<J extends Link<J>>
      *
      * @return The address redirecting to
      */
-    public String getDirectToAddress()
-    {
+    public String getDirectToAddress() {
         return directToAddress;
     }
 
@@ -175,8 +160,7 @@ public class Link<J extends Link<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setDirectToAddress(String directToAddress)
-    {
+    public @org.jspecify.annotations.NonNull J setDirectToAddress(String directToAddress) {
         this.directToAddress = directToAddress;
         addAttribute(LinkAttributes.HRef, directToAddress);
         return (J) this;
@@ -188,8 +172,7 @@ public class Link<J extends Link<J>>
      *
      * @return The current target frame. Can be Null
      */
-    public String getTargetFrameName()
-    {
+    public String getTargetFrameName() {
         return targetFrameName;
     }
 
@@ -201,22 +184,19 @@ public class Link<J extends Link<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setTargetFrameName(String targetFrameName)
-    {
+    public @org.jspecify.annotations.NonNull J setTargetFrameName(String targetFrameName) {
         this.targetFrameName = targetFrameName;
         addAttribute(LinkAttributes.Target, targetFrameName);
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

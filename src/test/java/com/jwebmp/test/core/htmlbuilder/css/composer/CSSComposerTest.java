@@ -35,31 +35,20 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class CSSComposerTest
-        extends BaseTestClass
-{
+public class CSSComposerTest extends BaseTestClass {
 
-    public CSSComposerTest()
-    {
-    }
+    public CSSComposerTest() {}
 
     @Test
-    public void testInnerComposer()
-    {
+    public void testInnerComposer() {
         Div d = new Div();
-        d.getCss()
-                .getBackground()
-                .setBackgroundColor$(ColourNames.DarkGoldenRod);
-        d.getCss()
-                .getBorder()
-                .setBorderBottomStyle(BorderStyles.Dotted);
+        d.getCss().getBackground().setBackgroundColor$(ColourNames.DarkGoldenRod);
+        d.getCss().getBorder().setBorderBottomStyle(BorderStyles.Dotted);
         d.setID("d");
         Div d2 = new Div();
         d2.setID("d2");
-        d2.getCss()
-                .getDimensions()
-                .setHeight(400);
-        //test block merging
+        d2.getCss().getDimensions().setHeight(400);
+        // test block merging
         Div dClone = (Div) d.cloneComponent();
         dClone.setID("cloned");
         Div dClone2 = (Div) dClone.cloneComponent();
@@ -70,15 +59,15 @@ public class CSSComposerTest
         comp.addComponent(d2);
         comp.addComponent(dClone);
         comp.addComponent(dClone2);
-        System.out.println(comp.toString()); //Direct from the factory
-        System.out.println(d.renderCss(0)); //Using the convenience method for the
-        //TODO
-        // Assertions.assertEquals("#cloned,#cloned2,#d {background-Color:darkgoldenrod;border-bottom-style:dotted}#d2 {height:400px;}", comp.toString());
+        System.out.println(comp.toString()); // Direct from the factory
+        System.out.println(d.renderCss(0)); // Using the convenience method for the
+        // TODO
+        // Assertions.assertEquals("#cloned,#cloned2,#d {background-Color:darkgoldenrod;border-bottom-style:dotted}#d2
+        // {height:400px;}", comp.toString());
     }
 
     @Test
-    public void testClassComposer()
-    {
+    public void testClassComposer() {
         Div d = new Div();
         BorderCSSObjectTest borderClassObject = new BorderCSSObjectTest();
         CSSComposer comp = new CSSComposer();
@@ -88,26 +77,19 @@ public class CSSComposerTest
     }
 
     @Test
-    public void testInnerClass()
-    {
+    public void testInnerClass() {
         InnerClass d = new InnerClass();
-        d.getCss()
-                .getBackground()
-                .setBackgroundColor$(ColourNames.DarkGoldenRod);
-        d.getCss()
-                .getBackground()
-                .setBackgroundClip(BackgroundClip.content_box);
+        d.getCss().getBackground().setBackgroundColor$(ColourNames.DarkGoldenRod);
+        d.getCss().getBackground().setBackgroundClip(BackgroundClip.content_box);
         BorderCSSObjectTest borderClassObject = new BorderCSSObjectTest();
         CSSComposer comp = new CSSComposer();
         comp.addComponent(d);
-        //comp.addComponent(borderClassObject);
+        // comp.addComponent(borderClassObject);
         System.out.println(comp.toString());
-
     }
 
     @Test
-    public void testCSSRender()
-    {
+    public void testCSSRender() {
         Page<?> p = new Page();
         Body b = new Body(p);
         InnerClass ic;
@@ -124,17 +106,12 @@ public class CSSComposerTest
     }
 
     @BackgroundCSS(BackgroundBlendMode = BackgroundBlendMode.Lighten)
-    public class InnerClass
-            extends DivSimple<InnerClass>
-    {
+    public class InnerClass extends DivSimple<InnerClass> {
 
         private H1 comp = new H1("asdf");
 
-        public InnerClass()
-        {
-            comp.getCss()
-                    .getBackground()
-                    .setBackgroundColor$(ColourNames.White);
+        public InnerClass() {
+            comp.getCss().getBackground().setBackgroundColor$(ColourNames.White);
         }
     }
 }

@@ -26,31 +26,26 @@ import com.jwebmp.core.htmlbuilder.css.annotations.CustomCSS;
  *
  * @author ANGELFIRE
  */
-public class CustomCSSImpl
-		extends CSSImplementationAdapter<CustomCSS, CustomCSSImpl>
-		implements CSSImplementationClass<CustomCSS, CustomCSSImpl>
-{
+public class CustomCSSImpl extends CSSImplementationAdapter<CustomCSS, CustomCSSImpl>
+        implements CSSImplementationClass<CustomCSS, CustomCSSImpl> {
 
+    private NameValuePairCSSImpl[] valuePair;
 
-	private NameValuePairCSSImpl[] valuePair;
+    /**
+     * A Name Value Pair for CSS Properties
+     *
+     * @return
+     */
+    public NameValuePairCSSImpl[] value() {
+        return valuePair;
+    }
 
-	/**
-	 * A Name Value Pair for CSS Properties
-	 *
-	 * @return
-	 */
-	public NameValuePairCSSImpl[] value()
-	{
-		return valuePair;
-	}
-
-	/**
-	 * Sets the name value pair
-	 *
-	 * @param valuePair
-	 */
-	public void setvalue(NameValuePairCSS[] valuePair)
-	{
-		this.valuePair = (NameValuePairCSSImpl[]) valuePair;
-	}
+    /**
+     * Sets the name value pair
+     *
+     * @param valuePair
+     */
+    public void setvalue(NameValuePairCSS[] valuePair) {
+        this.valuePair = (NameValuePairCSSImpl[]) valuePair;
+    }
 }

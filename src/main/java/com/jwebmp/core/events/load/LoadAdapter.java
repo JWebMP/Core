@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.load;
 
-
 import com.guicedee.client.*;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,35 +37,26 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class LoadAdapter<J extends LoadAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class LoadAdapter<J extends LoadAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public LoadAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public LoadAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.load, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onLoad(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             LoadAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -81,18 +71,15 @@ public abstract class LoadAdapter<J extends LoadAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
-        Set<IOnLoadService> services = IGuiceContext.instance()
-                                                    .getLoader(IOnLoadService.class, ServiceLoader.load(IOnLoadService.class));
+    private void onCall() {
+        Set<IOnLoadService> services =
+                IGuiceContext.instance().getLoader(IOnLoadService.class, ServiceLoader.load(IOnLoadService.class));
         services.forEach(service -> service.onCall(this));
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -102,11 +89,9 @@ public abstract class LoadAdapter<J extends LoadAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnLoadService> services = IGuiceContext
-                .instance()
-                .getLoader(IOnLoadService.class, ServiceLoader.load(IOnLoadService.class));
+    private void onCreate() {
+        Set<IOnLoadService> services =
+                IGuiceContext.instance().getLoader(IOnLoadService.class, ServiceLoader.load(IOnLoadService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

@@ -53,25 +53,22 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since forever
  */
 public class Superscript<J extends Superscript<J>>
-		extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText, ParagraphChildren, PhraseChildren
-{
-	/**
-	 * Constructs and empty super script tag
-	 */
-	public Superscript()
-	{
-		this(null);
-	}
+        extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText, ParagraphChildren, PhraseChildren {
+    /**
+     * Constructs and empty super script tag
+     */
+    public Superscript() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new superscript tag with the given raw text
-	 *
-	 * @param text
-	 */
-	public Superscript(String text)
-	{
-		super("sup", ComponentTypes.SuperScript);
-		setText(text);
-	}
+    /**
+     * Constructs a new superscript tag with the given raw text
+     *
+     * @param text
+     */
+    public Superscript(String text) {
+        super("sup", ComponentTypes.SuperScript);
+        setText(text);
+    }
 }

@@ -24,16 +24,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class ParameterTest
-{
+public class ParameterTest {
 
-    public ParameterTest()
-    {
-    }
+    public ParameterTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Parameter p1 = new Parameter();
         p1.setID("id");
         ObjectTag ot = new ObjectTag();
@@ -41,7 +37,7 @@ public class ParameterTest
         ot.add(p1);
 
         System.out.println(ot.toString(true));
-        Assertions.assertEquals("<object id=\"ot\">\n" + "	<param id=\"id\"></param>\n" + "</object>", ot.toString(true));
+        Assertions.assertEquals(
+                "<object id=\"ot\">\n" + "	<param id=\"id\"></param>\n" + "</object>", ot.toString(true));
     }
-
 }

@@ -57,14 +57,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Forever
  */
 public class Abbreviation<J extends Abbreviation<J>>
-		extends Component<AbbreviationChildren, AbbreviationAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
-	/**
-	 * Constructs a new Abbreviation Tag
-	 */
-	public Abbreviation()
-	{
-		super(ComponentTypes.Abbreviation.getComponentTag(), ComponentTypes.Abbreviation);
-	}
+        extends Component<AbbreviationChildren, AbbreviationAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText {
+    /**
+     * Constructs a new Abbreviation Tag
+     */
+    public Abbreviation() {
+        super(ComponentTypes.Abbreviation.getComponentTag(), ComponentTypes.Abbreviation);
+    }
 }

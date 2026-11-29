@@ -53,17 +53,13 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * 		<p>
  * @since Mar 1, 2015
  */
-public class S<J extends S<J>>
-		extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements ParagraphChildren, NoNewLineForRawText, NoNewLineBeforeClosingTag
-{
+public class S<J extends S<J>> extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements ParagraphChildren, NoNewLineForRawText, NoNewLineBeforeClosingTag {
 
-
-	/**
-	 * Constructs a new instance of S
-	 */
-	public S()
-	{
-		super(ComponentTypes.S);
-	}
+    /**
+     * Constructs a new instance of S
+     */
+    public S() {
+        super(ComponentTypes.S);
+    }
 }

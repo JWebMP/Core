@@ -59,16 +59,13 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since 2012/10/01
  */
 public class TableFooterGroup<J extends TableFooterGroup<J>>
-		extends Component<TableFooterGroupChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements TableChildren
-{
+        extends Component<TableFooterGroupChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements TableChildren {
 
-
-	/**
-	 * Constructs a new Table Footer Group
-	 */
-	public TableFooterGroup()
-	{
-		super(ComponentTypes.TableFooterGroup);
-	}
+    /**
+     * Constructs a new Table Footer Group
+     */
+    public TableFooterGroup() {
+        super(ComponentTypes.TableFooterGroup);
+    }
 }

@@ -56,16 +56,14 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 @SuppressWarnings("MissingClassJavaDoc")
 public class Style<C extends GlobalChildren, J extends Style<C, J>>
         extends ComponentHierarchyBase<C, StyleAttributes, NoFeatures, NoEvents, J>
-        implements NoIDTag, HeadChildren, NoClassAttribute
-{
+        implements NoIDTag, HeadChildren, NoClassAttribute {
     /**
      * Constructs a new blank Style tag
      */
-    public Style()
-    {
+    public Style() {
         super(ComponentTypes.Style);
-        //get warnings in typescript now
-        //addAttribute(StyleAttributes.Type, "text/css");
+        // get warnings in typescript now
+        // addAttribute(StyleAttributes.Type, "text/css");
     }
 
     /**
@@ -74,8 +72,7 @@ public class Style<C extends GlobalChildren, J extends Style<C, J>>
      *
      * @return The generated css
      */
-    public String getCSS()
-    {
+    public String getCSS() {
         return getText(0).toString();
     }
 
@@ -85,8 +82,7 @@ public class Style<C extends GlobalChildren, J extends Style<C, J>>
      *
      * @param cssString The css String (raw txt)
      */
-    public void setCSS(String cssString)
-    {
+    public void setCSS(String cssString) {
         setText(cssString);
     }
 
@@ -94,8 +90,7 @@ public class Style<C extends GlobalChildren, J extends Style<C, J>>
      * @see com.jwebmp.core.base.ComponentHierarchyBase#hashCode()
      */
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return getText(0).hashCode();
     }
 
@@ -103,18 +98,12 @@ public class Style<C extends GlobalChildren, J extends Style<C, J>>
      * @see com.jwebmp.core.base.ComponentHierarchyBase#equals(Object)
      */
     @Override
-    public boolean equals(Object o)
-    {
-        if (o == null)
-        {
+    public boolean equals(Object o) {
+        if (o == null) {
             return false;
         }
-        if (Style.class.isAssignableFrom(o.getClass()))
-        {
-            return getText(0).toString()
-                             .equals(((Style<?, ?>) o)
-                                     .getText(0)
-                                     .toString());
+        if (Style.class.isAssignableFrom(o.getClass())) {
+            return getText(0).toString().equals(((Style<?, ?>) o).getText(0).toString());
         }
         return false;
     }

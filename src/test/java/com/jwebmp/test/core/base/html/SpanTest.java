@@ -24,20 +24,15 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class SpanTest
-{
+public class SpanTest {
 
-    public SpanTest()
-    {
-    }
+    public SpanTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Span s = new Span();
         s.setID("id");
         System.out.println(s.toString(true));
         assertEquals("" + "<span id=\"id\"></span>", s.toString(true));
     }
-
 }

@@ -39,66 +39,58 @@ import com.guicedee.modules.services.jsonrepresentation.json.StaticStrings;
  * @author GedMarc
  * @since 17 Jan 2016
  */
-public enum BackgroundOrigins
-		implements CSSEnumeration<BackgroundOrigins>
-{
-	/**
-	 * Default value. The background is clipped/starts to the border box
-	 */
-	border_box,
-	/**
-	 * The background is clipped/starts to the padding box
-	 */
-	padding_box,
-	/**
-	 * The background is clipped/starts to the content box
-	 */
-	content_box,
-	/**
-	 * Sets this property to its default value
-	 * <p>
-	 * see http://www.w3schools.com/cssref/css_initial.asp
-	 */
-	Initial,
-	/**
-	 * Inherits this property from its parent element.
-	 * <p>
-	 * see http://www.w3schools.com/cssref/css_inherit.asp
-	 */
-	Inherit,
-	/**
-	 * Sets this field as not set
-	 */
-	Unset;
+public enum BackgroundOrigins implements CSSEnumeration<BackgroundOrigins> {
+    /**
+     * Default value. The background is clipped/starts to the border box
+     */
+    border_box,
+    /**
+     * The background is clipped/starts to the padding box
+     */
+    padding_box,
+    /**
+     * The background is clipped/starts to the content box
+     */
+    content_box,
+    /**
+     * Sets this property to its default value
+     * <p>
+     * see http://www.w3schools.com/cssref/css_initial.asp
+     */
+    Initial,
+    /**
+     * Inherits this property from its parent element.
+     * <p>
+     * see http://www.w3schools.com/cssref/css_inherit.asp
+     */
+    Inherit,
+    /**
+     * Sets this field as not set
+     */
+    Unset;
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, StaticStrings.CHAR_DASH);
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, StaticStrings.CHAR_DASH);
+    }
 
-	@Override
-	public String getJavascriptSyntax()
-	{
-		return "style.backgroundOrigin";
-	}
+    @Override
+    public String getJavascriptSyntax() {
+        return "style.backgroundOrigin";
+    }
 
-	@Override
-	public CSSVersions getCSSVersion()
-	{
-		return CSSVersions.CSS3;
-	}
+    @Override
+    public CSSVersions getCSSVersion() {
+        return CSSVersions.CSS3;
+    }
 
-	@Override
-	public String getValue()
-	{
-		return name();
-	}
+    @Override
+    public String getValue() {
+        return name();
+    }
 
-	@Override
-	public BackgroundOrigins getDefault()
-	{
-		return Unset;
-	}
+    @Override
+    public BackgroundOrigins getDefault() {
+        return Unset;
+    }
 }

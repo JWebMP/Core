@@ -23,20 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author MMagon
  */
-public class AddressTest
-{
+public class AddressTest {
 
-    public AddressTest()
-    {
-    }
+    public AddressTest() {}
 
     @Test
-    public void testAddress()
-    {
+    public void testAddress() {
         Address addr = new Address("This is an address");
         addr.setID("id");
         System.out.println(addr.toString(true));
         Assertions.assertEquals("<addr id=\"id\">This is an address</addr>", addr.toString(true));
     }
-
 }

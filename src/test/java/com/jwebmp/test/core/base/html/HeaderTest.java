@@ -27,19 +27,15 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class HeaderTest
-{
+public class HeaderTest {
 
-    public HeaderTest()
-    {
-    }
+    public HeaderTest() {}
 
     /**
      * Test of equals method, of class HeaderText.
      */
     @Test
-    public void testEquals()
-    {
+    public void testEquals() {
         Body b = new Body(new Page());
         b.add(new HeaderText(HeaderTypes.H3, "Text goes here"));
         b.add(new HeaderText(HeaderTypes.H6, "456"));
@@ -53,5 +49,4 @@ public class HeaderTest
         boolean result = instance.equals(obj);
         assertEquals(expResult, result);
     }
-
 }

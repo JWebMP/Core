@@ -24,16 +24,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class SampleCodeTest
-{
+public class SampleCodeTest {
 
-    public SampleCodeTest()
-    {
-    }
+    public SampleCodeTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Paragraph p = new Paragraph("p");
         SampleCode sc = new SampleCode("sample code");
         p.setID("id");
@@ -42,5 +38,4 @@ public class SampleCodeTest
         System.out.println(p.toString(true));
         Assertions.assertEquals("<p id=\"id\">p\n" + "	<samp id=\"sc\"></samp>\n" + "</p>", p.toString(true));
     }
-
 }

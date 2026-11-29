@@ -21,17 +21,10 @@ import org.junit.jupiter.api.Test;
 /**
  * @author ged_m
  */
-public class ComponentHTMLAngularBaseTest
-{
+public class ComponentHTMLAngularBaseTest {
 
-	public ComponentHTMLAngularBaseTest()
-	{
-	}
+    public ComponentHTMLAngularBaseTest() {}
 
-	@Test
-	public void testAngularFields()
-	{
-
-	}
-
+    @Test
+    public void testAngularFields() {}
 }

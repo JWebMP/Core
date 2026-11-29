@@ -30,53 +30,60 @@ import java.lang.annotation.*;
  *
  * @author GedMarc
  */
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface FontsCSS
-{
+public @interface FontsCSS {
 
-	/**
-	 * The font-family property specifies the font for an element.
-	 *
-	 * @return
-	 */
-	FontFamilies FontFamily() default FontFamilies.Unset;
+    /**
+     * The font-family property specifies the font for an element.
+     *
+     * @return
+     */
+    FontFamilies FontFamily() default FontFamilies.Unset;
 
-	/**
-	 * Specifies the font size of text
-	 *
-	 * @return
-	 */
-	MeasurementCSS FontSize() default @MeasurementCSS;
+    /**
+     * Specifies the font size of text
+     *
+     * @return
+     */
+    MeasurementCSS FontSize() default @MeasurementCSS;
 
-	/**
-	 * The font-style property specifies the font style for a text.
-	 *
-	 * @return
-	 */
-	FontStyles FontStyle() default FontStyles.Unset;
+    /**
+     * The font-style property specifies the font style for a text.
+     *
+     * @return
+     */
+    FontStyles FontStyle() default FontStyles.Unset;
 
-	/**
-	 * The font-variant property specifies whether or not a text should be displayed in a small-caps font.
-	 *
-	 * @return
-	 */
-	FontVariants FontVariant() default FontVariants.Unset;
+    /**
+     * The font-variant property specifies whether or not a text should be displayed in a small-caps font.
+     *
+     * @return
+     */
+    FontVariants FontVariant() default FontVariants.Unset;
 
-	/**
-	 * Specifies the weight of a font
-	 *
-	 * @return
-	 */
-	FontWeights FontWeight() default FontWeights.Unset;
+    /**
+     * Specifies the weight of a font
+     *
+     * @return
+     */
+    FontWeights FontWeight() default FontWeights.Unset;
 
-	/**
-	 * Specifies the weight of a font
-	 *
-	 * @return
-	 */
-	int FontWeight$() default CSSPropertiesFactory.DefaultIntValue;
+    /**
+     * Specifies the weight of a font
+     *
+     * @return
+     */
+    int FontWeight$() default CSSPropertiesFactory.DefaultIntValue;
 }

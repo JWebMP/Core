@@ -7,11 +7,9 @@ import io.vertx.core.Future;
 
 import java.util.List;
 
-public class JWebMPPreStartup implements IGuicePreStartup<JWebMPPreStartup>
-{
+public class JWebMPPreStartup implements IGuicePreStartup<JWebMPPreStartup> {
     @Override
-    public List<Future<Boolean>> onStartup()
-    {
+    public List<Future<Boolean>> onStartup() {
 
         return List.of(VertXPreStartup.getVertx().executeBlocking(() -> {
             JWebMPJacksonModule jWebMPJacksonModule = new JWebMPJacksonModule();
@@ -21,8 +19,7 @@ public class JWebMPPreStartup implements IGuicePreStartup<JWebMPPreStartup>
     }
 
     @Override
-    public Integer sortOrder()
-    {
+    public Integer sortOrder() {
         return 15;
     }
 }

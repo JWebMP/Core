@@ -27,25 +27,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ResponseAdapterTest
-        extends BaseTestClass
-{
+public class ResponseAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        ResponseAdapter aa = new ResponseAdapter(test)
-        {
+        ResponseAdapter aa = new ResponseAdapter(test) {
             @Override
-            public void onResponse(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onResponse(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
-
 }

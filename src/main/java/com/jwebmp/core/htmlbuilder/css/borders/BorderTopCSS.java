@@ -34,39 +34,46 @@ import java.lang.annotation.*;
  * @since 18 Jan 2016
  * 		see http://www.w3schools.com/css/css_border.asp
  */
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface BorderTopCSS
-{
+public @interface BorderTopCSS {
 
-	/**
-	 * Sets the color of the top border
-	 *
-	 * @return
-	 */
-	ColourCSS BorderTopColor() default @ColourCSS;
+    /**
+     * Sets the color of the top border
+     *
+     * @return
+     */
+    ColourCSS BorderTopColor() default @ColourCSS;
 
-	/**
-	 * Sets the color of the top border
-	 *
-	 * @return
-	 */
-	ColourNames BorderTopColor$() default ColourNames.Unset;
+    /**
+     * Sets the color of the top border
+     *
+     * @return
+     */
+    ColourNames BorderTopColor$() default ColourNames.Unset;
 
-	/**
-	 * Sets the style of the top border
-	 *
-	 * @return
-	 */
-	BorderStyles BorderTopStyle() default BorderStyles.Unset;
+    /**
+     * Sets the style of the top border
+     *
+     * @return
+     */
+    BorderStyles BorderTopStyle() default BorderStyles.Unset;
 
-	/**
-	 * Sets the width of the top border
-	 *
-	 * @return
-	 */
-	MeasurementCSS BorderTopWidth() default @MeasurementCSS;
+    /**
+     * Sets the width of the top border
+     *
+     * @return
+     */
+    MeasurementCSS BorderTopWidth() default @MeasurementCSS;
 }

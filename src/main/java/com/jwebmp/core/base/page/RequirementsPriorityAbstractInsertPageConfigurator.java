@@ -37,7 +37,8 @@ import java.util.Set;
 
 import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.STRING_EMPTY;
 
-abstract class RequirementsPriorityAbstractInsertPageConfigurator<J extends RequirementsPriorityAbstractInsertPageConfigurator<J>>
+abstract class RequirementsPriorityAbstractInsertPageConfigurator<
+                J extends RequirementsPriorityAbstractInsertPageConfigurator<J>>
         implements IPageConfigurator<J> {
     /**
      * If this configurator is enabled
@@ -79,17 +80,22 @@ abstract class RequirementsPriorityAbstractInsertPageConfigurator<J extends Requ
      * @param priority   the priority
      * @param javascript to return JavaScript or not
      */
-    List<IComponentHierarchyBase<?, ?>> getPriorityRequirements(Page<?> page, RequirementsPriority priority, List<IComponentHierarchyBase<?, ?>> input, boolean css, boolean javascript) {
+    List<IComponentHierarchyBase<?, ?>> getPriorityRequirements(
+            Page<?> page,
+            RequirementsPriority priority,
+            List<IComponentHierarchyBase<?, ?>> input,
+            boolean css,
+            boolean javascript) {
         Set<IComponentHierarchyBase<?, ?>> requirements = new LinkedHashSet<>();
         if (css) {
-			/*List<CSSLink<?>> links = getAllCssLinks(page, priority);
-			for (CSSLink<?> link : links)
-			{
-				if (!input.contains(link))
-				{
-					requirements.add(link);
-				}
-			}*/
+            /*List<CSSLink<?>> links = getAllCssLinks(page, priority);
+            for (CSSLink<?> link : links)
+            {
+                if (!input.contains(link))
+                {
+                    requirements.add(link);
+                }
+            }*/
         }
         if (javascript) {
             Set<Script<?, ?>> scripts = getAllScripts(page, priority);
@@ -110,15 +116,14 @@ abstract class RequirementsPriorityAbstractInsertPageConfigurator<J extends Requ
      */
     @NotNull
     List<CSSLink<?>> getAllCssLinks(Page<?> page, @NotNull RequirementsPriority priority) {
-        List<CSSReference> allReferences = new ArrayList<>(page.getBody()
-                .getCssReferencesAll(priority));
+        List<CSSReference> allReferences = new ArrayList<>(page.getBody().getCssReferencesAll(priority));
         allReferences.sort(WebReference::compareTo);
         ArrayList<CSSLink<?>> allLinks = new ArrayList<>();
 
         for (CSSReference reference : allReferences) {
             CSSLink<?> link = new CSSLink<>(reference);
-            if (reference.getSpecifiedClassName() != null && !reference.getSpecifiedClassName()
-                    .isEmpty()) {
+            if (reference.getSpecifiedClassName() != null
+                    && !reference.getSpecifiedClassName().isEmpty()) {
                 link.addClass(reference.getSpecifiedClassName());
             }
             if (!Strings.isNullOrEmpty(reference.getLinkId())) {
@@ -126,8 +131,7 @@ abstract class RequirementsPriorityAbstractInsertPageConfigurator<J extends Requ
                 link.setRenderIDAttribute(true);
             }
             reference.getAdditionalAttributes().forEach(link::addAttribute);
-            if (!reference.getAdditionalOptions()
-                    .isEmpty()) {
+            if (!reference.getAdditionalOptions().isEmpty()) {
                 for (String additionalOption : reference.getAdditionalOptions()) {
                     link.addAttribute(additionalOption, STRING_EMPTY);
                 }
@@ -146,14 +150,13 @@ abstract class RequirementsPriorityAbstractInsertPageConfigurator<J extends Requ
      * @return A set of newly constructed script objects
      */
     private Set<Script<?, ?>> getAllScripts(Page<?> page, RequirementsPriority priority) {
-        List<JavascriptReference> allJavascripts = new ArrayList<>(page.getBody()
-                .getJavascriptReferencesAll(priority));
+        List<JavascriptReference> allJavascripts =
+                new ArrayList<>(page.getBody().getJavascriptReferencesAll(priority));
         allJavascripts.sort(WebReference::compareTo);
         Set<Script<?, ?>> allScripts = new LinkedHashSet<>();
         for (JavascriptReference reference : allJavascripts) {
             Script<?, ?> script = new Script<>(reference);
-            if (!reference.getAdditionalOptions()
-                    .isEmpty()) {
+            if (!reference.getAdditionalOptions().isEmpty()) {
                 for (String additionalOption : reference.getAdditionalOptions()) {
                     script.addAttribute(additionalOption, STRING_EMPTY);
                 }

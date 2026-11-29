@@ -22,18 +22,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class ItalicTest
-{
+public class ItalicTest {
 
-    public ItalicTest()
-    {
-    }
+    public ItalicTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Italic i = new Italic("italic");
         System.out.println(i.toString(true));
     }
-
 }

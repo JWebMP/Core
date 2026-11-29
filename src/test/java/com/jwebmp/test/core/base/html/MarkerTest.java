@@ -22,19 +22,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class MarkerTest
-{
+public class MarkerTest {
 
-    public MarkerTest()
-    {
-    }
+    public MarkerTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Marker marker = new Marker();
         marker.setText("Highlighted Text");
         System.out.println(marker.toString(true));
     }
-
 }

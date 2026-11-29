@@ -53,55 +53,50 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since forever
  */
 public class ListItem<J extends ListItem<J>>
-		extends Component<ListItemChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements ListChildren, NoNewLineForRawText, ListItemChildren
-{
-	/**
-	 * Constructs a blank text List Item
-	 */
-	public ListItem()
-	{
-		this("");
-	}
+        extends Component<ListItemChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements ListChildren, NoNewLineForRawText, ListItemChildren {
+    /**
+     * Constructs a blank text List Item
+     */
+    public ListItem() {
+        this("");
+    }
 
-	/**
-	 * Constructs a list item with the given text
-	 *
-	 * @param text
-	 */
-	public ListItem(String text)
-	{
-		super(ComponentTypes.ListItem);
-		setText(text);
-	}
+    /**
+     * Constructs a list item with the given text
+     *
+     * @param text
+     */
+    public ListItem(String text) {
+        super(ComponentTypes.ListItem);
+        setText(text);
+    }
 
-	/**
-	 * Returns a list item of the specified text
-	 *
-	 * @param textToAdd
-	 *
-	 * @return
-	 */
-	public ListItemChildren addItem(String textToAdd)
-	{
-		ListItem<?> li = new ListItem<>(textToAdd);
-		add(li);
-		return li;
-	}
+    /**
+     * Returns a list item of the specified text
+     *
+     * @param textToAdd
+     *
+     * @return
+     */
+    public ListItemChildren addItem(String textToAdd) {
+        ListItem<?> li = new ListItem<>(textToAdd);
+        add(li);
+        return li;
+    }
 
-	/**
-	 * Returns a list of the specified text
-	 *
-	 * @param textToAdd
-	 *
-	 * @return
-	 */
-	public List<?,?,?,?> addList(String textToAdd)
-	{
-		ListItem<?> lit = new ListItem<>(textToAdd);
-		List<?,?, ?, ?> li = new List<>(false);
-		lit.add(li);
-		super.add(li);
-		return li;
-	}
+    /**
+     * Returns a list of the specified text
+     *
+     * @param textToAdd
+     *
+     * @return
+     */
+    public List<?, ?, ?, ?> addList(String textToAdd) {
+        ListItem<?> lit = new ListItem<>(textToAdd);
+        List<?, ?, ?, ?> li = new List<>(false);
+        lit.add(li);
+        super.add(li);
+        return li;
+    }
 }

@@ -25,17 +25,12 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  *
  * @author GedMarc
  */
-public class InputFileType<J extends InputFileType<J>>
-		extends Input<InputFileTypeAttributes, J>
-{
+public class InputFileType<J extends InputFileType<J>> extends Input<InputFileTypeAttributes, J> {
 
-
-	/**
-	 * Constructs a new file type input
-	 */
-	public InputFileType()
-	{
-		super(InputTypes.File);
-
-	}
+    /**
+     * Constructs a new file type input
+     */
+    public InputFileType() {
+        super(InputTypes.File);
+    }
 }

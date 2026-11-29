@@ -64,12 +64,14 @@ import static java.util.Comparator.comparing;
  * @since 24 Apr 2016
  */
 @Log
-@SuppressWarnings({"unchecked",
-        "MissingClassJavaDoc"})
-public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> & AttributeDefinitions, F extends GlobalFeatures, E extends GlobalEvents, J extends ComponentHierarchyBase<C, A, F, E, J>> extends
-        ComponentThemeBase<A, F, E, J> implements
-        IComponentHierarchyBase<C, J>
-{
+@SuppressWarnings({"unchecked", "MissingClassJavaDoc"})
+public class ComponentHierarchyBase<
+                C extends GlobalChildren,
+                A extends Enum<?> & AttributeDefinitions,
+                F extends GlobalFeatures,
+                E extends GlobalEvents,
+                J extends ComponentHierarchyBase<C, A, F, E, J>>
+        extends ComponentThemeBase<A, F, E, J> implements IComponentHierarchyBase<C, J> {
 
     /**
      * The list of children of this component
@@ -100,14 +102,12 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     private boolean renderChildren = true;
 
-
     /**
      * Constructs a new component that can be part of a tree
      *
      * @param componentType The component type of the class
      */
-    public ComponentHierarchyBase(@NotNull ComponentTypes componentType)
-    {
+    public ComponentHierarchyBase(@NotNull ComponentTypes componentType) {
         super(componentType);
     }
 
@@ -118,8 +118,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @NotNull
     @SuppressWarnings("unused")
-    public IComponentHierarchyBase<C, J> asHierarchyBase()
-    {
+    public IComponentHierarchyBase<C, J> asHierarchyBase() {
         return this;
     }
 
@@ -131,21 +130,13 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @see ComponentEventBase#findEvent(String)
      */
     @Override
-    public ComponentEventBase<?, ?, ?> findEvent(@NotNull String eventId)
-    {
-        for (C child : getChildren())
-        {
-            for (Object jScript : child.cast()
-                    .asHierarchyBase()
-                    .getEventsAll())
-            {
-                if (jScript == null)
-                {
+    public ComponentEventBase<?, ?, ?> findEvent(@NotNull String eventId) {
+        for (C child : getChildren()) {
+            for (Object jScript : child.cast().asHierarchyBase().getEventsAll()) {
+                if (jScript == null) {
                     continue;
                 }
-                if (((Event<?, ?>) jScript).getID()
-                        .equals(eventId))
-                {
+                if (((Event<?, ?>) jScript).getID().equals(eventId)) {
                     return (ComponentEventBase<?, ?, ?>) jScript;
                 }
             }
@@ -162,14 +153,11 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public @org.jspecify.annotations.NonNull J setTiny(boolean tiny)
-    {
+    public @org.jspecify.annotations.NonNull J setTiny(boolean tiny) {
         getChildren().stream()
                 .filter(Objects::nonNull)
                 .parallel()
-                .forEach(child -> child.cast()
-                        .asBase()
-                        .setTiny(tiny));
+                .forEach(child -> child.cast().asBase().setTiny(tiny));
         return super.setTiny(tiny);
     }
 
@@ -179,12 +167,9 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return
      */
     @JsonProperty("parent")
-    private String getParentJSON()
-    {
-        if (getParent() != null)
-        {
-            return getParent().asBase()
-                    .getID();
+    private String getParentJSON() {
+        if (getParent() != null) {
+            return getParent().asBase().getID();
         }
         return null;
     }
@@ -197,16 +182,11 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public Set<CSSReference> getCssReferencesAll()
-    {
+    public Set<CSSReference> getCssReferencesAll() {
         Set<CSSReference> allCss = super.getCssReferencesAll();
         getChildren().forEach(child -> {
-            if (child != null)
-            {
-                for (Object jScript : child.cast()
-                        .asDependencyBase()
-                        .getCssReferencesAll())
-                {
+            if (child != null) {
+                for (Object jScript : child.cast().asDependencyBase().getCssReferencesAll()) {
                     allCss.add((CSSReference) jScript);
                 }
             }
@@ -222,18 +202,12 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public Set<JavascriptReference> getJavascriptReferencesAll()
-    {
+    public Set<JavascriptReference> getJavascriptReferencesAll() {
         Set<JavascriptReference> allJs = super.getJavascriptReferencesAll();
         getChildren().forEach(child -> {
-            if (child != null)
-            {
-                for (Object jScript : child.cast()
-                        .asDependencyBase()
-                        .getJavascriptReferencesAll())
-                {
-                    if (jScript != null)
-                    {
+            if (child != null) {
+                for (Object jScript : child.cast().asDependencyBase().getJavascriptReferencesAll()) {
+                    if (jScript != null) {
                         allJs.add((JavascriptReference) jScript);
                     }
                 }
@@ -248,8 +222,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return int
      */
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
@@ -260,8 +233,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return boolean
      */
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 
@@ -269,29 +241,21 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * Method destroy ...
      */
     @Override
-    public void destroy()
-    {
-        if (children != null)
-        {
-            for (C next : children)
-            {
-                try
-                {
+    public void destroy() {
+        if (children != null) {
+            for (C next : children) {
+                try {
                     next.destroy();
-                }
-                catch (Exception e)
-                {
+                } catch (Exception e) {
                     ComponentHierarchyBase.log.log(Level.SEVERE, "UUnable to destroy", e);
                 }
             }
         }
-        if (children != null)
-        {
+        if (children != null) {
             children.clear();
             children = null;
         }
-        if (classes != null)
-        {
+        if (classes != null) {
             classes.clear();
             classes = null;
         }
@@ -305,17 +269,12 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @NotNull
     @SuppressWarnings("unused")
-    public Set<Feature<?, ?, ?>> getFeaturesAll()
-    {
+    public Set<Feature<?, ?, ?>> getFeaturesAll() {
         Set<Feature<?, ?, ?>> allFeatures = new LinkedHashSet<>();
         getChildrenHierarchy().forEach(child -> {
-            if (child != null)
-            {
-                for (Object event : child.asFeatureBase()
-                        .getFeatures())
-                {
-                    if (event != null)
-                    {
+            if (child != null) {
+                for (Object event : child.asFeatureBase().getFeatures()) {
+                    if (event != null) {
                         allFeatures.add((Feature<?, ?, ?>) event);
                     }
                 }
@@ -335,11 +294,9 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     @NotNull
     @SuppressWarnings("unchecked")
     @Override
-    public <T extends IComponentHierarchyBase<?, ?>> T wrap(@NotNull T component)
-    {
+    public <T extends IComponentHierarchyBase<?, ?>> T wrap(@NotNull T component) {
         IComponentHierarchyBase existingParent = component.getParent();
-        if (existingParent != null)
-        {
+        if (existingParent != null) {
             existingParent.remove(component);
             existingParent.add(this);
         }
@@ -359,12 +316,8 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     @NotNull
     @SuppressWarnings("unchecked")
     @Override
-    public <T extends IComponentHierarchyBase<?, ?>> T embed(@NotNull T component)
-    {
-        component.getChildren()
-                .stream()
-                .filter(Objects::nonNull)
-                .forEach(a -> add((C) a));
+    public <T extends IComponentHierarchyBase<?, ?>> T embed(@NotNull T component) {
+        component.getChildren().stream().filter(Objects::nonNull).forEach(a -> add((C) a));
         return component;
     }
 
@@ -379,28 +332,19 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J add(@NotNull C newChild)
-    {
-        if (newChild == null)
-        {
+    public J add(@NotNull C newChild) {
+        if (newChild == null) {
             return (J) this;
         }
-        if (!getChildren().contains(newChild))
-        {
-            newChild.cast()
-                    .asHierarchyBase()
-                    .setParent(this);
-            newChild.cast()
-                    .asHierarchyBase()
-                    .setTiny(isTiny());
-            newChild.cast()
-                    .asHierarchyBase()
-                    .setPage(getPage());
+        if (!getChildren().contains(newChild)) {
+            newChild.cast().asHierarchyBase().setParent(this);
+            newChild.cast().asHierarchyBase().setTiny(isTiny());
+            newChild.cast().asHierarchyBase().setPage(getPage());
             IComponentHierarchyBase c = (IComponentHierarchyBase) newChild;
             c.setTiny(isTiny());
             boolean added = getChildren().add(newChild);
         }
-       /* if (added)
+        /* if (added)
         {
             Set<IOnComponentAdded> components = IGuiceContext.loaderToSet(ServiceLoader.load(IOnComponentAdded.class));
             for (IOnComponentAdded component : components)
@@ -413,8 +357,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         super.init();
     }
 
@@ -429,21 +372,13 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J add(@NotNull Integer position, @NotNull C newChild)
-    {
-        if (newChild == null)
-        {
+    public J add(@NotNull Integer position, @NotNull C newChild) {
+        if (newChild == null) {
             return (J) this;
         }
-        newChild.cast()
-                .asHierarchyBase()
-                .setParent(this);
-        newChild.cast()
-                .asHierarchyBase()
-                .setTiny(isTiny());
-        newChild.cast()
-                .asHierarchyBase()
-                .setPage(getPage());
+        newChild.cast().asHierarchyBase().setParent(this);
+        newChild.cast().asHierarchyBase().setTiny(isTiny());
+        newChild.cast().asHierarchyBase().setPage(getPage());
         getChildren().add(position, newChild);
         return (J) this;
     }
@@ -458,8 +393,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J add(@NotNull String text)
-    {
+    public J add(@NotNull String text) {
         setText(text);
         return (J) this;
     }
@@ -473,14 +407,11 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J addClass(@NotNull ICSSComponent<?> classComponent)
-    {
+    public J addClass(@NotNull ICSSComponent<?> classComponent) {
         String className = classComponent.getID();
         add((C) classComponent);
-        if (!getClasses().contains(className))
-        {
+        if (!getClasses().contains(className)) {
             addClass(className);
-
         }
         return (J) this;
     }
@@ -494,11 +425,9 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @see com.jwebmp.core.base.interfaces.IComponentHierarchyBase#addClass(ICSSComponent)
      */
     @Override
-    public J addClass(ICssClassName className, ICssClassName... classNames)
-    {
+    public J addClass(ICssClassName className, ICssClassName... classNames) {
         addClass(className);
-        for (ICssClassName name : classNames)
-        {
+        for (ICssClassName name : classNames) {
             addClass(name);
         }
         return (J) this;
@@ -511,11 +440,9 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @see com.jwebmp.core.base.interfaces.IComponentHierarchyBase#getAngularObjectsAll()
      */
     @Override
-    public Map<String, Object> getAngularObjectsAll()
-    {
+    public Map<String, Object> getAngularObjectsAll() {
         Map<String, Object> map = getJsonObjects();
-        for (IComponentHierarchyBase<?, ?> next : getChildrenHierarchy(true))
-        {
+        for (IComponentHierarchyBase<?, ?> next : getChildrenHierarchy(true)) {
             processAngularObjects(next, map);
         }
         return map;
@@ -529,10 +456,8 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public final List<C> getChildren()
-    {
-        if (children == null)
-        {
+    public final List<C> getChildren() {
+        if (children == null) {
             children = new CopyOnWriteArrayList<>();
         }
         return children;
@@ -543,8 +468,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      *
      * @param children The children set to apply
      */
-    public void setChildren(List<C> children)
-    {
+    public void setChildren(List<C> children) {
         this.children = children;
     }
 
@@ -556,8 +480,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public Set<IComponentHierarchyBase<?, ?>> getChildrenHierarchy()
-    {
+    public Set<IComponentHierarchyBase<?, ?>> getChildrenHierarchy() {
         return getChildrenHierarchy(true);
     }
 
@@ -571,11 +494,9 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public Set<IComponentHierarchyBase<?, ?>> getChildrenHierarchy(boolean includeSelf)
-    {
+    public Set<IComponentHierarchyBase<?, ?>> getChildrenHierarchy(boolean includeSelf) {
         Set<IComponentHierarchyBase<?, ?>> components = new LinkedHashSet<>();
-        if (includeSelf)
-        {
+        if (includeSelf) {
             components.add(this);
         }
         getChildrenHierarchy(components);
@@ -597,15 +518,12 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public Set<IComponentHierarchyBase<?, ?>> getChildrenHierarchy(@NotNull Set<IComponentHierarchyBase<?, ?>> componentsToAddTo)
-    {
+    public Set<IComponentHierarchyBase<?, ?>> getChildrenHierarchy(
+            @NotNull Set<IComponentHierarchyBase<?, ?>> componentsToAddTo) {
         getChildren().forEach(child -> {
-            if (child != null)
-            {
+            if (child != null) {
                 componentsToAddTo.add((IComponentHierarchyBase<?, ?>) child);
-                child.cast()
-                        .asHierarchyBase()
-                        .getChildrenHierarchy(componentsToAddTo);
+                child.cast().asHierarchyBase().getChildrenHierarchy(componentsToAddTo);
             }
         });
         return componentsToAddTo;
@@ -618,21 +536,15 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public Set<IEvent<?, ?>> getEventsAll()
-    {
+    public Set<IEvent<?, ?>> getEventsAll() {
         Set<IEvent<?, ?>> allEvents = new LinkedHashSet<>();
-        getChildrenHierarchy(true).stream()
-                .filter(Objects::nonNull)
-                .forEach(child -> {
-                    for (Object event : child.asEventBase()
-                            .getEvents())
-                    {
-                        if (event != null)
-                        {
-                            allEvents.add((IEvent<?, ?>) event);
-                        }
-                    }
-                });
+        getChildrenHierarchy(true).stream().filter(Objects::nonNull).forEach(child -> {
+            for (Object event : child.asEventBase().getEvents()) {
+                if (event != null) {
+                    allEvents.add((IEvent<?, ?>) event);
+                }
+            }
+        });
         return allEvents;
     }
 
@@ -644,10 +556,8 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public IPage<?> getPage()
-    {
-        if (page == null)
-        {
+    public IPage<?> getPage() {
+        if (page == null) {
             setPage(new Page<>());
         }
         return page;
@@ -659,8 +569,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return The parent object
      */
     @Override
-    public IComponentHierarchyBase<?, ?> getParent()
-    {
+    public IComponentHierarchyBase<?, ?> getParent() {
         return parent;
     }
 
@@ -672,8 +581,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setParent(IComponentHierarchyBase<?, ?> parent)
-    {
+    public @org.jspecify.annotations.NonNull J setParent(IComponentHierarchyBase<?, ?> parent) {
         this.parent = parent;
         return (J) this;
     }
@@ -689,8 +597,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J addClass(@NotNull String className)
-    {
+    public J addClass(@NotNull String className) {
         getClasses().add(className);
         return (J) this;
     }
@@ -705,8 +612,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J removeClass(String className)
-    {
+    public J removeClass(String className) {
         getClasses().remove(className);
         return (J) this;
     }
@@ -721,11 +627,9 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J removeClass(String className, String... classNames)
-    {
+    public J removeClass(String className, String... classNames) {
         this.removeClass(className);
-        for (String name : classNames)
-        {
+        for (String name : classNames) {
             this.removeClass(name);
         }
         return (J) this;
@@ -738,11 +642,9 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return
      */
     @Override
-    public J removeClass(@NotNull Enum<?> className, Enum<?>... classNames)
-    {
+    public J removeClass(@NotNull Enum<?> className, Enum<?>... classNames) {
         this.removeClass(className);
-        for (Enum<?> name : classNames)
-        {
+        for (Enum<?> name : classNames) {
             this.removeClass(name);
         }
         return (J) this;
@@ -755,15 +657,11 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return
      */
     @Override
-    public boolean removeClass(@NotNull Enum<?> className)
-    {
-        if (getClasses().contains(className.toString()))
-        {
+    public boolean removeClass(@NotNull Enum<?> className) {
+        if (getClasses().contains(className.toString())) {
             getClasses().remove(className.toString());
             return true;
-        }
-        else
-        {
+        } else {
             return false;
         }
     }
@@ -778,8 +676,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J addClass(@NotNull ICssClassName className)
-    {
+    public J addClass(@NotNull ICssClassName className) {
         getClasses().add(className.toString());
         return (J) this;
     }
@@ -792,10 +689,8 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public Set<String> getClasses()
-    {
-        if (classes == null)
-        {
+    public Set<String> getClasses() {
+        if (classes == null) {
             classes = new LinkedHashSet<>();
         }
         return classes;
@@ -809,8 +704,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     @NotNull
     @SuppressWarnings("unchecked")
     @Override
-    public @org.jspecify.annotations.NonNull J setClasses(Set<String> classes)
-    {
+    public @org.jspecify.annotations.NonNull J setClasses(Set<String> classes) {
         this.classes = classes;
         return (J) this;
     }
@@ -825,10 +719,8 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J addTheme(@NotNull Theme theme)
-    {
-        if (!getThemes().contains(theme))
-        {
+    public J addTheme(@NotNull Theme theme) {
+        if (!getThemes().contains(theme)) {
             getThemes().add(theme);
             addClass(theme.getClassName());
         }
@@ -844,17 +736,12 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public Set<String> getVariablesAll()
-    {
+    public Set<String> getVariablesAll() {
         Set<String> allVariables = new TreeSet<>();
         getChildrenHierarchy().forEach(child -> {
-            if (child != null)
-            {
-                for (Object o : child.asFeatureBase()
-                        .getVariables())
-                {
-                    if (o != null)
-                    {
+            if (child != null) {
+                for (Object o : child.asFeatureBase().getVariables()) {
+                    if (o != null) {
                         allVariables.add(o.toString());
                     }
                 }
@@ -869,10 +756,9 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return
      */
     @Override
-    public IComponentHierarchyBase<C, ?> getLoadingPart(IEvent... events)
-    {
-        //todo update to use injected component for loader holder
-      /*  if (JWebMPSiteBinder.loadingPartClass != null)
+    public IComponentHierarchyBase<C, ?> getLoadingPart(IEvent... events) {
+        // todo update to use injected component for loader holder
+        /*  if (JWebMPSiteBinder.loadingPartClass != null)
         {
             ComponentHierarchyBase<?, ?, ?, GlobalEvents, ?> loadingPart = (ComponentHierarchyBase<?, ?, ?, GlobalEvents, ?>) IGuiceContext.get(JWebMPSiteBinder.loadingPartClass);
             loadingPart.setID(getID());
@@ -886,27 +772,21 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     }
 
     @Override
-    protected StringBuilder renderHTML(int tabCount)
-    {
+    protected StringBuilder renderHTML(int tabCount) {
         boolean renderChildren = true;
-        Set<IOnComponentHtmlRender> htmlRenderTriggers = IGuiceContext.loaderToSet(ServiceLoader.load(IOnComponentHtmlRender.class));
-        for (IOnComponentHtmlRender htmlRenderTrigger : htmlRenderTriggers)
-        {
-            try
-            {
+        Set<IOnComponentHtmlRender> htmlRenderTriggers =
+                IGuiceContext.loaderToSet(ServiceLoader.load(IOnComponentHtmlRender.class));
+        for (IOnComponentHtmlRender htmlRenderTrigger : htmlRenderTriggers) {
+            try {
                 boolean result = htmlRenderTrigger.onHtmlRender((ComponentHierarchyBase<?, ?, ?, ?, ?>) this);
-                if (!result)
-                {
+                if (!result) {
                     renderChildren = result;
                 }
-            }
-            catch (Throwable T)
-            {
+            } catch (Throwable T) {
                 log.log(Level.WARNING, "Error in processing html render interceptor", T);
             }
         }
-        if (!isInitialized() || !isConfigured())
-        {
+        if (!isInitialized() || !isConfigured()) {
             checkAssignedFunctions();
         }
         setRenderChildren(renderChildren);
@@ -921,8 +801,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return true if there are children attached
      */
     @Override
-    public boolean hasChildren()
-    {
+    public boolean hasChildren() {
         return !getChildren().isEmpty();
     }
 
@@ -935,8 +814,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return True if the child was part of this components children's list
      */
     @Override
-    public boolean remove(C childToRemove)
-    {
+    public boolean remove(C childToRemove) {
         getChildren().remove(childToRemove);
         return true;
     }
@@ -949,15 +827,13 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public StringBuilder renderJavascriptAll()
-    {
+    public StringBuilder renderJavascriptAll() {
         preConfigure();
         StringBuilder sb = new StringBuilder();
         Set<String> allScripts = new LinkedHashSet<>();
         Set<StringBuilder> queries = getQueriesAll();
         queries.forEach(a -> {
-            if (!Strings.isNullOrEmpty(a.toString()))
-            {
+            if (!Strings.isNullOrEmpty(a.toString())) {
                 allScripts.add(a.toString());
             }
         });
@@ -971,30 +847,22 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @see ComponentHTMLAttributeBase#preConfigure()
      */
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             setNewLineForClosingTag(hasChildren());
         }
         super.preConfigure();
-        if (isStartOfRender())
-        {
-            Set<IOnComponentConfigured> components = IGuiceContext.loaderToSet(ServiceLoader.load(IOnComponentConfigured.class));
-            for (IOnComponentConfigured component : components)
-            {
-                try
-                {
+        if (isStartOfRender()) {
+            Set<IOnComponentConfigured> components =
+                    IGuiceContext.loaderToSet(ServiceLoader.load(IOnComponentConfigured.class));
+            for (IOnComponentConfigured component : components) {
+                try {
                     component.onComponentConfigured(null, this);
-                }
-                catch (Throwable T)
-                {
+                } catch (Throwable T) {
                     log.log(Level.SEVERE, "Error on component added", T);
                 }
             }
-        }
-        else
-        {
+        } else {
             getProperties().put("ComponentConfigured", true);
         }
     }
@@ -1007,22 +875,18 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    protected StringBuilder renderClasses()
-    {
+    protected StringBuilder renderClasses() {
         StringBuilder sb = new StringBuilder();
         Set<String> eachClass = getClasses();
-        eachClass.forEach(a -> sb.append(a)
-                .append(StaticStrings.STRING_SPACE));
-        if (sb.length() > 0)
-        {
+        eachClass.forEach(a -> sb.append(a).append(StaticStrings.STRING_SPACE));
+        if (sb.length() > 0) {
             sb.deleteCharAt(sb.length() - 1);
         }
         return sb;
     }
 
     @Override
-    public void checkAssignedFunctions()
-    {
+    public void checkAssignedFunctions() {
         super.checkAssignedFunctions();
     }
 
@@ -1032,8 +896,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J cloneComponent()
-    {
+    public J cloneComponent() {
         ComponentHierarchyBase<?, ?, ?, ?, ?> cloned = super.cloneComponent();
         //noinspection CastCanBeRemovedNarrowingVariableType
         return (J) cloned;
@@ -1047,15 +910,13 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public Set<StringBuilder> getQueriesAll()
-    {
+    public Set<StringBuilder> getQueriesAll() {
         Set<StringBuilder> reallyAllQueries = new LinkedHashSet<>();
         Set<IComponentHierarchyBase<?, ?>> allComponents = getChildrenHierarchy(true);
-        Consumer<? super IComponentHierarchyBase<?, ?>> action = componentQuery -> processComponentQueries(componentQuery, reallyAllQueries);
-        for (IComponentHierarchyBase<?, ?> allComponent : allComponents)
-        {
-            if (allComponent != null)
-            {
+        Consumer<? super IComponentHierarchyBase<?, ?>> action =
+                componentQuery -> processComponentQueries(componentQuery, reallyAllQueries);
+        for (IComponentHierarchyBase<?, ?> allComponent : allComponents) {
+            if (allComponent != null) {
                 action.accept(allComponent);
             }
         }
@@ -1069,19 +930,19 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @param reallyAllQueries
      */
     @SuppressWarnings("unchecked")
-    private void processComponentQueries(@NotNull IComponentHierarchyBase<?, ?> componentQuery, @NotNull Set<StringBuilder> reallyAllQueries)
-    {
+    private void processComponentQueries(
+            @NotNull IComponentHierarchyBase<?, ?> componentQuery, @NotNull Set<StringBuilder> reallyAllQueries) {
         reallyAllQueries.addAll(getQueries());
         @SuppressWarnings("rawtypes")
-        List<ComponentFeatureBase<?, ?>> features = new ArrayList(componentQuery.asFeatureBase()
-                .getFeatures());
+        List<ComponentFeatureBase<?, ?>> features =
+                new ArrayList(componentQuery.asFeatureBase().getFeatures());
         features.forEach(feature -> reallyAllQueries.add(feature.renderJavascript()));
         features.sort(comparing(ComponentFeatureBase::getSortOrder));
-        Set<GlobalEvents> events = (Set<GlobalEvents>) componentQuery.asEventBase()
-                .getEvents();
+        Set<GlobalEvents> events =
+                (Set<GlobalEvents>) componentQuery.asEventBase().getEvents();
 
-        events.forEach(event -> reallyAllQueries.add(((IComponentFeatureBase<?, ?>) event).asFeatureBase()
-                .renderJavascript()));
+        events.forEach(event -> reallyAllQueries.add(
+                ((IComponentFeatureBase<?, ?>) event).asFeatureBase().renderJavascript()));
 
         features.sort(comparing(ComponentFeatureBase::getSortOrder));
     }
@@ -1095,14 +956,11 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setPage(IPage<?> page)
-    {
+    public @org.jspecify.annotations.NonNull J setPage(IPage<?> page) {
         this.page = page;
         getChildren().stream()
                 .filter(Objects::nonNull)
-                .forEach(child -> child.cast()
-                        .asHierarchyBase()
-                        .setPage(page));
+                .forEach(child -> child.cast().asHierarchyBase().setPage(page));
         return (J) this;
     }
 
@@ -1112,26 +970,18 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @param next
      * @param map
      */
-    private void processAngularObjects(@NotNull IComponentHierarchyBase<?, ?> next, @NotNull Map<String, Object> map)
-    {
-        for (Map.Entry<String, Object> entry : next.asAngularBase()
-                .getJsonObjects()
-                .entrySet())
-        {
+    private void processAngularObjects(@NotNull IComponentHierarchyBase<?, ?> next, @NotNull Map<String, Object> map) {
+        for (Map.Entry<String, Object> entry :
+                next.asAngularBase().getJsonObjects().entrySet()) {
             String key = entry.getKey();
             Object value = entry.getValue();
-            if (key != null)
-            {
-                try
-                {
+            if (key != null) {
+                try {
                     map.put(key, value);
-                }
-                catch (ClassCastException cce)
-                {
-                    ComponentHierarchyBase.log.log(Level.WARNING, "Incorrect Object Type, Perhaps JavaScriptPart?", cce);
-                }
-                catch (Exception e)
-                {
+                } catch (ClassCastException cce) {
+                    ComponentHierarchyBase.log.log(
+                            Level.WARNING, "Incorrect Object Type, Perhaps JavaScriptPart?", cce);
+                } catch (Exception e) {
                     ComponentHierarchyBase.log.log(Level.WARNING, "Unable to render angular object", e);
                 }
             }
@@ -1146,26 +996,15 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return
      */
     @SuppressWarnings("unused")
-    public boolean readChildrenPropertyFirstResult(String propertyName, boolean returnBool)
-    {
-        for (IComponentHierarchyBase<?, ?> next : getChildrenHierarchy(true))
-        {
-            if (next != null)
-            {
-                if (next.asBase()
-                        .getProperties()
-                        .containsKey(propertyName))
-                {
-                    String propertyValue = next.asBase()
-                            .getProperties()
-                            .get(propertyName)
-                            .toString();
-                    try
-                    {
+    public boolean readChildrenPropertyFirstResult(String propertyName, boolean returnBool) {
+        for (IComponentHierarchyBase<?, ?> next : getChildrenHierarchy(true)) {
+            if (next != null) {
+                if (next.asBase().getProperties().containsKey(propertyName)) {
+                    String propertyValue =
+                            next.asBase().getProperties().get(propertyName).toString();
+                    try {
                         return Boolean.parseBoolean(propertyValue);
-                    }
-                    catch (Exception e)
-                    {
+                    } catch (Exception e) {
                         ComponentHierarchyBase.log.log(Level.WARNING, "Property value was not a boolean.", e);
                     }
                 }
@@ -1182,8 +1021,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return
      */
     @Override
-    public <T extends IComponentHierarchyBase<?, ?>> T findParent(Class<T> parentType)
-    {
+    public <T extends IComponentHierarchyBase<?, ?>> T findParent(Class<T> parentType) {
         return findParent(this, parentType);
     }
 
@@ -1195,14 +1033,12 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return
      */
     @SuppressWarnings("unchecked")
-    private <T extends IComponentHierarchyBase<?, ?>> T findParent(@NotNull IComponentHierarchyBase<?, ?> root, @NotNull Class<T> parentType)
-    {
-        if (root.getParent() != null)
-        {
+    private <T extends IComponentHierarchyBase<?, ?>> T findParent(
+            @NotNull IComponentHierarchyBase<?, ?> root, @NotNull Class<T> parentType) {
+        if (root.getParent() != null) {
             T found;
             found = (T) root.getParent();
-            while (found != null && !parentType.isAssignableFrom(found.getClass()))
-            {
+            while (found != null && !parentType.isAssignableFrom(found.getClass())) {
                 found = (T) found.getParent();
             }
             return found;
@@ -1216,14 +1052,12 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @param childType of type Class T
      * @return T
      */
-    @SuppressWarnings({"unchecked",
-            "unused"})
+    @SuppressWarnings({"unchecked", "unused"})
     @Override
-    public <T extends IComponentHierarchyBase<?, ?>> T findChild(@NotNull Class<T> childType)
-    {
+    public <T extends IComponentHierarchyBase<?, ?>> T findChild(@NotNull Class<T> childType) {
         return (T) getChildren().stream()
-                .filter(componentHierarchyBase -> componentHierarchyBase.getClass()
-                        .equals(childType))
+                .filter(componentHierarchyBase ->
+                        componentHierarchyBase.getClass().equals(childType))
                 .findFirst()
                 .orElse(null);
     }
@@ -1237,19 +1071,14 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @return The Obvious
      */
     @SuppressWarnings("unused")
-    protected boolean containsClass(@NotNull Class<?> classType)
-    {
-        for (C next : getChildren())
-        {
-            if (next.getClass()
-                    .equals(classType))
-            {
+    protected boolean containsClass(@NotNull Class<?> classType) {
+        for (C next : getChildren()) {
+            if (next.getClass().equals(classType)) {
                 return true;
             }
         }
         return false;
     }
-
 
     /**
      * Renders each child
@@ -1259,40 +1088,35 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    protected StringBuilder renderChildren()
-    {
+    protected StringBuilder renderChildren() {
 
         StringBuilder sb = new StringBuilder();
-        if (!renderChildren)
-        {
+        if (!renderChildren) {
             return sb;
         }
-        if (renderBeforeChildren() != null)
-        {
+        if (renderBeforeChildren() != null) {
             sb.append(renderBeforeChildren());
         }
-        //CopyOnWriteArraySet<C> objects = new CopyOnWriteArraySet<>();
-        //objects.addAll(getChildren());
+        // CopyOnWriteArraySet<C> objects = new CopyOnWriteArraySet<>();
+        // objects.addAll(getChildren());
         getChildren().stream()
-                //objects.stream()
+                // objects.stream()
                 .filter(Objects::nonNull)
                 .forEach(child -> {
-                    if (child instanceof ComponentHierarchyBase<?, ?, ?, ?, ?> chb)
-                    {
-                        try
-                        {
+                    if (child instanceof ComponentHierarchyBase<?, ?, ?, ?, ?> chb) {
+                        try {
                             sb.append(getNewLine())
                                     .append(chb.renderHTML(getCurrentTabIndents() + (chb.isTiny() ? 0 : 1)));
-                        }
-                        catch (Exception e)
-                        {
-                            log.log(Level.SEVERE, "Cannot work on child object - " + child.getClass()
-                                    .getCanonicalName() + "\n, adding to the tree\n", e);
+                        } catch (Exception e) {
+                            log.log(
+                                    Level.SEVERE,
+                                    "Cannot work on child object - "
+                                            + child.getClass().getCanonicalName() + "\n, adding to the tree\n",
+                                    e);
                         }
                     }
                 });
-        if (renderAfterChildren() != null)
-        {
+        if (renderAfterChildren() != null) {
             sb.append(renderAfterChildren());
         }
         return sb;
@@ -1308,14 +1132,10 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      */
     @Override
     @NotNull
-    public Boolean isNewLineForClosingTag()
-    {
-        if (hasChildren() && !isTiny())
-        {
+    public Boolean isNewLineForClosingTag() {
+        if (hasChildren() && !isTiny()) {
             return true;
-        }
-        else
-        {
+        } else {
             return super.isNewLineForClosingTag();
         }
     }
@@ -1328,9 +1148,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @see ComponentHTMLBase#renderBeforeChildren()
      */
     @Override
-
-    protected StringBuilder renderBeforeChildren()
-    {
+    protected StringBuilder renderBeforeChildren() {
         return null;
     }
 
@@ -1342,46 +1160,35 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @see ComponentHTMLBase#renderAfterChildren()
      */
     @Override
-
-    protected StringBuilder renderAfterChildren()
-    {
+    protected StringBuilder renderAfterChildren() {
         return null;
     }
 
     private Set<IConfiguration> configurations;
 
     @Override
-    public Set<IConfiguration> getConfigurations()
-    {
-        if (configurations == null)
-        {
+    public Set<IConfiguration> getConfigurations() {
+        if (configurations == null) {
             configurations = new CopyOnWriteArraySet<>();
         }
         return configurations;
     }
 
-    public J addConfiguration(IConfiguration configuration)
-    {
+    public J addConfiguration(IConfiguration configuration) {
         getConfigurations().add(configuration);
         return (J) this;
     }
 
-    public <T> Set<T> getConfigurations(Class<T> configurationType, boolean childrenHierarchy)
-    {
+    public <T> Set<T> getConfigurations(Class<T> configurationType, boolean childrenHierarchy) {
         Set<T> out = new LinkedHashSet<>();
-        if (childrenHierarchy)
-        {
-            for (IComponentHierarchyBase<?, ?> iComponentHierarchyBase : getChildrenHierarchy(true))
-            {
+        if (childrenHierarchy) {
+            for (IComponentHierarchyBase<?, ?> iComponentHierarchyBase : getChildrenHierarchy(true)) {
                 ComponentHierarchyBase chb = (ComponentHierarchyBase) iComponentHierarchyBase;
-                out.addAll((Set<T>) chb.getConfigurations()
-                        .stream()
+                out.addAll((Set<T>) chb.getConfigurations().stream()
                         .filter(b -> configurationType.isAssignableFrom(b.getClass()))
                         .collect(Collectors.toSet()));
             }
-        }
-        else
-        {
+        } else {
             out.addAll((Collection<? extends T>) getConfigurations().stream()
                     .filter(b -> configurationType.isAssignableFrom(b.getClass()))
                     .collect(Collectors.toList()));
@@ -1394,8 +1201,7 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      *
      * @return
      */
-    public boolean isRenderChildren()
-    {
+    public boolean isRenderChildren() {
         return renderChildren;
     }
 
@@ -1405,11 +1211,8 @@ public class ComponentHierarchyBase<C extends GlobalChildren, A extends Enum<?> 
      * @param renderChildren
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setRenderChildren(boolean renderChildren)
-    {
+    public @org.jspecify.annotations.NonNull J setRenderChildren(boolean renderChildren) {
         this.renderChildren = renderChildren;
         return (J) this;
     }
-
-
 }

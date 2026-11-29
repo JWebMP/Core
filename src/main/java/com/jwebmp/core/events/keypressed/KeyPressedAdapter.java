@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.keypressed;
 
-
 import com.guicedee.client.*;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,38 +37,28 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class KeyPressedAdapter<J extends KeyPressedAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class KeyPressedAdapter<J extends KeyPressedAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public KeyPressedAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public KeyPressedAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.keyPressed, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onKeyPressed(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             KeyPressedAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
-
 
     /**
      * Triggers on Key Pressed
@@ -80,23 +69,18 @@ public abstract class KeyPressedAdapter<J extends KeyPressedAdapter<J>>
      */
     public abstract void onKeyPressed(AjaxCall<?> call, AjaxResponse<?> response);
 
-
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnKeyPressedService> services = IGuiceContext.instance()
-                                                          .getLoader(IOnKeyPressedService.class, ServiceLoader.load(IOnKeyPressedService.class));
+                .getLoader(IOnKeyPressedService.class, ServiceLoader.load(IOnKeyPressedService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -106,12 +90,9 @@ public abstract class KeyPressedAdapter<J extends KeyPressedAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnKeyPressedService> services = IGuiceContext
-                .instance()
+    private void onCreate() {
+        Set<IOnKeyPressedService> services = IGuiceContext.instance()
                 .getLoader(IOnKeyPressedService.class, ServiceLoader.load(IOnKeyPressedService.class));
         services.forEach(service -> service.onCreate(this));
     }
-
 }

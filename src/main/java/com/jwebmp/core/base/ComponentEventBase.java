@@ -48,11 +48,8 @@ import java.util.logging.Level;
  * @since 23 Apr 2013
  */
 @Log
-public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents,
-        J extends ComponentEventBase<F, E, J>>
-        extends ComponentFeatureBase<F, J>
-        implements IComponentEventBase<E, J>, GlobalEvents<J>
-{
+public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents, J extends ComponentEventBase<F, E, J>>
+        extends ComponentFeatureBase<F, J> implements IComponentEventBase<E, J>, GlobalEvents<J> {
     /**
      * The event of this component
      */
@@ -70,8 +67,7 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
      *
      * @param componentType The type for the event
      */
-    public ComponentEventBase(ComponentTypes componentType)
-    {
+    public ComponentEventBase(ComponentTypes componentType) {
         this(EventTypes.undefined, componentType);
     }
 
@@ -81,8 +77,7 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
      * @param eventType     The Event Type being applied
      * @param componentType The component type of this component
      */
-    public ComponentEventBase(EventTypes eventType, ComponentTypes componentType)
-    {
+    public ComponentEventBase(EventTypes eventType, ComponentTypes componentType) {
         super(componentType);
         this.eventType = eventType;
     }
@@ -94,8 +89,7 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
      */
     @NotNull
     @SuppressWarnings("unused")
-    public IComponentEventBase<?, ?> asEventBase()
-    {
+    public IComponentEventBase<?, ?> asEventBase() {
         return this;
     }
 
@@ -108,34 +102,27 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J addEvent(@NotNull E event)
-    {
-        if (event != null)
-        {
-            if (event instanceof Event)
-            {
+    public J addEvent(@NotNull E event) {
+        if (event != null) {
+            if (event instanceof Event) {
                 Event chb = (Event) event;
-                if (chb.getComponent() == null)
-                {
+                if (chb.getComponent() == null) {
                     chb.setComponent((IComponentHierarchyBase<?, ?>) this);
                 }
             }
             //noinspection RedundantClassCall
-            if (!IComponentFeatureBase.class.cast(event)
-                                            .asBase()
-                                            .getComponentType()
-                                            .equals(ComponentTypes.Event))
-            {
+            if (!IComponentFeatureBase.class
+                    .cast(event)
+                    .asBase()
+                    .getComponentType()
+                    .equals(ComponentTypes.Event)) {
                 ComponentEventBase.log.log(Level.WARNING, "Tried to add a non event to the event collection");
-            }
-            else
-            {
+            } else {
                 getEvents().add(event);
             }
-            if (IComponentFeatureBase.class.isAssignableFrom(getClass()))
-            {
-                ((IComponentFeatureBase<?, ?>) event).asFeatureBase()
-                                                     .setComponent((IComponentHierarchyBase<?, ?>) this);
+            if (IComponentFeatureBase.class.isAssignableFrom(getClass())) {
+                ((IComponentFeatureBase<?, ?>) event).asFeatureBase().setComponent((IComponentHierarchyBase<?, ?>)
+                        this);
             }
             event.toString();
         }
@@ -150,14 +137,10 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
     @Override
     @NotNull
     @JsonIgnore
-    public IEventTypes<?> getEventTypes()
-    {
-        if (eventType == EventTypes.undefined)
-        {
+    public IEventTypes<?> getEventTypes() {
+        if (eventType == EventTypes.undefined) {
             return EventTypes.undefined;
-        }
-        else
-        {
+        } else {
             return eventType;
         }
     }
@@ -170,10 +153,8 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
      */
     @Override
     @NotNull
-    public Set<E> getEvents()
-    {
-        if (events == null)
-        {
+    public Set<E> getEvents() {
+        if (events == null) {
             events = new LinkedHashSet<>();
         }
         return events;
@@ -186,15 +167,11 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
      * @return An in order list of all the events of the given type for this component
      */
     @Override
-    public Set<IComponentEventBase<?, ?>> getEventsFor(@NotNull IEventTypes<?> eventType)
-    {
+    public Set<IComponentEventBase<?, ?>> getEventsFor(@NotNull IEventTypes<?> eventType) {
         Set<IComponentEventBase<?, ?>> output = new LinkedHashSet<>();
-        for (E e : getEvents())
-        {
+        for (E e : getEvents()) {
             ComponentEventBase<?, ?, ?> next = (ComponentEventBase<?, ?, ?>) e;
-            if (next.getEventTypes()
-                    .equals(eventType))
-            {
+            if (next.getEventTypes().equals(eventType)) {
                 output.add(next);
             }
         }
@@ -213,8 +190,7 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J removeEvent(E event)
-    {
+    public J removeEvent(E event) {
         getEvents().remove(event);
         return (J) this;
     }
@@ -228,8 +204,7 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setEventType(@NotNull IEventTypes<?> eventType)
-    {
+    public @org.jspecify.annotations.NonNull J setEventType(@NotNull IEventTypes<?> eventType) {
         this.eventType = eventType;
         return (J) this;
     }
@@ -241,14 +216,10 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
      * @return The event or null
      */
     @Override
-    public ComponentEventBase<?, ?, ?> findEvent(@NotNull String eventId)
-    {
-        for (E e : getEvents())
-        {
+    public ComponentEventBase<?, ?, ?> findEvent(@NotNull String eventId) {
+        for (E e : getEvents()) {
             ComponentEventBase<?, ?, ?> next = (ComponentEventBase<?, ?, ?>) e;
-            if (next.getID()
-                    .equals(eventId))
-            {
+            if (next.getID().equals(eventId)) {
                 return next;
             }
         }
@@ -263,14 +234,10 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
     @JsonProperty("eventType")
     @JsonInclude(value = JsonInclude.Include.NON_NULL)
     @SuppressWarnings("unused")
-    private IEventTypes<?> getEventTypesJSON()
-    {
-        if (eventType == EventTypes.undefined)
-        {
+    private IEventTypes<?> getEventTypesJSON() {
+        if (eventType == EventTypes.undefined) {
             return null;
-        }
-        else
-        {
+        } else {
             return eventType;
         }
     }
@@ -283,17 +250,13 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
     @SuppressWarnings("RedundantClassCall")
     @Override
     @NotNull
-    public Set<CSSReference> getCssReferencesAll()
-    {
+    public Set<CSSReference> getCssReferencesAll() {
         Set<CSSReference> allCss = super.getCssReferencesAll();
-        getEvents().forEach((E feature) ->
-                            {
-                                for (Object css : ComponentEventBase.class.cast(feature)
-                                                                          .getCssReferencesAll())
-                                {
-                                    allCss.add(CSSReference.class.cast(css));
-                                }
-                            });
+        getEvents().forEach((E feature) -> {
+            for (Object css : ComponentEventBase.class.cast(feature).getCssReferencesAll()) {
+                allCss.add(CSSReference.class.cast(css));
+            }
+        });
         return allCss;
     }
 
@@ -305,17 +268,13 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
     @Override
     @NotNull
     @SuppressWarnings("RedundantClassCall")
-    public Set<JavascriptReference> getJavascriptReferencesAll()
-    {
+    public Set<JavascriptReference> getJavascriptReferencesAll() {
         Set<JavascriptReference> allJs = super.getJavascriptReferencesAll();
-        getEvents().forEach(feature ->
-                            {
-                                for (Object js : ComponentEventBase.class.cast(feature)
-                                                                         .getJavascriptReferencesAll())
-                                {
-                                    allJs.add(JavascriptReference.class.cast(js));
-                                }
-                            });
+        getEvents().forEach(feature -> {
+            for (Object js : ComponentEventBase.class.cast(feature).getJavascriptReferencesAll()) {
+                allJs.add(JavascriptReference.class.cast(js));
+            }
+        });
         return allJs;
     }
 
@@ -325,8 +284,7 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
      * @return int
      */
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
@@ -337,16 +295,13 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
      * @return boolean
      */
     @Override
-    public boolean equals(Object obj)
-    {
+    public boolean equals(Object obj) {
         return super.equals(obj);
     }
 
     @Override
-    public void destroy()
-    {
-        if (events != null)
-        {
+    public void destroy() {
+        if (events != null) {
             events.clear();
             events = null;
         }
@@ -357,10 +312,8 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
      * Checks if this feature has been configured and rendered with all the features
      */
     @Override
-    public void checkAssignedFunctions()
-    {
-        if (!getEvents().isEmpty())
-        {
+    public void checkAssignedFunctions() {
+        if (!getEvents().isEmpty()) {
             getEvents().forEach(GlobalEvents::checkAssignedFunctions);
         }
         super.checkAssignedFunctions();
@@ -375,10 +328,8 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
      */
     @Override
     @NotNull
-    public @org.jspecify.annotations.NonNull J setTiny(boolean tiny)
-    {
-        for (E e : getEvents())
-        {
+    public @org.jspecify.annotations.NonNull J setTiny(boolean tiny) {
+        for (E e : getEvents()) {
             ComponentEventBase<?, ?, ?> next = (ComponentEventBase<?, ?, ?>) e;
             next.setTiny(tiny);
         }
@@ -394,12 +345,10 @@ public class ComponentEventBase<F extends GlobalFeatures, E extends GlobalEvents
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J cloneComponent()
-    {
+    public J cloneComponent() {
         ComponentEventBase<?, GlobalEvents, ?> cloned = (ComponentEventBase<?, GlobalEvents, ?>) super.cloneComponent();
         cloned.events = new LinkedHashSet<>();
         cloned.events.addAll(getEvents());
         return (J) cloned;
     }
-
 }

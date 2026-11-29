@@ -35,121 +35,106 @@ import com.guicedee.modules.services.jsonrepresentation.json.StaticStrings;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-public class BorderTopCSSImpl
-		extends CSSImplementationAdapter<BorderTopCSS, BorderTopCSSImpl>
-		implements CSSImplementationClass<BorderTopCSS, BorderTopCSSImpl>
-{
+public class BorderTopCSSImpl extends CSSImplementationAdapter<BorderTopCSS, BorderTopCSSImpl>
+        implements CSSImplementationClass<BorderTopCSS, BorderTopCSSImpl> {
 
+    @CSSDetail(cssName = "border-top-color", cssVersion = CSSVersions.CSS21)
+    private ColourCSSImpl borderTopColor;
 
-	@CSSDetail(cssName = "border-top-color",
-			cssVersion = CSSVersions.CSS21)
-	private ColourCSSImpl borderTopColor;
-	@CSSDetail(cssName = "border-top-color",
-			cssVersion = CSSVersions.CSS21)
-	private ColourNames borderTopColor$;
-	@CSSDetail(cssName = "border-top-style",
-			cssVersion = CSSVersions.CSS21)
-	private BorderStyles borderTopStyle;
-	@CSSDetail(cssName = "border-top-width",
-			cssVersion = CSSVersions.CSS21)
-	private MeasurementCSSImpl borderTopWidth;
+    @CSSDetail(cssName = "border-top-color", cssVersion = CSSVersions.CSS21)
+    private ColourNames borderTopColor$;
 
-	public BorderTopCSSImpl()
-	{
-		//Nothing Needed
-	}
+    @CSSDetail(cssName = "border-top-style", cssVersion = CSSVersions.CSS21)
+    private BorderStyles borderTopStyle;
 
-	@Override
-	public String toString()
-	{
-		String out = "";
-		out += borderTopWidth + StaticStrings.STRING_SPACE;
-		out += borderTopStyle + StaticStrings.STRING_SPACE;
-		out += borderTopColor + StaticStrings.STRING_SPACE;
-		out += borderTopColor$ + StaticStrings.STRING_SPACE;
-		out = out.replaceAll("null", "");
-		out = out.trim();
-		return out;
-	}
+    @CSSDetail(cssName = "border-top-width", cssVersion = CSSVersions.CSS21)
+    private MeasurementCSSImpl borderTopWidth;
 
-	/**
-	 * Sets the width of the right border
-	 *
-	 * @return
-	 */
-	public ColourCSSImpl getBorderTopColor()
-	{
-		return borderTopColor;
-	}
+    public BorderTopCSSImpl() {
+        // Nothing Needed
+    }
 
-	/**
-	 * Sets the top colour for the border
-	 *
-	 * @param borderTopColor
-	 */
-	public void setBorderTopColor(ColourCSSImpl borderTopColor)
-	{
-		this.borderTopColor = borderTopColor;
-	}
+    @Override
+    public String toString() {
+        String out = "";
+        out += borderTopWidth + StaticStrings.STRING_SPACE;
+        out += borderTopStyle + StaticStrings.STRING_SPACE;
+        out += borderTopColor + StaticStrings.STRING_SPACE;
+        out += borderTopColor$ + StaticStrings.STRING_SPACE;
+        out = out.replaceAll("null", "");
+        out = out.trim();
+        return out;
+    }
 
-	/**
-	 * Sets the width of the top border
-	 *
-	 * @return
-	 */
-	public ColourNames getBorderTopColor$()
-	{
-		return borderTopColor$;
-	}
+    /**
+     * Sets the width of the right border
+     *
+     * @return
+     */
+    public ColourCSSImpl getBorderTopColor() {
+        return borderTopColor;
+    }
 
-	/**
-	 * Sets the top colour for the border
-	 *
-	 * @param borderTopColor$
-	 */
-	public void setBorderTopColor$(ColourNames borderTopColor$)
-	{
-		this.borderTopColor$ = borderTopColor$;
-	}
+    /**
+     * Sets the top colour for the border
+     *
+     * @param borderTopColor
+     */
+    public void setBorderTopColor(ColourCSSImpl borderTopColor) {
+        this.borderTopColor = borderTopColor;
+    }
 
-	/**
-	 * Gets the style of the top border
-	 *
-	 * @return
-	 */
-	public BorderStyles getBorderTopStyle()
-	{
-		return borderTopStyle;
-	}
+    /**
+     * Sets the width of the top border
+     *
+     * @return
+     */
+    public ColourNames getBorderTopColor$() {
+        return borderTopColor$;
+    }
 
-	/**
-	 * Sets the top style for the border
-	 *
-	 * @param borderTopStyle
-	 */
-	public void setBorderTopStyle(BorderStyles borderTopStyle)
-	{
-		this.borderTopStyle = borderTopStyle;
-	}
+    /**
+     * Sets the top colour for the border
+     *
+     * @param borderTopColor$
+     */
+    public void setBorderTopColor$(ColourNames borderTopColor$) {
+        this.borderTopColor$ = borderTopColor$;
+    }
 
-	/**
-	 * Sets the style of the top border
-	 *
-	 * @return
-	 */
-	public MeasurementCSSImpl getBorderTopWidth()
-	{
-		return borderTopWidth;
-	}
+    /**
+     * Gets the style of the top border
+     *
+     * @return
+     */
+    public BorderStyles getBorderTopStyle() {
+        return borderTopStyle;
+    }
 
-	/**
-	 * Sets the top width for the border
-	 *
-	 * @param borderTopWidth
-	 */
-	public void setBorderTopWidth(MeasurementCSSImpl borderTopWidth)
-	{
-		this.borderTopWidth = borderTopWidth;
-	}
+    /**
+     * Sets the top style for the border
+     *
+     * @param borderTopStyle
+     */
+    public void setBorderTopStyle(BorderStyles borderTopStyle) {
+        this.borderTopStyle = borderTopStyle;
+    }
 
+    /**
+     * Sets the style of the top border
+     *
+     * @return
+     */
+    public MeasurementCSSImpl getBorderTopWidth() {
+        return borderTopWidth;
+    }
+
+    /**
+     * Sets the top width for the border
+     *
+     * @param borderTopWidth
+     */
+    public void setBorderTopWidth(MeasurementCSSImpl borderTopWidth) {
+        this.borderTopWidth = borderTopWidth;
+    }
 }

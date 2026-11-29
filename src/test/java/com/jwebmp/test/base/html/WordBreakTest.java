@@ -24,19 +24,14 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class WordBreakTest
-{
+public class WordBreakTest {
 
-    public WordBreakTest()
-    {
-    }
+    public WordBreakTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         WordBreak wb = WordBreak.wordBreakInstance;
         System.out.println(wb.toString(true));
         assertEquals("" + "<wbr></wbr>", wb.toString(true));
     }
-
 }

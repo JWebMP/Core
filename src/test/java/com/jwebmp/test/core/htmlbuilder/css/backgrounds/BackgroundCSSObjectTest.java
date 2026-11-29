@@ -26,25 +26,22 @@ import org.junit.jupiter.api.Test;
  * @author GedMarc
  * @since 17 Jan 2016
  */
-@BackgroundCSS(BackgroundImage$ = {@ImageCSS("url 1"), @ImageCSS("url 2")},
+@BackgroundCSS(
+        BackgroundImage$ = {@ImageCSS("url 1"), @ImageCSS("url 2")},
         BackgroundColor = @ColourCSS("colour1"),
         BackgroundAttachment = BackgroundAttachments.Inherit)
-public class BackgroundCSSObjectTest
-{
+public class BackgroundCSSObjectTest {
 
     @BackgroundCSS(BackgroundImage = @ImageCSS(value = "Inner Field Annotation Render"))
     private String hello;
 
-    public BackgroundCSSObjectTest()
-    {
+    public BackgroundCSSObjectTest() {
         hello = "Testing CSS Object Hello Field";
     }
 
     @Test
-    public void blank()
-    {
+    public void blank() {
         BackgroundCSSObjectTest t = new BackgroundCSSObjectTest();
-        System.out.println(t.getClass()
-                .getAnnotations());
+        System.out.println(t.getClass().getAnnotations());
     }
 }

@@ -38,117 +38,103 @@ import jakarta.validation.constraints.NotNull;
  * @author GedMarc
  * @since 01 Jan 2016
  */
-public class DataAdapter<C extends IComponentHierarchyBase<?, ?>,
-		A extends Enum<?> & AttributeDefinitions,
-		F extends GlobalFeatures,
-		E extends GlobalEvents,
-		J extends DataAdapter<C, A, F, E, J>>
-		extends Div<C, A, F, E, J>
-{
-	
-	
-	private IComponentHierarchyBase<?,?> linkedComponent;
-	private String dataAdapterID;
-	
-	/**
-	 * The component this data adapter should render on
-	 *
-	 * @param linkedComponent
-	 */
-	public DataAdapter(IComponentHierarchyBase<?,?> linkedComponent)
-	{
-		setLinkedComponent(linkedComponent);
-	}
-	
-	@JsonRawValue
-	@JsonValue
-	public String getDAID()
-	{
-		return dataAdapterID;
-	}
-	
-	/**
-	 * Returns only this data adapters ID for the JSON rendering
-	 *
-	 * @return
-	 */
-	@NotNull
-	@Override
-	public String toString()
-	{
-		return getDAID();
-	}
-	
-	@Override
-	public int hashCode()
-	{
-		int result = super.hashCode();
-		result = 31 * result + getLinkedComponent().hashCode();
-		result = 31 * result + (getDataAdapterID() != null ? getDataAdapterID().hashCode() : 0);
-		return result;
-	}
-	
-	@Override
-	public boolean equals(Object o)
-	{
-		if (this == o)
-		{
-			return true;
-		}
-		if (!(o instanceof DataAdapter))
-		{
-			return false;
-		}
-		if (!super.equals(o))
-		{
-			return false;
-		}
-		
-		DataAdapter<?, ?, ?, ?, ?> that = (DataAdapter<?, ?, ?, ?, ?>) o;
-		
-		if (!getLinkedComponent().equals(that.getLinkedComponent()))
-		{
-			return false;
-		}
-		return getDataAdapterID() != null ? getDataAdapterID().equals(that.getDataAdapterID()) : that.getDataAdapterID() == null;
-	}
-	
-	/**
-	 * Gets the component this adapter is added to
-	 *
-	 * @return
-	 */
-	public IComponentHierarchyBase<?,?> getLinkedComponent()
-	{
-		return linkedComponent;
-	}
-	
-	public String getDataAdapterID()
-	{
-		return dataAdapterID;
-	}
-	
-	public final void setDataAdapterID(String dataAdapterID)
-	{
-		this.dataAdapterID = dataAdapterID;
-	}
-	
-	/**
-	 * Sets the component this data adapter is linked to
-	 *
-	 * @param linkedComponent
-	 */
-	public final void setLinkedComponent(IComponentHierarchyBase<?,?> linkedComponent)
-	{
-		if (this.linkedComponent != null)
-		{
-			this.linkedComponent.asFeatureBase().removeVariable(getDAID());
-		}
-		this.linkedComponent = linkedComponent;
-		if (linkedComponent != null)
-		{
-			setDataAdapterID("da" + linkedComponent.asBase().getID());
-			linkedComponent.asFeatureBase().addVariable(getDAID());
-		}
-	}
+public class DataAdapter<
+                C extends IComponentHierarchyBase<?, ?>,
+                A extends Enum<?> & AttributeDefinitions,
+                F extends GlobalFeatures,
+                E extends GlobalEvents,
+                J extends DataAdapter<C, A, F, E, J>>
+        extends Div<C, A, F, E, J> {
+
+    private IComponentHierarchyBase<?, ?> linkedComponent;
+    private String dataAdapterID;
+
+    /**
+     * The component this data adapter should render on
+     *
+     * @param linkedComponent
+     */
+    public DataAdapter(IComponentHierarchyBase<?, ?> linkedComponent) {
+        setLinkedComponent(linkedComponent);
+    }
+
+    @JsonRawValue
+    @JsonValue
+    public String getDAID() {
+        return dataAdapterID;
+    }
+
+    /**
+     * Returns only this data adapters ID for the JSON rendering
+     *
+     * @return
+     */
+    @NotNull
+    @Override
+    public String toString() {
+        return getDAID();
+    }
+
+    @Override
+    public int hashCode() {
+        int result = super.hashCode();
+        result = 31 * result + getLinkedComponent().hashCode();
+        result = 31 * result + (getDataAdapterID() != null ? getDataAdapterID().hashCode() : 0);
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof DataAdapter)) {
+            return false;
+        }
+        if (!super.equals(o)) {
+            return false;
+        }
+
+        DataAdapter<?, ?, ?, ?, ?> that = (DataAdapter<?, ?, ?, ?, ?>) o;
+
+        if (!getLinkedComponent().equals(that.getLinkedComponent())) {
+            return false;
+        }
+        return getDataAdapterID() != null
+                ? getDataAdapterID().equals(that.getDataAdapterID())
+                : that.getDataAdapterID() == null;
+    }
+
+    /**
+     * Gets the component this adapter is added to
+     *
+     * @return
+     */
+    public IComponentHierarchyBase<?, ?> getLinkedComponent() {
+        return linkedComponent;
+    }
+
+    public String getDataAdapterID() {
+        return dataAdapterID;
+    }
+
+    public final void setDataAdapterID(String dataAdapterID) {
+        this.dataAdapterID = dataAdapterID;
+    }
+
+    /**
+     * Sets the component this data adapter is linked to
+     *
+     * @param linkedComponent
+     */
+    public final void setLinkedComponent(IComponentHierarchyBase<?, ?> linkedComponent) {
+        if (this.linkedComponent != null) {
+            this.linkedComponent.asFeatureBase().removeVariable(getDAID());
+        }
+        this.linkedComponent = linkedComponent;
+        if (linkedComponent != null) {
+            setDataAdapterID("da" + linkedComponent.asBase().getID());
+            linkedComponent.asFeatureBase().addVariable(getDAID());
+        }
+    }
 }

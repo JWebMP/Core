@@ -27,25 +27,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class SelectingAdapterTest
-        extends BaseTestClass
-{
+public class SelectingAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        SelectingAdapter aa = new SelectingAdapter(test)
-        {
+        SelectingAdapter aa = new SelectingAdapter(test) {
             @Override
-            public void onSelecting(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onSelecting(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
-
 }

@@ -50,8 +50,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 @SuppressWarnings("unused")
 public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
         extends ComponentEventBase<F, GlobalEvents, J>
-        implements GlobalEvents<J>, IEvent<F, J>, IJsonRepresentation<J>
-{
+        implements GlobalEvents<J>, IEvent<F, J>, IJsonRepresentation<J> {
     /**
      * A list of all queries to execute on ajax response
      */
@@ -68,8 +67,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      *
      * @param name The name of the event
      */
-    public Event(String name)
-    {
+    public Event(String name) {
         this(name, EventTypes.undefined);
     }
 
@@ -79,8 +77,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      * @param name      The name of the event
      * @param eventType The event type of this event
      */
-    public Event(String name, EventTypes eventType)
-    {
+    public Event(String name, EventTypes eventType) {
         this(name, eventType, null);
     }
 
@@ -92,8 +89,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      * @param component The component type of this event
      */
     @SuppressWarnings("unchecked")
-    public Event(String name, EventTypes eventType, IComponentHierarchyBase<?, ?> component)
-    {
+    public Event(String name, EventTypes eventType, IComponentHierarchyBase<?, ?> component) {
         super(ComponentTypes.Event);
         setID(getClassCanonicalName());
         setName(name);
@@ -101,12 +97,10 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
         setEventType(eventType);
 
         @SuppressWarnings("rawtypes")
-        Set<IEventConfigurator> eventConfiguratorSet = IGuiceContext
-                .instance()
+        Set<IEventConfigurator> eventConfiguratorSet = IGuiceContext.instance()
                 .getLoader(IEventConfigurator.class, ServiceLoader.load(IEventConfigurator.class));
 
-        for (IEventConfigurator<?> iEventConfigurator : eventConfiguratorSet)
-        {
+        for (IEventConfigurator<?> iEventConfigurator : eventConfiguratorSet) {
             iEventConfigurator.configureEvent(this);
         }
     }
@@ -118,8 +112,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      * @return This object
      */
     @SuppressWarnings("unchecked")
-    public J returnVariable(String returnVariable)
-    {
+    public J returnVariable(String returnVariable) {
         getVariables().add(returnVariable);
         return (J) this;
     }
@@ -130,8 +123,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      * @param name      The name of this event
      * @param component The component type of this event
      */
-    public Event(String name, IComponentHierarchyBase<?, ?> component)
-    {
+    public Event(String name, IComponentHierarchyBase<?, ?> component) {
         this(name, EventTypes.undefined, component);
     }
 
@@ -140,8 +132,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      *
      * @param component The component to use bind to
      */
-    public Event(IComponentHierarchyBase<?, ?> component)
-    {
+    public Event(IComponentHierarchyBase<?, ?> component) {
         this(EventTypes.undefined, component);
     }
 
@@ -151,8 +142,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      * @param eventTypes This event type
      * @param component  The component to bind to
      */
-    public Event(EventTypes eventTypes, IComponentHierarchyBase<?, ?> component)
-    {
+    public Event(EventTypes eventTypes, IComponentHierarchyBase<?, ?> component) {
         this(eventTypes.name(), eventTypes, component);
     }
 
@@ -161,29 +151,22 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      *
      * @return The variables rendered string
      */
-    public StringBuilder renderVariables()
-    {
+    public StringBuilder renderVariables() {
         StringBuilder s = new StringBuilder(StaticStrings.STRING_SQUARE_BRACE_OPEN);
-        getVariables().forEach(event -> s.append(STRING_SINGLE_QUOTES)
-                                         .append(event)
-                                         .append(STRING_SINGLE_QUOTES)
-                                         .append(StaticStrings.STRING_COMMNA));
+        getVariables()
+                .forEach(event -> s.append(STRING_SINGLE_QUOTES)
+                        .append(event)
+                        .append(STRING_SINGLE_QUOTES)
+                        .append(StaticStrings.STRING_COMMNA));
         StringBuilder s2;
-        if (s.indexOf(StaticStrings.STRING_COMMNA) > 0)
-        {
+        if (s.indexOf(StaticStrings.STRING_COMMNA) > 0) {
             s2 = s.deleteCharAt(s.lastIndexOf(StaticStrings.STRING_COMMNA));
-        }
-        else
-        {
+        } else {
             s2 = s;
         }
         s2.append(STRING_SQUARE_BRACE_CLOSED);
-        s2.append(STRING_COMMNA_SEMICOLON)
-          .append(getID())
-          .append(STRING_SINGLE_QUOTES);
-        s2.append(STRING_COMMNA_SEMICOLON)
-          .append(getClassCanonicalName())
-          .append(STRING_SINGLE_QUOTES);
+        s2.append(STRING_COMMNA_SEMICOLON).append(getID()).append(STRING_SINGLE_QUOTES);
+        s2.append(STRING_COMMNA_SEMICOLON).append(getClassCanonicalName()).append(STRING_SINGLE_QUOTES);
 
         return s2;
     }
@@ -195,10 +178,8 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      * @param response The Response Object Being Returned
      * @return
      */
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        return Uni.createFrom()
-                  .voidItem();
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -208,8 +189,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      * @return This object
      */
     @SuppressWarnings("unchecked")
-    public J addOnDemandEvent(Event<?, ?> event)
-    {
+    public J addOnDemandEvent(Event<?, ?> event) {
         getRunEvents().add(event);
         return (J) this;
     }
@@ -219,10 +199,8 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      *
      * @return The list of events to run
      */
-    public List<Event<?, ?>> getRunEvents()
-    {
-        if (runEvents == null)
-        {
+    public List<Event<?, ?>> getRunEvents() {
+        if (runEvents == null) {
             runEvents = new ArrayList<>();
         }
         return runEvents;
@@ -235,8 +213,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      * @return This object
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setOnDemandQueries(List<Event<?, ?>> onDemandQueries)
-    {
+    public @org.jspecify.annotations.NonNull J setOnDemandQueries(List<Event<?, ?>> onDemandQueries) {
         runEvents = onDemandQueries;
         return (J) this;
     }
@@ -247,8 +224,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      * @return int
      */
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
@@ -259,8 +235,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      * @return boolean
      */
     @Override
-    public boolean equals(Object obj)
-    {
+    public boolean equals(Object obj) {
         return super.equals(obj);
     }
 
@@ -272,8 +247,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      */
     @NotNull
     @Override
-    public @org.jspecify.annotations.NonNull J setID(String id)
-    {
+    public @org.jspecify.annotations.NonNull J setID(String id) {
         return super.setID(id.replace(StaticStrings.CHAR_DOT, StaticStrings.CHAR_UNDERSCORE));
     }
 
@@ -282,10 +256,8 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      *
      * @return The list of features to run that is associated with this event
      */
-    public List<Feature<?, ?, ?>> getRunFeatures()
-    {
-        if (runFeatures == null)
-        {
+    public List<Feature<?, ?, ?>> getRunFeatures() {
+        if (runFeatures == null) {
             setRunFeatures(new ArrayList<>());
         }
         return runFeatures;
@@ -296,8 +268,7 @@ public abstract class Event<F extends GlobalFeatures, J extends Event<F, J>>
      *
      * @param runFeatures The list of features to run that is associated with this event
      */
-    public void setRunFeatures(List<Feature<?, ?, ?>> runFeatures)
-    {
+    public void setRunFeatures(List<Feature<?, ?, ?>> runFeatures) {
         this.runFeatures = runFeatures;
     }
 }

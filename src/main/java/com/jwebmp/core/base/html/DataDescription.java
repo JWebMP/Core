@@ -48,19 +48,17 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class DataDescription<J extends DataDescription<J>>
-		extends Component<NoChildren, NoAttributes, NoFeatures, NoEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText, DescriptionListChildren
-{
-	/**
-	 * Constructs a new Data Description object
-	 * <p>
-	 *
-	 * @param description
-	 * 		The description
-	 */
-	public DataDescription(String description)
-	{
-		super(ComponentTypes.DataDescription);
-		setText(description);
-	}
+        extends Component<NoChildren, NoAttributes, NoFeatures, NoEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText, DescriptionListChildren {
+    /**
+     * Constructs a new Data Description object
+     * <p>
+     *
+     * @param description
+     * 		The description
+     */
+    public DataDescription(String description) {
+        super(ComponentTypes.DataDescription);
+        setText(description);
+    }
 }

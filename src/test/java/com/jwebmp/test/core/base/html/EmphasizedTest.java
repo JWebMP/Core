@@ -22,18 +22,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class EmphasizedTest
-{
+public class EmphasizedTest {
 
-    public EmphasizedTest()
-    {
-    }
+    public EmphasizedTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Emphasized em = new Emphasized("Emphasized Text");
         System.out.println(em.toString(true));
     }
-
 }

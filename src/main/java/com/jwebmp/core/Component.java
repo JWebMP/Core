@@ -47,12 +47,13 @@ import jakarta.validation.constraints.NotNull;
  * @since 2009/10/01
  */
 @SuppressWarnings("MissingClassJavaDoc")
-public class Component<C extends GlobalChildren, A extends Enum<?> & AttributeDefinitions,
-        F extends GlobalFeatures,
-        E extends GlobalEvents,
-        J extends Component<C, A, F, E, J>>
-        extends ComponentStyleBase<C, A, F, E, J>
-        implements ICssStructure<J>, IComponent {
+public class Component<
+                C extends GlobalChildren,
+                A extends Enum<?> & AttributeDefinitions,
+                F extends GlobalFeatures,
+                E extends GlobalEvents,
+                J extends Component<C, A, F, E, J>>
+        extends ComponentStyleBase<C, A, F, E, J> implements ICssStructure<J>, IComponent {
     /**
      * Don't setup anything constructor - dangerous
      */
@@ -132,5 +133,4 @@ public class Component<C extends GlobalChildren, A extends Enum<?> & AttributeDe
     public ICssStructure<?> asCSS() {
         return this;
     }
-
 }

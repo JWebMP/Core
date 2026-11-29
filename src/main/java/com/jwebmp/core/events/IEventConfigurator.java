@@ -10,17 +10,16 @@ import jakarta.validation.constraints.NotNull;
  *
  * @param <J>
  */
-public interface IEventConfigurator<J extends IEventConfigurator<J>>
-		extends IDefaultService<J>
-{
-	/**
-	 * Configures the event
-	 *
-	 * @param event
-	 * 		The vent to configure
-	 *
-	 * @return A not null event
-	 */
-	@SuppressWarnings("UnusedReturnValue")
-	@NotNull Event<?, ?> configureEvent(Event<?, ?> event);
+public interface IEventConfigurator<J extends IEventConfigurator<J>> extends IDefaultService<J> {
+    /**
+     * Configures the event
+     *
+     * @param event
+     * 		The vent to configure
+     *
+     * @return A not null event
+     */
+    @SuppressWarnings("UnusedReturnValue")
+    @NotNull
+    Event<?, ?> configureEvent(Event<?, ?> event);
 }

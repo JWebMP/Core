@@ -43,15 +43,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class Video<J extends Video<J>>
-		extends Component<VideoChildren, VideoAttributes, GlobalFeatures, GlobalEvents, J>
-{
+        extends Component<VideoChildren, VideoAttributes, GlobalFeatures, GlobalEvents, J> {
 
-
-	/**
-	 *
-	 */
-	public Video()
-	{
-		super(ComponentTypes.Video);
-	}
+    /**
+     *
+     */
+    public Video() {
+        super(ComponentTypes.Video);
+    }
 }

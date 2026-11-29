@@ -8,24 +8,17 @@ import com.google.common.base.Strings;
 import com.jwebmp.core.htmlbuilder.javascript.events.enumerations.EventTypes;
 import com.jwebmp.core.services.IEventTypes;
 
-
-public class JacksonEventTypeDeserializer extends ValueDeserializer<IEventTypes<?>>
-{
+public class JacksonEventTypeDeserializer extends ValueDeserializer<IEventTypes<?>> {
     @Override
-    public IEventTypes<?> deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException
-    {
+    public IEventTypes<?> deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
         String valueAsString = p.getValueAsString();
-        if (Strings.isNullOrEmpty(valueAsString))
-        {
+        if (Strings.isNullOrEmpty(valueAsString)) {
             return null;
         }
-        try
-        {
+        try {
             EventTypes eventTypes = EventTypes.valueOf(valueAsString);
             return eventTypes;
-        }
-        catch (IllegalArgumentException e)
-        {
+        } catch (IllegalArgumentException e) {
             return null;
         }
     }

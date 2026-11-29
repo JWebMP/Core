@@ -23,19 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class LineBreakTest
-{
+public class LineBreakTest {
 
-    public LineBreakTest()
-    {
-    }
+    public LineBreakTest() {}
 
     /**
      * Test of getLineBreak method, of class LineBreak.
      */
     @Test
-    public void testGetLineBreak()
-    {
+    public void testGetLineBreak() {
         LineBreak br = LineBreak.getLineBreak();
         System.out.println(br.toString(true));
         Assertions.assertEquals("<br>", br.toString(true));
@@ -45,8 +41,5 @@ public class LineBreakTest
      * Test of getNewInstance method, of class LineBreak.
      */
     @Test
-    public void testGetNewInstance()
-    {
-    }
-
+    public void testGetNewInstance() {}
 }

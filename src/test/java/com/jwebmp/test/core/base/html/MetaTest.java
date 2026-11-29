@@ -23,20 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
+public class MetaTest {
 
-public class MetaTest
-{
-
-    public MetaTest()
-    {
-    }
+    public MetaTest() {}
 
     /**
      * Test of getMinimumSupportVersion method, of class Meta.
      */
     @Test
-    public void testGetMinimumSupportVersion()
-    {
+    public void testGetMinimumSupportVersion() {
         System.out.println("getMinimumSupportVersion");
         Meta instance = null;
         HTMLVersions expResult = null;
@@ -44,5 +39,4 @@ public class MetaTest
         System.out.println("This is tested in the page test");
         System.out.println(instance.toString(true));
     }
-
 }

@@ -39,18 +39,15 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class SampleCode<J extends SampleCode<J>>
-		extends Component<PhraseChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements ParagraphChildren, PhraseChildren
-{
+        extends Component<PhraseChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements ParagraphChildren, PhraseChildren {
 
-
-	/**
-	 * Defines a set of sample code
-	 *
-	 * @param code
-	 */
-	public SampleCode(String code)
-	{
-		super(ComponentTypes.SampleCode);
-	}
+    /**
+     * Defines a set of sample code
+     *
+     * @param code
+     */
+    public SampleCode(String code) {
+        super(ComponentTypes.SampleCode);
+    }
 }

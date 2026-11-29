@@ -24,16 +24,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author ged_m
  */
-public class AppletTest
-{
+public class AppletTest {
 
-    public AppletTest()
-    {
-    }
+    public AppletTest() {}
 
     @Test
-    public void testApplet()
-    {
+    public void testApplet() {
         Applet applet = new Applet();
         applet.setID("id");
         System.out.println(applet.toString(true));
@@ -44,7 +40,8 @@ public class AppletTest
         applet.addAttribute(AppletAttributes.CodeBase, "classFile");
 
         System.out.println(applet.toString(true));
-        Assertions.assertEquals("<applet align=\"left\" codebase=\"classFile\" id=\"id\" object=\"applet object\"></applet>", applet.toString(true));
+        Assertions.assertEquals(
+                "<applet align=\"left\" codebase=\"classFile\" id=\"id\" object=\"applet object\"></applet>",
+                applet.toString(true));
     }
-
 }

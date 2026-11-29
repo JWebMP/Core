@@ -23,19 +23,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class HeaderGroupTest
-{
+public class HeaderGroupTest {
 
-    public HeaderGroupTest()
-    {
-    }
+    public HeaderGroupTest() {}
 
     @Test
-    public void testHeaderGroup()
-    {
+    public void testHeaderGroup() {
         Header hg = new Header();
         System.out.println(hg.toString(true));
         Assertions.assertEquals("<header></header>", hg.toString(true));
     }
-
 }

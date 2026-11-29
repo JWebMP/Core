@@ -24,19 +24,14 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class OptionGroupTest
-{
+public class OptionGroupTest {
 
-    public OptionGroupTest()
-    {
-    }
+    public OptionGroupTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         OptionGroup og = new OptionGroup("labelled");
         System.out.println(og.toString(true));
         assertEquals("<optgroup label=\"labelled\"></optgroup>", og.toString(true));
     }
-
 }

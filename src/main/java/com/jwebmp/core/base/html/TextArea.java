@@ -51,30 +51,25 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class TextArea<J extends TextArea<J>>
-		extends Component<IComponentHierarchyBase<?,?>, TextAreaAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText, GlobalChildren
-{
+        extends Component<IComponentHierarchyBase<?, ?>, TextAreaAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText, GlobalChildren {
 
+    /**
+     * Constructs a new blank instance of a text area
+     */
+    public TextArea() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new blank instance of a text area
-	 */
-	public TextArea()
-	{
-		this(null);
-	}
-
-	/**
-	 * Constructs a new Text Area
-	 *
-	 * @param defaultText
-	 * 		The raw text to display.
-	 */
-	public TextArea(String defaultText)
-	{
-		super(ComponentTypes.TextArea);
-		setText(defaultText);
-		setClosingTag(true);
-	}
-
+    /**
+     * Constructs a new Text Area
+     *
+     * @param defaultText
+     * 		The raw text to display.
+     */
+    public TextArea(String defaultText) {
+        super(ComponentTypes.TextArea);
+        setText(defaultText);
+        setClosingTag(true);
+    }
 }

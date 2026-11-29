@@ -54,16 +54,13 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @version 1.0
  * @since Forever
  */
-public class Code<J extends Code<J>>
-		extends Component<GlobalChildren, CodeAttributes, GlobalFeatures, GlobalEvents, J>
-		implements PhraseChildren
-{
-	/**
-	 * Constructs a new Code Objects
-	 */
-	public Code()
-	{
-		super(ComponentTypes.Code);
-		setTiny(true);
-	}
+public class Code<J extends Code<J>> extends Component<GlobalChildren, CodeAttributes, GlobalFeatures, GlobalEvents, J>
+        implements PhraseChildren {
+    /**
+     * Constructs a new Code Objects
+     */
+    public Code() {
+        super(ComponentTypes.Code);
+        setTiny(true);
+    }
 }

@@ -41,13 +41,11 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class DirectoryList<J extends DirectoryList<J>>
-		extends Component<DirectoryListChildren, DirectoryListAttributes, NoFeatures, NoEvents, J>
-{
-	/**
-	 *
-	 */
-	public DirectoryList()
-	{
-		super(ComponentTypes.DirectoryList);
-	}
+        extends Component<DirectoryListChildren, DirectoryListAttributes, NoFeatures, NoEvents, J> {
+    /**
+     *
+     */
+    public DirectoryList() {
+        super(ComponentTypes.DirectoryList);
+    }
 }

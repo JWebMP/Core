@@ -24,21 +24,16 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class VideoTest
-{
+public class VideoTest {
 
-    public VideoTest()
-    {
-    }
+    public VideoTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Video v = new Video();
         v.setID("id");
         v.addAttribute(VideoAttributes.Src, "Source");
         System.out.println(v.toString(true));
         Assertions.assertEquals("" + "<video id=\"id\" src=\"Source\"></video>", v.toString(true));
     }
-
 }

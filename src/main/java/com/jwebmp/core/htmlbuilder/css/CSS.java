@@ -31,90 +31,89 @@ import java.lang.annotation.*;
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface CSS
-{
+public @interface CSS {
 
-	/**
-	 * Animation CSS properties (CSS3)
-	 *
-	 * @return
-	 */
-	AnimateCSS Animatable() default @AnimateCSS;
+    /**
+     * Animation CSS properties (CSS3)
+     *
+     * @return
+     */
+    AnimateCSS Animatable() default @AnimateCSS;
 
-	/**
-	 * Background Properties
-	 *
-	 * @return
-	 */
-	BackgroundCSS Background() default @BackgroundCSS;
+    /**
+     * Background Properties
+     *
+     * @return
+     */
+    BackgroundCSS Background() default @BackgroundCSS;
 
-	/**
-	 * Border properties
-	 *
-	 * @return
-	 */
-	BorderCSS Border() default @BorderCSS;
+    /**
+     * Border properties
+     *
+     * @return
+     */
+    BorderCSS Border() default @BorderCSS;
 
-	/**
-	 * Display properties
-	 *
-	 * @return
-	 */
-	DisplayCSS Display() default @DisplayCSS;
+    /**
+     * Display properties
+     *
+     * @return
+     */
+    DisplayCSS Display() default @DisplayCSS;
 
-	/**
-	 * Font properties
-	 *
-	 * @return
-	 */
-	FontsCSS Font() default @FontsCSS;
+    /**
+     * Font properties
+     *
+     * @return
+     */
+    FontsCSS Font() default @FontsCSS;
 
-	/**
-	 * Dimension Properties
-	 *
-	 * @return
-	 */
-	HeightWidthCSS Dimensions() default @HeightWidthCSS;
+    /**
+     * Dimension Properties
+     *
+     * @return
+     */
+    HeightWidthCSS Dimensions() default @HeightWidthCSS;
 
-	/**
-	 * List Properties
-	 *
-	 * @return
-	 */
-	ListCSS List() default @ListCSS;
+    /**
+     * List Properties
+     *
+     * @return
+     */
+    ListCSS List() default @ListCSS;
 
-	/**
-	 * Margin Properties
-	 *
-	 * @return
-	 */
-	MarginsCSS Margins() default @MarginsCSS;
+    /**
+     * Margin Properties
+     *
+     * @return
+     */
+    MarginsCSS Margins() default @MarginsCSS;
 
-	/**
-	 * Outline Properties
-	 *
-	 * @return
-	 */
-	OutlineCSS Outline() default @OutlineCSS;
+    /**
+     * Outline Properties
+     *
+     * @return
+     */
+    OutlineCSS Outline() default @OutlineCSS;
 
-	/**
-	 * Padding Properties
-	 *
-	 * @return
-	 */
-	PaddingCSS Padding() default @PaddingCSS;
+    /**
+     * Padding Properties
+     *
+     * @return
+     */
+    PaddingCSS Padding() default @PaddingCSS;
 
-	/**
-	 * Table Properties
-	 *
-	 * @return
-	 */
-	TableCSS Table() default @TableCSS;
+    /**
+     * Table Properties
+     *
+     * @return
+     */
+    TableCSS Table() default @TableCSS;
 
-	/**
-	 * Text Properties
-	 *
-	 * @return
-	 */
-	TextCSS Text() default @TextCSS;
+    /**
+     * Text Properties
+     *
+     * @return
+     */
+    TextCSS Text() default @TextCSS;
 }

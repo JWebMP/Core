@@ -22,20 +22,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class CodeTest
-{
+public class CodeTest {
 
-    public CodeTest()
-    {
-    }
+    public CodeTest() {}
 
     @Test
-    public void testCode()
-    {
+    public void testCode() {
         Code c = new Code();
         c.setID("id");
         c.setText("This is computer code");
         System.out.println(c.toString(true));
     }
-
 }

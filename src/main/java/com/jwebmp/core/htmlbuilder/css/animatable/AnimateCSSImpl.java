@@ -23,18 +23,13 @@ import com.jwebmp.core.htmlbuilder.css.annotations.CSSImplementationClass;
  * @author GedMarc
  * @since 17 Jan 2017
  */
-public class AnimateCSSImpl
-		extends CSSImplementationAdapter<AnimateCSS, AnimateCSSImpl>
-		implements CSSImplementationClass<AnimateCSS, AnimateCSSImpl>
-{
+public class AnimateCSSImpl extends CSSImplementationAdapter<AnimateCSS, AnimateCSSImpl>
+        implements CSSImplementationClass<AnimateCSS, AnimateCSSImpl> {
 
-
-	/**
-	 * The implementation class for animate CSS
-	 */
-	public AnimateCSSImpl()
-	{
-		//Nothing Needed
-	}
-
+    /**
+     * The implementation class for animate CSS
+     */
+    public AnimateCSSImpl() {
+        // Nothing Needed
+    }
 }

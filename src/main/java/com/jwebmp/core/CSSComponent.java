@@ -35,16 +35,14 @@ import jakarta.validation.constraints.NotNull;
  */
 public class CSSComponent<J extends CSSComponent<J>>
         extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-        implements GlobalChildren, ICSSComponent
-{
+        implements GlobalChildren, ICSSComponent {
     /**
      * Constructs a new CSS Class with the given features and events associated
      * <p>
      *
      * @param className
      */
-    public CSSComponent(String className)
-    {
+    public CSSComponent(String className) {
         super(ComponentTypes.CSSClass);
         setID(className);
     }
@@ -57,8 +55,7 @@ public class CSSComponent<J extends CSSComponent<J>>
      */
     @Override
     @NotNull
-    protected StringBuilder renderHTML(int tabCount)
-    {
+    protected StringBuilder renderHTML(int tabCount) {
         return new StringBuilder();
     }
 
@@ -70,8 +67,7 @@ public class CSSComponent<J extends CSSComponent<J>>
      */
     @NotNull
     @Override
-    public String getJQueryID()
-    {
+    public String getJQueryID() {
         return "$(\'" + getID(true) + "\').";
     }
 
@@ -85,8 +81,7 @@ public class CSSComponent<J extends CSSComponent<J>>
      */
     @NotNull
     @Override
-    public String getID(boolean jQueryHolder)
-    {
+    public String getID(boolean jQueryHolder) {
         return StaticStrings.STRING_DOT + getID();
     }
 
@@ -97,10 +92,7 @@ public class CSSComponent<J extends CSSComponent<J>>
      */
     @NotNull
     @Override
-    public String getID()
-    {
-        return super.getID()
-                    .replace(StaticStrings.CHAR_HASH, StaticStrings.CHAR_DOT);
+    public String getID() {
+        return super.getID().replace(StaticStrings.CHAR_HASH, StaticStrings.CHAR_DOT);
     }
-
 }

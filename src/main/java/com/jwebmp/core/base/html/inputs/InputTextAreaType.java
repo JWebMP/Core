@@ -26,26 +26,22 @@ import com.jwebmp.core.base.html.interfaces.children.generics.ParagraphChildren;
  * @param <J>
  * @author GedMarc
  */
-public class InputTextAreaType<J extends InputTextAreaType<J>>
-		extends Input<InputTextAttributes, J>
-		implements ParagraphChildren, FormChildren
-{
-	/**
-	 * Constructs a search type input field
-	 */
-	public InputTextAreaType()
-	{
-		super(InputTypes.TextArea);
-		setTag("textarea");
-		setInlineClosingTag(false);
-		setClosingTag(true);
-	}
-	
-	@Override
-	public @org.jspecify.annotations.NonNull J setValue(String value)
-	{
-		setText(value);
-		//noinspection unchecked
-		return (J) this;
-	}
+public class InputTextAreaType<J extends InputTextAreaType<J>> extends Input<InputTextAttributes, J>
+        implements ParagraphChildren, FormChildren {
+    /**
+     * Constructs a search type input field
+     */
+    public InputTextAreaType() {
+        super(InputTypes.TextArea);
+        setTag("textarea");
+        setInlineClosingTag(false);
+        setClosingTag(true);
+    }
+
+    @Override
+    public @org.jspecify.annotations.NonNull J setValue(String value) {
+        setText(value);
+        //noinspection unchecked
+        return (J) this;
+    }
 }

@@ -25,20 +25,18 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class DocumentTypeTest
-{
+public class DocumentTypeTest {
 
-    public DocumentTypeTest()
-    {
-    }
+    public DocumentTypeTest() {}
 
     @Test
-    public void testtoString()
-    {
+    public void testtoString() {
         DocumentType dt = new DocumentType(HTMLVersions.HTML401Frameset);
         System.out.println(dt.toString(true));
-        String s = "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Frameset//EN\" \"http://www.w3.org/TR/html4/frameset.dtd\">";
-        assertEquals(dt.toString(true), "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Frameset//EN\" \"http://www.w3.org/TR/html4/frameset.dtd\">");
+        String s =
+                "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Frameset//EN\" \"http://www.w3.org/TR/html4/frameset.dtd\">";
+        assertEquals(
+                dt.toString(true),
+                "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Frameset//EN\" \"http://www.w3.org/TR/html4/frameset.dtd\">");
     }
-
 }

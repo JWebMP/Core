@@ -54,33 +54,28 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since 2014/10/26
  */
 public class Aside<J extends Aside<J>>
-		extends Component<IComponentHierarchyBase<?,?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
+        extends Component<IComponentHierarchyBase<?, ?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText {
 
-	/**
-	 * Serial Version for all Components and their compatibility
-	 */
+    /**
+     * Serial Version for all Components and their compatibility
+     */
 
+    /**
+     * Constructs a new instance of Aside
+     */
+    public Aside() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new instance of Aside
-	 */
-	public Aside()
-	{
-		this(null);
-	}
-
-	/**
-	 * Constructs a new ASide with the given text set as Raw Text
-	 *
-	 * @param text
-	 * 		The text for this ASide
-	 */
-	public Aside(String text)
-	{
-		super(ComponentTypes.Aside.getComponentTag(), ComponentTypes.Aside);
-		setText(text);
-	}
-
+    /**
+     * Constructs a new ASide with the given text set as Raw Text
+     *
+     * @param text
+     * 		The text for this ASide
+     */
+    public Aside(String text) {
+        super(ComponentTypes.Aside.getComponentTag(), ComponentTypes.Aside);
+        setText(text);
+    }
 }

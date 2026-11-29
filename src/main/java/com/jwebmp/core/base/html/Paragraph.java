@@ -56,10 +56,14 @@ import jakarta.validation.constraints.NotNull;
  */
 public class Paragraph<J extends Paragraph<J>>
         extends Component<ParagraphChildren, ParagraphAttributes, GlobalFeatures, GlobalEvents, J>
-        implements BodyChildren, NoNewLineForRawText, ParagraphChildren, DetailsChildren,
-                   FormChildren, ListItemChildren, ListChildren, HeadChildren
-{
-
+        implements BodyChildren,
+                NoNewLineForRawText,
+                ParagraphChildren,
+                DetailsChildren,
+                FormChildren,
+                ListItemChildren,
+                ListChildren,
+                HeadChildren {
 
     /**
      * Sets if this paragraph must render the text directly without a tag
@@ -69,8 +73,7 @@ public class Paragraph<J extends Paragraph<J>>
     /**
      * Constructs a blank paragraph
      */
-    public Paragraph()
-    {
+    public Paragraph() {
         this("");
     }
 
@@ -80,23 +83,17 @@ public class Paragraph<J extends Paragraph<J>>
      *
      * @param text
      */
-    public Paragraph(String text)
-    {
+    public Paragraph(String text) {
         super("p", ComponentTypes.Paragraph);
         setText(text);
     }
 
     @Override
     @NotNull
-    protected StringBuilder renderHTML(int tabCount)
-    {
-        if (isTextOnly())
-        {
-            return TextUtilities.getTabString(tabCount)
-                                .append(getText(tabCount));
-        }
-        else
-        {
+    protected StringBuilder renderHTML(int tabCount) {
+        if (isTextOnly()) {
+            return TextUtilities.getTabString(tabCount).append(getText(tabCount));
+        } else {
             return super.renderHTML(tabCount);
         }
     }
@@ -106,8 +103,7 @@ public class Paragraph<J extends Paragraph<J>>
      *
      * @return
      */
-    public boolean isTextOnly()
-    {
+    public boolean isTextOnly() {
         return textOnly;
     }
 
@@ -118,21 +114,18 @@ public class Paragraph<J extends Paragraph<J>>
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setTextOnly(boolean textOnly)
-    {
+    public @org.jspecify.annotations.NonNull J setTextOnly(boolean textOnly) {
         this.textOnly = textOnly;
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

@@ -23,174 +23,155 @@ import java.util.logging.Level;
  * @since 07 Apr 2012
  */
 @Log
-public class CSSComposer
-{
-	/**
-	 * The block master instance
-	 */
-	private final CSSBlockMaster blockMaster;
-	private final CSSPropertiesFactory<Annotation> propertiesFactory;
+public class CSSComposer {
+    /**
+     * The block master instance
+     */
+    private final CSSBlockMaster blockMaster;
 
-	/**
-	 * Constructs a new instance of this ComponentCSSComposer.
-	 * <p>
-	 * For best usage, have one composer per full page render. This will combine and merge CSS blocks to use less space
-	 */
-	public CSSComposer()
-	{
-		super();
-		blockMaster = new CSSBlockMaster();
-		propertiesFactory = new CSSPropertiesFactory<>();
-	}
+    private final CSSPropertiesFactory<Annotation> propertiesFactory;
 
-	/**
-	 * Adds a component to be registered with the block master
-	 *
-	 * @param o
-	 * @param includeChildren
-	 *
-	 * @return
-	 */
-	public Set<CSSBlock> addComponent(ComponentHierarchyBase o, boolean includeChildren)
-	{
-		Set<CSSBlock> list = new HashSet<>();
-		if (includeChildren)
-		{
-			Set<ComponentHierarchyBase> comp = o.getChildrenHierarchy(true);
-			comp.forEach(co ->
-			             {
-				             if (ComponentHierarchyBase.class.isAssignableFrom(co.getClass()))
-				             {
-					             ComponentHierarchyBase chb = ComponentHierarchyBase.class.cast(co);
-					             addComponent(chb, list);
-				             }
-			             });
-		}
-		else
-		{
-			addComponent(o, list);
-		}
+    /**
+     * Constructs a new instance of this ComponentCSSComposer.
+     * <p>
+     * For best usage, have one composer per full page render. This will combine and merge CSS blocks to use less space
+     */
+    public CSSComposer() {
+        super();
+        blockMaster = new CSSBlockMaster();
+        propertiesFactory = new CSSPropertiesFactory<>();
+    }
 
-		list.forEach(getBlockMaster()::addBlock);
-		return list;
-	}
+    /**
+     * Adds a component to be registered with the block master
+     *
+     * @param o
+     * @param includeChildren
+     *
+     * @return
+     */
+    public Set<CSSBlock> addComponent(ComponentHierarchyBase o, boolean includeChildren) {
+        Set<CSSBlock> list = new HashSet<>();
+        if (includeChildren) {
+            Set<ComponentHierarchyBase> comp = o.getChildrenHierarchy(true);
+            comp.forEach(co -> {
+                if (ComponentHierarchyBase.class.isAssignableFrom(co.getClass())) {
+                    ComponentHierarchyBase chb = ComponentHierarchyBase.class.cast(co);
+                    addComponent(chb, list);
+                }
+            });
+        } else {
+            addComponent(o, list);
+        }
 
-	/**
-	 * Add a component to this object to render for
-	 *
-	 * @param o
-	 * 		The component to render CSS for as well as this object
-	 * @param componentBlocks
-	 *
-	 * @return True or False
-	 */
-	@SuppressWarnings("all")
-	public final Set<CSSBlock> addComponent(ComponentHierarchyBase o, Set<CSSBlock> componentBlocks)
-	{
-		CSSBlock annotatedCssBlocks = getPropertiesFactory().getCSSBlock(o.getID(), CSSTypes.None, getPropertiesFactory().getCSS(o), CSSBlockIdentifier.Class);
+        list.forEach(getBlockMaster()::addBlock);
+        return list;
+    }
 
-		String output = annotatedCssBlocks.getCssLines()
-		                                  .toString()
-		                                  .replace(StaticStrings.STRING_BRACES_OPEN, StaticStrings.STRING_EMPTY)
-		                                  .replace(StaticStrings.STRING_BRACES_CLOSE, StaticStrings.STRING_EMPTY);
-		if (!output.isEmpty())
-		{
-			o.addClass(annotatedCssBlocks.getIdOfBlock());
-			if (!componentBlocks.contains(annotatedCssBlocks))
-			{
-				componentBlocks.add(annotatedCssBlocks);
-			}
-		}
+    /**
+     * Add a component to this object to render for
+     *
+     * @param o
+     * 		The component to render CSS for as well as this object
+     * @param componentBlocks
+     *
+     * @return True or False
+     */
+    @SuppressWarnings("all")
+    public final Set<CSSBlock> addComponent(ComponentHierarchyBase o, Set<CSSBlock> componentBlocks) {
+        CSSBlock annotatedCssBlocks = getPropertiesFactory()
+                .getCSSBlock(o.getID(), CSSTypes.None, getPropertiesFactory().getCSS(o), CSSBlockIdentifier.Class);
 
-		if (ComponentStyleBase.class.isAssignableFrom(o.getClass()))
-		{
-			ComponentStyleBase csb = (ComponentStyleBase) o;
-			Map<CSSTypes, CSSImpl> css = csb.getCssTypeHashMap();
-			List<CSSBlock> blocks = new ArrayList<>();
-			css.forEach((key, value) ->
-			            {
-				            Map<StringBuilder, Object> typeCss = value.getMap();
-				            CSSBlock declaredCssBlocks = propertiesFactory.getCSSBlock(o.getID() + key.getCssName(), key, typeCss, CSSBlockIdentifier.Id);
-				            blocks.add(declaredCssBlocks);
-			            });
-			blocks.forEach(e ->
-			               {
-				               if (!componentBlocks.contains(e))
-				               {
-					               componentBlocks.add(e);
-				               }
-			               });
-		}
+        String output = annotatedCssBlocks
+                .getCssLines()
+                .toString()
+                .replace(StaticStrings.STRING_BRACES_OPEN, StaticStrings.STRING_EMPTY)
+                .replace(StaticStrings.STRING_BRACES_CLOSE, StaticStrings.STRING_EMPTY);
+        if (!output.isEmpty()) {
+            o.addClass(annotatedCssBlocks.getIdOfBlock());
+            if (!componentBlocks.contains(annotatedCssBlocks)) {
+                componentBlocks.add(annotatedCssBlocks);
+            }
+        }
 
-		List<Field> fields = new ArrayList<>(Arrays.asList(o.getClass()
-		                                                    .getDeclaredFields()));
-		for (Field field : fields)
-		{
-			if (Modifier.isStatic(field.getModifiers()) || Modifier.isFinal(field.getModifiers()))
-			{
-				continue;
-			}
+        if (ComponentStyleBase.class.isAssignableFrom(o.getClass())) {
+            ComponentStyleBase csb = (ComponentStyleBase) o;
+            Map<CSSTypes, CSSImpl> css = csb.getCssTypeHashMap();
+            List<CSSBlock> blocks = new ArrayList<>();
+            css.forEach((key, value) -> {
+                Map<StringBuilder, Object> typeCss = value.getMap();
+                CSSBlock declaredCssBlocks = propertiesFactory.getCSSBlock(
+                        o.getID() + key.getCssName(), key, typeCss, CSSBlockIdentifier.Id);
+                blocks.add(declaredCssBlocks);
+            });
+            blocks.forEach(e -> {
+                if (!componentBlocks.contains(e)) {
+                    componentBlocks.add(e);
+                }
+            });
+        }
 
-			field.setAccessible(true);
-			Object fieldObject = null;
-			try
-			{
-				fieldObject = field.get(o);
-			}
-			catch (RuntimeException | IllegalAccessException e)
-			{
-				log.log(Level.WARNING, "Unable to read field object " + field.getName(), e);
-			}
-			if (Objects.nonNull(fieldObject) && ComponentHierarchyBase.class.isAssignableFrom(fieldObject.getClass()))
-			{
-				ComponentHierarchyBase c = (ComponentHierarchyBase) fieldObject;
-				CSSBlock newFieldBlock = getPropertiesFactory().getCSSBlock(c.getID(), CSSTypes.None, getPropertiesFactory().getCSS(field, o),
-				                                                            CSSBlockIdentifier.Id);
-				newFieldBlock.setBlockIdentifer(CSSBlockIdentifier.Id);
-				componentBlocks.add(newFieldBlock);
-			}
-		}
+        List<Field> fields = new ArrayList<>(Arrays.asList(o.getClass().getDeclaredFields()));
+        for (Field field : fields) {
+            if (Modifier.isStatic(field.getModifiers()) || Modifier.isFinal(field.getModifiers())) {
+                continue;
+            }
 
-		componentBlocks.forEach(getBlockMaster()::addBlock);
-		return componentBlocks;
+            field.setAccessible(true);
+            Object fieldObject = null;
+            try {
+                fieldObject = field.get(o);
+            } catch (RuntimeException | IllegalAccessException e) {
+                log.log(Level.WARNING, "Unable to read field object " + field.getName(), e);
+            }
+            if (Objects.nonNull(fieldObject) && ComponentHierarchyBase.class.isAssignableFrom(fieldObject.getClass())) {
+                ComponentHierarchyBase c = (ComponentHierarchyBase) fieldObject;
+                CSSBlock newFieldBlock = getPropertiesFactory()
+                        .getCSSBlock(
+                                c.getID(),
+                                CSSTypes.None,
+                                getPropertiesFactory().getCSS(field, o),
+                                CSSBlockIdentifier.Id);
+                newFieldBlock.setBlockIdentifer(CSSBlockIdentifier.Id);
+                componentBlocks.add(newFieldBlock);
+            }
+        }
 
-	}
+        componentBlocks.forEach(getBlockMaster()::addBlock);
+        return componentBlocks;
+    }
 
-	/**
-	 * Returns the block master handler
-	 *
-	 * @return
-	 */
-	@NotNull
-	public CSSBlockMaster getBlockMaster()
-	{
-		return blockMaster;
-	}
+    /**
+     * Returns the block master handler
+     *
+     * @return
+     */
+    @NotNull
+    public CSSBlockMaster getBlockMaster() {
+        return blockMaster;
+    }
 
-	/**
-	 * Properties factory builder
-	 *
-	 * @return
-	 */
-	@NotNull
-	public CSSPropertiesFactory<java.lang.annotation.Annotation> getPropertiesFactory()
-	{
-		return propertiesFactory;
-	}
+    /**
+     * Properties factory builder
+     *
+     * @return
+     */
+    @NotNull
+    public CSSPropertiesFactory<java.lang.annotation.Annotation> getPropertiesFactory() {
+        return propertiesFactory;
+    }
 
-	public final Set<CSSBlock> addComponent(ComponentHierarchyBase o)
-	{
-		return addComponent(o, new LinkedHashSet<>());
-	}
+    public final Set<CSSBlock> addComponent(ComponentHierarchyBase o) {
+        return addComponent(o, new LinkedHashSet<>());
+    }
 
-	/**
-	 * Output the CSS Blocks rendered. Updates all block pretty print value to the page instance Tiny HTML
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		return getBlockMaster().toString();
-	}
+    /**
+     * Output the CSS Blocks rendered. Updates all block pretty print value to the page instance Tiny HTML
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        return getBlockMaster().toString();
+    }
 }

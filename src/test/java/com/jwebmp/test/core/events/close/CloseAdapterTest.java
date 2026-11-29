@@ -27,25 +27,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class CloseAdapterTest
-        extends BaseTestClass
-{
+public class CloseAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        CloseAdapter aa = new CloseAdapter(test)
-        {
+        CloseAdapter aa = new CloseAdapter(test) {
             @Override
-            public void onClose(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onClose(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
-
 }

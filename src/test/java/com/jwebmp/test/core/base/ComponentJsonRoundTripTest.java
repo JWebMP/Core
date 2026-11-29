@@ -21,11 +21,9 @@ import org.junit.jupiter.api.Test;
 /**
  * Defines the supported JSON reconstruction contract for concrete HTML components.
  */
-public class ComponentJsonRoundTripTest extends BaseTestClass
-{
+public class ComponentJsonRoundTripTest extends BaseTestClass {
     @Test
-    public void roundTripsComponentStateAndADeepMixedHierarchy()
-    {
+    public void roundTripsComponentStateAndADeepMixedHierarchy() {
         Div source = new Div();
         source.setID("root");
         source.setText("Before children");
@@ -58,21 +56,22 @@ public class ComponentJsonRoundTripTest extends BaseTestClass
         Div restoredNested = (Div) restored.getChildren().get(0);
         Assertions.assertEquals("nested", restoredNested.getID());
         Assertions.assertEquals(1, restoredNested.getChildren().size());
-        Assertions.assertInstanceOf(Paragraph.class, restoredNested.getChildren().getFirst());
-        Assertions.assertEquals("Nested paragraph", ((Paragraph<?>) restoredNested.getChildren().getFirst()).getText());
+        Assertions.assertInstanceOf(
+                Paragraph.class, restoredNested.getChildren().getFirst());
+        Assertions.assertEquals(
+                "Nested paragraph", ((Paragraph<?>) restoredNested.getChildren().getFirst()).getText());
     }
 
     @Test
-    public void rejectsJsonWithoutAConcreteComponentClass()
-    {
+    public void rejectsJsonWithoutAConcreteComponentClass() {
         Assertions.assertThrows(JsonRenderException.class, () -> IComponentBase.from("{}"));
     }
 
     @Test
-    public void rejectsUnknownOrMalformedComponentJson()
-    {
-        Assertions.assertThrows(JsonRenderException.class,
-                                () -> IComponentBase.from("{\"componentClass\":\"example.missing.Component\"}"));
+    public void rejectsUnknownOrMalformedComponentJson() {
+        Assertions.assertThrows(
+                JsonRenderException.class,
+                () -> IComponentBase.from("{\"componentClass\":\"example.missing.Component\"}"));
         Assertions.assertThrows(JsonRenderException.class, () -> IComponentBase.from("not json"));
     }
 }

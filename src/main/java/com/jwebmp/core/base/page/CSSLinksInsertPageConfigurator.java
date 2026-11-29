@@ -26,7 +26,7 @@ public class CSSLinksInsertPageConfigurator
      * Constructor CSSLinksInsertPageConfigurator creates a new CSSLinksInsertPageConfigurator instance.
      */
     public CSSLinksInsertPageConfigurator() {
-        //No config required
+        // No config required
     }
 
     @NotNull
@@ -37,7 +37,10 @@ public class CSSLinksInsertPageConfigurator
             renderBeforeLinks(page);
 
             for (RequirementsPriority requirementsPriority : RequirementsPriority.values()) {
-                for (CSSLink<?> allCssLink : getAllCssLinks(page, requirementsPriority).stream().distinct().sorted().toList()) {
+                for (CSSLink<?> allCssLink : getAllCssLinks(page, requirementsPriority).stream()
+                        .distinct()
+                        .sorted()
+                        .toList()) {
                     page.getHead().add(allCssLink);
                 }
             }
@@ -51,36 +54,26 @@ public class CSSLinksInsertPageConfigurator
     }
 
     private void renderBeforeLinks(Page<?> page) {
-        Set<RenderBeforeLinks> renderB = IGuiceContext.loaderToSetNoInjection(ServiceLoader.load(RenderBeforeLinks.class));//.get(RenderBeforeLinksKey);
+        Set<RenderBeforeLinks> renderB = IGuiceContext.loaderToSetNoInjection(
+                ServiceLoader.load(RenderBeforeLinks.class)); // .get(RenderBeforeLinksKey);
         Paragraph<?> before = new Paragraph<>().setTextOnly(true);
         for (RenderBeforeLinks render : renderB) {
-            before.setText(before.getText(0)
-                    .toString() + render.render(page)
-                    .toString());
+            before.setText(before.getText(0).toString() + render.render(page).toString());
         }
-        if (before.getText(0)
-                .toString()
-                .trim()
-                .length() > 0) {
-            page.getHead()
-                    .add(before);
+        if (before.getText(0).toString().trim().length() > 0) {
+            page.getHead().add(before);
         }
     }
 
     private void renderAfterLinks(Page<?> page) {
-        Set<RenderAfterLinks> renderA = IGuiceContext.loaderToSetNoInjection(ServiceLoader.load(RenderAfterLinks.class));//.get(RenderAfterLinksKey);
+        Set<RenderAfterLinks> renderA = IGuiceContext.loaderToSetNoInjection(
+                ServiceLoader.load(RenderAfterLinks.class)); // .get(RenderAfterLinksKey);
         Paragraph<?> after = new Paragraph<>().setTextOnly(true);
         for (RenderAfterLinks render : renderA) {
-            after.setText(after.getText(0)
-                    .toString() + render.render(page)
-                    .toString());
+            after.setText(after.getText(0).toString() + render.render(page).toString());
         }
-        if (after.getText(0)
-                .toString()
-                .trim()
-                .length() > 0) {
-            page.getHead()
-                    .add(after);
+        if (after.getText(0).toString().trim().length() > 0) {
+            page.getHead().add(after);
         }
     }
 

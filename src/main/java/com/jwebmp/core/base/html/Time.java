@@ -51,16 +51,13 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class Time<J extends Time<J>>
-		extends Component<IComponentHierarchyBase<?,?>, TimeAttributes, GlobalFeatures, GlobalEvents, J>
-		implements GlobalChildren
-{
+        extends Component<IComponentHierarchyBase<?, ?>, TimeAttributes, GlobalFeatures, GlobalEvents, J>
+        implements GlobalChildren {
 
-
-	/**
-	 * Constructs a new time object
-	 */
-	public Time()
-	{
-		super(ComponentTypes.Time);
-	}
+    /**
+     * Constructs a new time object
+     */
+    public Time() {
+        super(ComponentTypes.Time);
+    }
 }

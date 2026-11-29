@@ -10,43 +10,29 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ChangeAdapterTest
-        extends BaseTestClass
-{
+public class ChangeAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        ChangeAdapter aa = new ChangeAdapter(test)
-        {
+        ChangeAdapter aa = new ChangeAdapter(test) {
             @Override
-            public void onChange(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onChange(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
 
     @Test
-    public void testDirective()
-    {
+    public void testDirective() {
         Div test = new DivSimple<>();
         test.setID("test");
 
-        ChangeAdapter aa = new ChangeAdapter(test)
-        {
+        ChangeAdapter aa = new ChangeAdapter(test) {
             @Override
-            public void onChange(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onChange(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
         System.out.println(test.toString(0));
-
     }
 }

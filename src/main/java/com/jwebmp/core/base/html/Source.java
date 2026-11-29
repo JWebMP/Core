@@ -56,15 +56,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * 		<p>
  * @since Mar 1, 2015
  */
-public class Source<J extends Source<J>>
-		extends Component<NoChildren, SourceAttributes, NoFeatures, NoEvents, J>
-		implements AudioChildren, VideoChildren, NoClosingTag
-{
-	/**
-	 * Constructs a new source tag
-	 */
-	public Source()
-	{
-		super(ComponentTypes.Source);
-	}
+public class Source<J extends Source<J>> extends Component<NoChildren, SourceAttributes, NoFeatures, NoEvents, J>
+        implements AudioChildren, VideoChildren, NoClosingTag {
+    /**
+     * Constructs a new source tag
+     */
+    public Source() {
+        super(ComponentTypes.Source);
+    }
 }

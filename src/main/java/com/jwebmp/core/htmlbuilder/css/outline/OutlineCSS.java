@@ -32,46 +32,53 @@ import java.lang.annotation.*;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface OutlineCSS
-{
+public @interface OutlineCSS {
 
-	/**
-	 * Sets the color of an outline
-	 *
-	 * @return
-	 */
-	ColourCSS OutlineColor() default @ColourCSS;
+    /**
+     * Sets the color of an outline
+     *
+     * @return
+     */
+    ColourCSS OutlineColor() default @ColourCSS;
 
-	/**
-	 * Sets the color of an outline
-	 *
-	 * @return
-	 */
-	ColourNames OutlineColor$() default ColourNames.Unset;
+    /**
+     * Sets the color of an outline
+     *
+     * @return
+     */
+    ColourNames OutlineColor$() default ColourNames.Unset;
 
-	/**
-	 * Sets the style of an outline
-	 *
-	 * @return
-	 */
-	BorderStyles OutlineStyle() default BorderStyles.Unset;
+    /**
+     * Sets the style of an outline
+     *
+     * @return
+     */
+    BorderStyles OutlineStyle() default BorderStyles.Unset;
 
-	/**
-	 * Sets the width of an outline
-	 *
-	 * @return
-	 */
-	MeasurementCSS OutlineWidth() default @MeasurementCSS;
+    /**
+     * Sets the width of an outline
+     *
+     * @return
+     */
+    MeasurementCSS OutlineWidth() default @MeasurementCSS;
 
-	/**
-	 * Specifies the space between an outline and the edge or border of an element
-	 *
-	 * @return
-	 */
-	MeasurementCSS OutlineOffset() default @MeasurementCSS;
+    /**
+     * Specifies the space between an outline and the edge or border of an element
+     *
+     * @return
+     */
+    MeasurementCSS OutlineOffset() default @MeasurementCSS;
 }

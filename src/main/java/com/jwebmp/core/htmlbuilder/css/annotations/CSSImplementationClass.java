@@ -32,22 +32,21 @@ import java.lang.annotation.Annotation;
  *
  * @author GedMarc
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,
-		getterVisibility = JsonAutoDetect.Visibility.NONE,
-		setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @FunctionalInterface
-public interface CSSImplementationClass<A extends Annotation, I extends CSSImplementationClass>
-		extends Serializable
-{
+public interface CSSImplementationClass<A extends Annotation, I extends CSSImplementationClass> extends Serializable {
 
-	/**
-	 * Returns this implementation from a given annotation
-	 *
-	 * @param annotation
-	 * 		The annotation to read from
-	 *
-	 * @return
-	 */
-	I fromAnnotation(A annotation);
+    /**
+     * Returns this implementation from a given annotation
+     *
+     * @param annotation
+     * 		The annotation to read from
+     *
+     * @return
+     */
+    I fromAnnotation(A annotation);
 }

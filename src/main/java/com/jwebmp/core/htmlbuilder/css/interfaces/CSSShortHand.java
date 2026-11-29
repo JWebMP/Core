@@ -22,7 +22,4 @@ package com.jwebmp.core.htmlbuilder.css.interfaces;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-public interface CSSShortHand
-{
-
-}
+public interface CSSShortHand {}

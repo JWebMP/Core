@@ -57,14 +57,12 @@ import java.util.logging.Level;
 @Log
 public class Parameter<J extends Parameter<J>>
         extends Component<IComponentHierarchyBase<?, ?>, ParameterAttributes, GlobalFeatures, GlobalEvents, J>
-        implements ObjectTagChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
+        implements ObjectTagChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText {
 
     /**
      *
      */
-    public Parameter()
-    {
+    public Parameter() {
         super(ComponentTypes.Parameter);
     }
 
@@ -76,21 +74,17 @@ public class Parameter<J extends Parameter<J>>
      * In XHTML the base tag must be properly closed.
      */
     @Override
-    protected void preConfigure()
-    {
+    protected void preConfigure() {
         super.preConfigure();
-        try
-        {
-            if (getPage().getHtmlVersion()
-                         .name()
-                         .startsWith("X"))
-            {
+        try {
+            if (getPage().getHtmlVersion().name().startsWith("X")) {
                 setInlineClosingTag(true);
             }
-        }
-        catch (Exception e)
-        {
-            Parameter.log.log(Level.FINE, "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.", e);
+        } catch (Exception e) {
+            Parameter.log.log(
+                    Level.FINE,
+                    "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.",
+                    e);
         }
     }
 }

@@ -19,72 +19,44 @@ package com.jwebmp.test;
 
 import org.junit.jupiter.api.Test;
 
-//TODO update the rest of these methods
-public class EventTest
-{
-	@Test
-	public void returnVariable()
-	{
-	}
+// TODO update the rest of these methods
+public class EventTest {
+    @Test
+    public void returnVariable() {}
 
-	@Test
-	public void returnVariable1()
-	{
-	}
+    @Test
+    public void returnVariable1() {}
 
-	@Test
-	public void renderVariables()
-	{
-	}
+    @Test
+    public void renderVariables() {}
 
-	@Test
-	public void getVariables()
-	{
-	}
+    @Test
+    public void getVariables() {}
 
-	@Test
-	public void setVariables()
-	{
-	}
+    @Test
+    public void setVariables() {}
 
-	@Test
-	public void fireEvent()
-	{
-	}
+    @Test
+    public void fireEvent() {}
 
-	@Test
-	public void addOnDemandEvent()
-	{
-	}
+    @Test
+    public void addOnDemandEvent() {}
 
-	@Test
-	public void getRunEvents()
-	{
-	}
+    @Test
+    public void getRunEvents() {}
 
-	@Test
-	public void setOnDemandQueries()
-	{
-	}
+    @Test
+    public void setOnDemandQueries() {}
 
-	@Test
-	public void getRunFeatures()
-	{
-	}
+    @Test
+    public void getRunFeatures() {}
 
-	@Test
-	public void setRunFeatures()
-	{
-	}
+    @Test
+    public void setRunFeatures() {}
 
-	@Test
-	public void getRegisteredComponents()
-	{
-	}
+    @Test
+    public void getRegisteredComponents() {}
 
-	@Test
-	public void setRegisteredComponents()
-	{
-	}
-
+    @Test
+    public void setRegisteredComponents() {}
 }

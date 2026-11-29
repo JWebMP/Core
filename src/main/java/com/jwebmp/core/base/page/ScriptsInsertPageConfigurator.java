@@ -17,7 +17,6 @@
 
 package com.jwebmp.core.base.page;
 
-
 import com.guicedee.client.IGuiceContext;
 import com.jwebmp.core.Page;
 import com.jwebmp.core.base.html.Paragraph;
@@ -32,62 +31,46 @@ import jakarta.validation.constraints.NotNull;
 import java.util.*;
 
 public class ScriptsInsertPageConfigurator
-        extends RequirementsPriorityAbstractInsertPageConfigurator<ScriptsInsertPageConfigurator>
-{
-    public ScriptsInsertPageConfigurator()
-    {
-        //No config required
+        extends RequirementsPriorityAbstractInsertPageConfigurator<ScriptsInsertPageConfigurator> {
+    public ScriptsInsertPageConfigurator() {
+        // No config required
     }
 
     @NotNull
     @Override
-    public Page<?> configure(IPage<?> pager)
-    {
+    public Page<?> configure(IPage<?> pager) {
         Page page = (Page) pager;
-        if (!page.isConfigured() && enabled())
-        {
+        if (!page.isConfigured() && enabled()) {
             IComponentHierarchyBase<?, ?> addable;
-            if (page.getOptions()
-                    .isScriptsInHead())
-            {
+            if (page.getOptions().isScriptsInHead()) {
                 addable = page.getHead();
-            }
-            else
-            {
+            } else {
                 addable = page.getBody();
             }
 
             //noinspection unchecked
             getScripts(page, (IComponentHierarchyBase<GlobalChildren, ?>) addable);
-            for (Object o : page.getHead()
-                                .getChildren())
-            {
+            for (Object o : page.getHead().getChildren()) {
                 IComponentHierarchyBase<?, ?> headObject = (IComponentHierarchyBase<?, ?>) o;
-                //headObject.toString();
+                // headObject.toString();
             }
         }
         return page;
     }
 
-    private void getScripts(Page<?> page, IComponentHierarchyBase<GlobalChildren, ?> scriptAddTo)
-    {
+    private void getScripts(Page<?> page, IComponentHierarchyBase<GlobalChildren, ?> scriptAddTo) {
         renderBeforeScripts(scriptAddTo);
         addScriptsTo(page, scriptAddTo);
         renderAfterScripts(scriptAddTo);
     }
 
-    private void renderBeforeScripts(IComponentHierarchyBase<GlobalChildren, ?> scriptAddTo)
-    {
-        Set<RenderBeforeScripts> renderB = IGuiceContext.loaderToSetNoInjection(ServiceLoader.load(RenderBeforeScripts.class));//.get(RenderBeforeScriptsKey);
+    private void renderBeforeScripts(IComponentHierarchyBase<GlobalChildren, ?> scriptAddTo) {
+        Set<RenderBeforeScripts> renderB = IGuiceContext.loaderToSetNoInjection(
+                ServiceLoader.load(RenderBeforeScripts.class)); // .get(RenderBeforeScriptsKey);
         Paragraph<?> before = new Paragraph<>().setTextOnly(true);
-        renderB.forEach(render -> before.setText(before.getText(0)
-                                                       .toString() + render.render(scriptAddTo.getPage())
-                                                                           .toString()));
-        if (before.getText(0)
-                  .toString()
-                  .trim()
-                  .length() > 0)
-        {
+        renderB.forEach(render -> before.setText(before.getText(0).toString()
+                + render.render(scriptAddTo.getPage()).toString()));
+        if (before.getText(0).toString().trim().length() > 0) {
             scriptAddTo.add(before);
         }
     }
@@ -99,44 +82,35 @@ public class ScriptsInsertPageConfigurator
      *
      * @param component The component to add scripts to
      */
-    private void addScriptsTo(Page<?> page, IComponentHierarchyBase<GlobalChildren, ?> component)
-    {
+    private void addScriptsTo(Page<?> page, IComponentHierarchyBase<GlobalChildren, ?> component) {
         List<IComponentHierarchyBase<?, ?>> requirements = new ArrayList<>();
 
         List<RequirementsPriority> arrs = new ArrayList<>(Arrays.asList(RequirementsPriority.values()));
-        for (RequirementsPriority priority : arrs)
-        {
-            if (priority.equals(RequirementsPriority.Top_Shelf))
-            {
+        for (RequirementsPriority priority : arrs) {
+            if (priority.equals(RequirementsPriority.Top_Shelf)) {
                 continue;
             }
-            List<IComponentHierarchyBase<?, ?>> alls = getPriorityRequirements(page, priority, requirements, false, true);
+            List<IComponentHierarchyBase<?, ?>> alls =
+                    getPriorityRequirements(page, priority, requirements, false, true);
             alls.forEach(component::add);
         }
     }
 
-    private void renderAfterScripts(IComponentHierarchyBase<GlobalChildren, ?> scriptAddTo)
-    {
-        Set<RenderAfterScripts> renderA = IGuiceContext.loaderToSetNoInjection(ServiceLoader.load(RenderAfterScripts.class));//.get(RenderAfterScriptsKey);
+    private void renderAfterScripts(IComponentHierarchyBase<GlobalChildren, ?> scriptAddTo) {
+        Set<RenderAfterScripts> renderA = IGuiceContext.loaderToSetNoInjection(
+                ServiceLoader.load(RenderAfterScripts.class)); // .get(RenderAfterScriptsKey);
         Paragraph<?> after = new Paragraph<>().setTextOnly(true);
-        for (RenderAfterScripts render : renderA)
-        {
-            after.setText(after.getText(0)
-                               .toString() + render.render(scriptAddTo.getPage())
-                                                   .toString());
+        for (RenderAfterScripts render : renderA) {
+            after.setText(after.getText(0).toString()
+                    + render.render(scriptAddTo.getPage()).toString());
         }
-        if (after.getText(0)
-                 .toString()
-                 .trim()
-                 .length() > 0)
-        {
+        if (after.getText(0).toString().trim().length() > 0) {
             scriptAddTo.add(after);
         }
     }
 
     @Override
-    public Integer sortOrder()
-    {
+    public Integer sortOrder() {
         return Integer.MAX_VALUE - 8;
     }
 }

@@ -25,21 +25,16 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class AudioTest
-{
+public class AudioTest {
 
-    public AudioTest()
-    {
-    }
+    public AudioTest() {}
 
     @Test
-    public void testAudio()
-    {
+    public void testAudio() {
         Audio aud = new Audio("src");
         aud.setID("Audio");
         aud.addAttribute(AudioAttributes.Autoplay, true);
         System.out.println(aud.toString(true));
         assertEquals("<audio autoplay=\"true\" id=\"Audio\" src=\"src\"></audio>", aud.toString(true));
     }
-
 }

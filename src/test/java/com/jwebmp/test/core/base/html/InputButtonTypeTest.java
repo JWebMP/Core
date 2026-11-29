@@ -22,18 +22,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class InputButtonTypeTest
-{
+public class InputButtonTypeTest {
 
-	public InputButtonTypeTest()
-	{
-	}
+    public InputButtonTypeTest() {}
 
-	@Test
-	public void testButtonInput()
-	{
-		InputButtonType input = new InputButtonType("Front text");
-		System.out.println(input.toString(true));
-	}
-
+    @Test
+    public void testButtonInput() {
+        InputButtonType input = new InputButtonType("Front text");
+        System.out.println(input.toString(true));
+    }
 }

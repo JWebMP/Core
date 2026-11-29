@@ -32,19 +32,15 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class LinkTest
-{
+public class LinkTest {
 
-    public LinkTest()
-    {
-    }
+    public LinkTest() {}
 
     /**
      * Test of getCSSClassName method, of class Link.
      */
     @Test
-    public void testALink()
-    {
+    public void testALink() {
         Link instance = getInstance();
         instance.setID("id");
         System.out.println(instance.toString(true));
@@ -53,8 +49,7 @@ public class LinkTest
         assertEquals(expResult, result);
     }
 
-    private Link getInstance()
-    {
+    private Link getInstance() {
         Link instance = new Link("tt");
         instance.setID("id");
         return instance;
@@ -64,8 +59,7 @@ public class LinkTest
      * Test of getCSSClassName method, of class Link.
      */
     @Test
-    public void testALinkWithAddress()
-    {
+    public void testALinkWithAddress() {
         Link instance = new Link("Address");
         instance.setID("instance");
         instance.addAttribute(GlobalAttributes.ID, "instance");
@@ -76,8 +70,7 @@ public class LinkTest
     }
 
     @Test
-    public void testALinkWithAddressAndTarget()
-    {
+    public void testALinkWithAddressAndTarget() {
         Link instance = new Link("Address", "Target");
         instance.setID("instance");
         instance.addAttribute(GlobalAttributes.ID, "instance");
@@ -88,8 +81,7 @@ public class LinkTest
     }
 
     @Test
-    public void testALinkWithAddressAndTargetAndChildren()
-    {
+    public void testALinkWithAddressAndTargetAndChildren() {
         Link instance = new Link("Address", "Target");
         instance.setID("id");
         Paragraph p = new Paragraph("Child");
@@ -98,7 +90,8 @@ public class LinkTest
         instance.add(p);
         instance.addAttribute(GlobalAttributes.ID, "instance");
         System.out.println(instance.toString(true));
-        String expResult = "" + "<a href=\"Address\" id=\"id\" target=\"Target\">\n" + "	<p id=\"od\">Child</p>\n" + "</a>";
+        String expResult =
+                "" + "<a href=\"Address\" id=\"id\" target=\"Target\">\n" + "	<p id=\"od\">Child</p>\n" + "</a>";
         String result = instance.toString(true);
         assertEquals(expResult, result);
     }
@@ -107,8 +100,7 @@ public class LinkTest
      * Test of getCSSClassName method, of class Link.
      */
     @Test
-    public void testALinkTiny()
-    {
+    public void testALinkTiny() {
         Link instance = new Link("");
         instance.setID("instance");
         instance.setTiny(true);
@@ -124,8 +116,7 @@ public class LinkTest
      * Test of getCSSClassName method, of class Link.
      */
     @Test
-    public void testALinkWithAddressTiny()
-    {
+    public void testALinkWithAddressTiny() {
         Link instance = new Link("Address");
         instance.setID("instance");
         instance.setTiny(true);
@@ -137,8 +128,7 @@ public class LinkTest
     }
 
     @Test
-    public void testALinkWithAddressAndTargetTiny()
-    {
+    public void testALinkWithAddressAndTargetTiny() {
         Link instance = new Link("Address", "Target");
         instance.setTiny(true);
         instance.setID("instance");
@@ -149,8 +139,7 @@ public class LinkTest
     }
 
     @Test
-    public void testALinkWithAddressAndTargetAndChildrenTiny()
-    {
+    public void testALinkWithAddressAndTargetAndChildrenTiny() {
         Link instance = new Link("Address", "Target");
         instance.setID("id");
         Paragraph p = new Paragraph("Child");

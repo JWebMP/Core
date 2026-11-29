@@ -30,20 +30,13 @@ import static com.jwebmp.core.base.servlets.enumarations.DevelopmentEnvironments
  * @author GedMarc
  * @since 13 Jan 2016
  */
-public class BaseTestClass
-        extends BaseTest
-{
-    public BaseTestClass()
-    {
-    }
+public class BaseTestClass extends BaseTest {
+    public BaseTestClass() {}
 
-    public Feature getFeature()
-    {
-        Feature f = new Feature("Test Feature")
-        {
+    public Feature getFeature() {
+        Feature f = new Feature("Test Feature") {
             @Override
-            public void assignFunctionsToComponent()
-            {
+            public void assignFunctionsToComponent() {
                 addQuery(new StringBuilder("Query Added"));
             }
         };
@@ -51,12 +44,9 @@ public class BaseTestClass
         return f;
     }
 
-    public Page<?> getInstance()
-    {
-        IGuiceContext.instance()
-                     .inject();
+    public Page<?> getInstance() {
+        IGuiceContext.instance().inject();
 
-        return new Page<>().setTiny(false)
-                           .setRunningEnvironment(Development);
+        return new Page<>().setTiny(false).setRunningEnvironment(Development);
     }
 }

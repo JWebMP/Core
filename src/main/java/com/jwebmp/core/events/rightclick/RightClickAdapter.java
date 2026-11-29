@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.rightclick;
 
-
 import com.guicedee.client.*;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -40,26 +39,20 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class RightClickAdapter<J extends RightClickAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements ParagraphEvents<GlobalFeatures, J>, BodyEvents<GlobalFeatures, J>, GlobalEvents<J>
-{
+public abstract class RightClickAdapter<J extends RightClickAdapter<J>> extends Event<GlobalFeatures, J>
+        implements ParagraphEvents<GlobalFeatures, J>, BodyEvents<GlobalFeatures, J>, GlobalEvents<J> {
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public RightClickAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public RightClickAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.contextmenu, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
         return onRightClick(call, response).invoke(_ -> onCall());
-
     }
 
     /**
@@ -71,22 +64,18 @@ public abstract class RightClickAdapter<J extends RightClickAdapter<J>>
      */
     public abstract Uni<Void> onRightClick(AjaxCall<?> call, AjaxResponse<?> response);
 
-
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnRightClickService> services = IGuiceContext.instance()
-                                                          .getLoader(IOnRightClickService.class, ServiceLoader.load(IOnRightClickService.class));
+                .getLoader(IOnRightClickService.class, ServiceLoader.load(IOnRightClickService.class));
         services.forEach(service -> service.onCall(this));
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -96,10 +85,8 @@ public abstract class RightClickAdapter<J extends RightClickAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnRightClickService> services = IGuiceContext
-                .instance()
+    private void onCreate() {
+        Set<IOnRightClickService> services = IGuiceContext.instance()
                 .getLoader(IOnRightClickService.class, ServiceLoader.load(IOnRightClickService.class));
         services.forEach(service -> service.onCreate(this));
     }

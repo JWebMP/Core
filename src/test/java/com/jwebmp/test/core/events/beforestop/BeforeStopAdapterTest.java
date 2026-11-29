@@ -27,24 +27,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class BeforeStopAdapterTest
-        extends BaseTestClass
-{
+public class BeforeStopAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        BeforeStopAdapter aa = new BeforeStopAdapter(test)
-        {
+        BeforeStopAdapter aa = new BeforeStopAdapter(test) {
             @Override
-            public void onBeforeStop(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onBeforeStop(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
 }

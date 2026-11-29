@@ -46,21 +46,18 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since 2014/12/21
  */
 public class Embed<J extends Embed<J>>
-		extends Component<IComponentHierarchyBase<?,?>, EmbedAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoClosingTag
-{
+        extends Component<IComponentHierarchyBase<?, ?>, EmbedAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoClosingTag {
 
-
-	/**
-	 * Constructs an embedded content type with the media type and source specified
-	 *
-	 * @param source
-	 * @param mediaType
-	 */
-	public Embed(String source, String mediaType)
-	{
-		super(ComponentTypes.Embed);
-		addAttribute(EmbedAttributes.Src, source);
-		addAttribute(EmbedAttributes.Type, mediaType);
-	}
+    /**
+     * Constructs an embedded content type with the media type and source specified
+     *
+     * @param source
+     * @param mediaType
+     */
+    public Embed(String source, String mediaType) {
+        super(ComponentTypes.Embed);
+        addAttribute(EmbedAttributes.Src, source);
+        addAttribute(EmbedAttributes.Type, mediaType);
+    }
 }

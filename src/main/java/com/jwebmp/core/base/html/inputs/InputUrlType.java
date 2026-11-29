@@ -27,17 +27,13 @@ import com.jwebmp.core.base.html.interfaces.children.generics.ParagraphChildren;
  *
  * @author GedMarc
  */
-public class InputUrlType<J extends InputUrlType<J>>
-		extends Input<InputTextAttributes, J>
-		implements ParagraphChildren, FormChildren
-{
+public class InputUrlType<J extends InputUrlType<J>> extends Input<InputTextAttributes, J>
+        implements ParagraphChildren, FormChildren {
 
-
-	/**
-	 * Constructs a search type input field
-	 */
-	public InputUrlType()
-	{
-		super(InputTypes.Url);
-	}
+    /**
+     * Constructs a search type input field
+     */
+    public InputUrlType() {
+        super(InputTypes.Url);
+    }
 }

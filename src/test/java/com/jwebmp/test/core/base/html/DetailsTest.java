@@ -23,20 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class DetailsTest
-{
+public class DetailsTest {
 
-    public DetailsTest()
-    {
-    }
+    public DetailsTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Details d = new Details();
         d.setID("id");
         System.out.println(d.toString(true));
         Assertions.assertEquals("<details id=\"id\"></details>", d.toString(true));
     }
-
 }

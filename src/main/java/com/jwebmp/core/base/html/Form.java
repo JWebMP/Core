@@ -68,104 +68,85 @@ import jakarta.validation.constraints.NotNull;
  * @author GedMarc
  * @since forever
  */
-public class Form<J extends Form<J>>
-		extends Component<FormChildren, FormAttributes, GlobalFeatures, GlobalEvents, J>
-		implements ListItemChildren
-{
+public class Form<J extends Form<J>> extends Component<FormChildren, FormAttributes, GlobalFeatures, GlobalEvents, J>
+        implements ListItemChildren {
 
-	
+    /**
+     * The label of this form
+     */
+    private Label label;
 
-	/**
-	 * The label of this form
-	 */
-	private Label label;
+    /**
+     * Constructs a new form
+     */
+    public Form() {
+        super(ComponentTypes.Form);
+        setRenderIDAttribute(true);
+    }
 
-	/**
-	 * Constructs a new form
-	 */
-	public Form()
-	{
-		super(ComponentTypes.Form);
-		setRenderIDAttribute(true);
-	}
+    @Override
+    protected StringBuilder renderBeforeTag() {
+        if (label != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(super.renderBeforeTag());
+            sb.append(label.toString(true));
+            return sb;
+        } else {
+            return super.renderBeforeTag();
+        }
+    }
 
-	@Override
-	protected StringBuilder renderBeforeTag()
-	{
-		if (label != null)
-		{
-			StringBuilder sb = new StringBuilder();
-			sb.append(super.renderBeforeTag());
-			sb.append(label.toString(true));
-			return sb;
-		}
-		else
-		{
-			return super.renderBeforeTag();
-		}
-	}
+    /**
+     * Returns the label
+     *
+     * @return
+     */
+    public Label getLabel() {
+        return label;
+    }
 
-	/**
-	 * Returns the label
-	 *
-	 * @return
-	 */
-	public Label getLabel()
-	{
-		return label;
-	}
+    /**
+     * Sets the label
+     *
+     * @param label
+     *
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public @org.jspecify.annotations.NonNull J setLabel(Label label) {
+        this.label = label;
+        return (J) this;
+    }
 
-	/**
-	 * Sets the label
-	 *
-	 * @param label
-	 *
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public @org.jspecify.annotations.NonNull J setLabel(Label label)
-	{
-		this.label = label;
-		return (J) this;
-	}
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public @org.jspecify.annotations.NonNull J setNoValidate(boolean noValidate) {
+        if (noValidate) {
+            addAttribute(FormAttributes.NoValidate, StaticStrings.STRING_EMPTY);
+        } else {
+            removeAttribute(FormAttributes.NoValidate);
+        }
+        return (J) this;
+    }
 
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public @org.jspecify.annotations.NonNull J setNoValidate(boolean noValidate)
-	{
-		if (noValidate)
-		{
-			addAttribute(FormAttributes.NoValidate, StaticStrings.STRING_EMPTY);
-		}
-		else
-		{
-			removeAttribute(FormAttributes.NoValidate);
-		}
-		return (J) this;
-	}
+    @NotNull
+    @Override
+    public @org.jspecify.annotations.NonNull J setID(String id) {
+        setName(id);
+        return super.setID(id);
+    }
 
-	@NotNull
-	@Override
-	public @org.jspecify.annotations.NonNull J setID(String id)
-	{
-		setName(id);
-		return super.setID(id);
-	}
+    @NotNull
+    @Override
+    public String getName() {
+        return getAttribute(GlobalAttributes.Name);
+    }
 
-	@NotNull
-	@Override
-	public String getName()
-	{
-		return getAttribute(GlobalAttributes.Name);
-	}
-
-	@NotNull
-	@Override
-	public @org.jspecify.annotations.NonNull J setName(@NotNull String name)
-	{
-		addAttribute("name", name);
-		return super.setName(name);
-	}
-
+    @NotNull
+    @Override
+    public @org.jspecify.annotations.NonNull J setName(@NotNull String name) {
+        addAttribute("name", name);
+        return super.setName(name);
+    }
 }

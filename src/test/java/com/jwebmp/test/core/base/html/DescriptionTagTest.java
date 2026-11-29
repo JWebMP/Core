@@ -24,16 +24,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class DescriptionTagTest
-{
+public class DescriptionTagTest {
 
-    public DescriptionTagTest()
-    {
-    }
+    public DescriptionTagTest() {}
 
     @Test
-    public void testDescriptionTag()
-    {
+    public void testDescriptionTag() {
         DescriptionTag dt = new DescriptionTag();
         DescriptionList dl = new DescriptionList();
         dl.add(dt);
@@ -43,8 +39,7 @@ public class DescriptionTagTest
     }
 
     @Test
-    public void testDescriptionTagTiny()
-    {
+    public void testDescriptionTagTiny() {
         DescriptionTag dt = new DescriptionTag();
         DescriptionList dl = new DescriptionList();
         dl.setTiny(true);
@@ -53,5 +48,4 @@ public class DescriptionTagTest
         System.out.println(dl.toString(true));
         Assertions.assertEquals("<dl><dt>asdf</dt></dl>", dl.toString(true));
     }
-
 }

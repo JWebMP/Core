@@ -33,75 +33,65 @@ import com.guicedee.modules.services.jsonrepresentation.json.StaticStrings;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-public enum UnicodeBidis
-		implements CSSEnumeration<UnicodeBidis>
-{
-	/**
-	 * Does not use an additional level of embedding. This is default
-	 */
-	/**
-	 * Does not use an additional level of embedding. This is default
-	 */
-	Normal,
-	/**
-	 * Creates an additional level of embedding
-	 */
-	Embed,
-	/**
-	 * Creates an additional level of embedding. Reordering depends on the direction property
-	 */
-	Bidi_Override,
-	/**
-	 * Sets this property to its default value
-	 * <p>
-	 * see http://www.w3schools.com/cssref/css_initial.asp
-	 */
-	Initial,
-	/**
-	 * Inherits this property from its parent element.
-	 * <p>
-	 * see http://www.w3schools.com/cssref/css_inherit.asp
-	 */
-	Inherit,
-	/**
-	 * Sets this field as not set
-	 */
-	Unset;
+public enum UnicodeBidis implements CSSEnumeration<UnicodeBidis> {
+    /**
+     * Does not use an additional level of embedding. This is default
+     */
+    /**
+     * Does not use an additional level of embedding. This is default
+     */
+    Normal,
+    /**
+     * Creates an additional level of embedding
+     */
+    Embed,
+    /**
+     * Creates an additional level of embedding. Reordering depends on the direction property
+     */
+    Bidi_Override,
+    /**
+     * Sets this property to its default value
+     * <p>
+     * see http://www.w3schools.com/cssref/css_initial.asp
+     */
+    Initial,
+    /**
+     * Inherits this property from its parent element.
+     * <p>
+     * see http://www.w3schools.com/cssref/css_inherit.asp
+     */
+    Inherit,
+    /**
+     * Sets this field as not set
+     */
+    Unset;
 
-	UnicodeBidis()
-	{
-		//No configuration
-	}
+    UnicodeBidis() {
+        // No configuration
+    }
 
-	@Override
-	public String getJavascriptSyntax()
-	{
-		return "style.unicodeBidi";
-	}
+    @Override
+    public String getJavascriptSyntax() {
+        return "style.unicodeBidi";
+    }
 
-	@Override
-	public CSSVersions getCSSVersion()
-	{
-		return CSSVersions.CSS3;
-	}
+    @Override
+    public CSSVersions getCSSVersion() {
+        return CSSVersions.CSS3;
+    }
 
-	@Override
-	public String getValue()
-	{
-		return name();
-	}
+    @Override
+    public String getValue() {
+        return name();
+    }
 
-	@Override
-	public UnicodeBidis getDefault()
-	{
-		return Unset;
-	}
+    @Override
+    public UnicodeBidis getDefault() {
+        return Unset;
+    }
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, StaticStrings.CHAR_DASH);
-	}
-
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, StaticStrings.CHAR_DASH);
+    }
 }

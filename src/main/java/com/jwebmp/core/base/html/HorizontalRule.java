@@ -59,13 +59,10 @@ import java.util.logging.Level;
 @Log
 public class HorizontalRule<J extends HorizontalRule<J>>
         extends Component<IComponentHierarchyBase<?, ?>, NoAttributes, NoFeatures, NoEvents, J>
-        implements NoIDTag, NoClassAttribute
-{
+        implements NoIDTag, NoClassAttribute {
     private static final HorizontalRule hr = new HorizontalRule();
 
-
-    public HorizontalRule()
-    {
+    public HorizontalRule() {
         super("hr", ComponentTypes.HorizontalRule);
         setInlineClosingTag(true);
     }
@@ -75,8 +72,7 @@ public class HorizontalRule<J extends HorizontalRule<J>>
      *
      * @return
      */
-    public static HorizontalRule<?> getInstance()
-    {
+    public static HorizontalRule<?> getInstance() {
         return HorizontalRule.hr;
     }
 
@@ -85,20 +81,17 @@ public class HorizontalRule<J extends HorizontalRule<J>>
      *
      * @return
      */
-    public static HorizontalRule<?> getNewInstance()
-    {
+    public static HorizontalRule<?> getNewInstance() {
         return new HorizontalRule<>();
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object obj)
-    {
+    public boolean equals(Object obj) {
         return false;
     }
 
@@ -110,22 +103,17 @@ public class HorizontalRule<J extends HorizontalRule<J>>
      * In XHTML the base tag must be properly closed.
      */
     @Override
-    protected void preConfigure()
-    {
+    protected void preConfigure() {
         super.preConfigure();
-        try
-        {
-            if (getPage().getBrowser()
-                         .getHtmlVersion()
-                         .name()
-                         .startsWith("X"))
-            {
+        try {
+            if (getPage().getBrowser().getHtmlVersion().name().startsWith("X")) {
                 setInlineClosingTag(true);
             }
-        }
-        catch (Exception e)
-        {
-            HorizontalRule.log.log(Level.FINE, "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.", e);
+        } catch (Exception e) {
+            HorizontalRule.log.log(
+                    Level.FINE,
+                    "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.",
+                    e);
         }
     }
 }

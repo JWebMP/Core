@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.submit;
 
-
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
 import com.jwebmp.core.base.ajax.AjaxResponse;
@@ -41,13 +40,9 @@ import java.util.logging.Level;
  */
 @SuppressWarnings("unused")
 @Log
-public abstract class SubmitAdapter<J extends SubmitAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements ParagraphEvents<GlobalFeatures, J>,
-        BodyEvents<GlobalFeatures, J>, GlobalEvents<J>
-{
-    protected SubmitAdapter()
-    {
+public abstract class SubmitAdapter<J extends SubmitAdapter<J>> extends Event<GlobalFeatures, J>
+        implements ParagraphEvents<GlobalFeatures, J>, BodyEvents<GlobalFeatures, J>, GlobalEvents<J> {
+    protected SubmitAdapter() {
         super("Submit", EventTypes.submit);
     }
 
@@ -56,25 +51,19 @@ public abstract class SubmitAdapter<J extends SubmitAdapter<J>>
      *
      * @param component The component this click is going to be acting on
      */
-    public SubmitAdapter(Form component)
-    {
+    public SubmitAdapter(Form component) {
         super(EventTypes.submit, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onSubmit(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             SubmitAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -89,21 +78,16 @@ public abstract class SubmitAdapter<J extends SubmitAdapter<J>>
     /**
      * Method onCall ...
      */
-    @SuppressWarnings({"rawtypes",
-            "unchecked"})
-    private void onCall()
-    {
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private void onCall() {
         Set<IOnSubmitService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                          .getLoader(IOnSubmitService.class, ServiceLoader.load(IOnSubmitService.class));
+                .getLoader(IOnSubmitService.class, ServiceLoader.load(IOnSubmitService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -113,12 +97,10 @@ public abstract class SubmitAdapter<J extends SubmitAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        @SuppressWarnings({"rawtypes",
-                "unchecked"})
+    private void onCreate() {
+        @SuppressWarnings({"rawtypes", "unchecked"})
         Set<IOnSubmitService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                          .getLoader(IOnSubmitService.class, ServiceLoader.load(IOnSubmitService.class));
+                .getLoader(IOnSubmitService.class, ServiceLoader.load(IOnSubmitService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

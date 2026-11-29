@@ -22,21 +22,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class HorizontalRuleTest
-{
+public class HorizontalRuleTest {
 
-    public HorizontalRuleTest()
-    {
-    }
+    public HorizontalRuleTest() {}
 
     /**
      * Test of equals method, of class HorizontalRule.
      */
     @Test
-    public void testEquals()
-    {
-        System.out.println(HorizontalRule.getInstance()
-                .toString(true));
+    public void testEquals() {
+        System.out.println(HorizontalRule.getInstance().toString(true));
     }
-
 }

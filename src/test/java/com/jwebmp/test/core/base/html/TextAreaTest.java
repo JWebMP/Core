@@ -24,21 +24,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class TextAreaTest
-        extends BaseTestClass
-{
+public class TextAreaTest extends BaseTestClass {
 
-    public TextAreaTest()
-    {
-    }
+    public TextAreaTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         TextArea ta = new TextArea("default text");
         ta.setID("id");
         System.out.println(ta.toString(true));
         Assertions.assertEquals("" + "<textarea id=\"id\">default text</textarea>", ta.toString(true));
     }
-
 }

@@ -47,17 +47,13 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @version 1.0
  * @since 2013/11/22
  */
-public class Map<J extends Map<J>>
-        extends Component<MapChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-        implements ImageMapChildren
-{
-
+public class Map<J extends Map<J>> extends Component<MapChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements ImageMapChildren {
 
     /**
      * Constructs a new Map for use with the Image Map Useless really without
      */
-    public Map()
-    {
+    public Map() {
         super(ComponentTypes.Map);
     }
 
@@ -65,8 +61,7 @@ public class Map<J extends Map<J>>
      * Adds the absolute CSS Configuration, and sets the name to the ID of the Map
      */
     @Override
-    protected void preConfigure()
-    {
+    protected void preConfigure() {
         super.preConfigure();
         addAttribute(GlobalAttributes.Name, getID());
     }

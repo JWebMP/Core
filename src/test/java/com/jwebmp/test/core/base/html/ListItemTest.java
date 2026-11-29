@@ -22,21 +22,16 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class ListItemTest
-{
+public class ListItemTest {
 
-    public ListItemTest()
-    {
-    }
+    public ListItemTest() {}
 
     /**
      * Test of getText method, of class ListItem.
      */
     @Test
-    public void testGetText()
-    {
+    public void testGetText() {
         ListItem li = new ListItem();
         System.out.println(li.toString(true));
     }
-
 }

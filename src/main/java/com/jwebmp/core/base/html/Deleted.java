@@ -51,27 +51,24 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since 2014/12/21
  */
 public class Deleted<J extends Deleted<J>>
-		extends Component<ParagraphChildren, DeletedAttributes, NoFeatures, NoEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText, NoIDTag, ParagraphChildren
-{
-	/**
-	 * The text marked as deleted
-	 * <p>
-	 */
-	public Deleted()
-	{
-		//No config
-	}
+        extends Component<ParagraphChildren, DeletedAttributes, NoFeatures, NoEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText, NoIDTag, ParagraphChildren {
+    /**
+     * The text marked as deleted
+     * <p>
+     */
+    public Deleted() {
+        // No config
+    }
 
-	/**
-	 * The text marked as deleted
-	 * <p>
-	 *
-	 * @param text
-	 */
-	public Deleted(String text)
-	{
-		super(ComponentTypes.Deleted);
-		setText(text);
-	}
+    /**
+     * The text marked as deleted
+     * <p>
+     *
+     * @param text
+     */
+    public Deleted(String text) {
+        super(ComponentTypes.Deleted);
+        setText(text);
+    }
 }

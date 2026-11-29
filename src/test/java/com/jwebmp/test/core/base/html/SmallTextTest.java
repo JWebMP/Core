@@ -22,18 +22,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class SmallTextTest
-{
+public class SmallTextTest {
 
-    public SmallTextTest()
-    {
-    }
+    public SmallTextTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         SmallText st = new SmallText("Small Text");
         System.out.println(st.toString(true));
     }
-
 }

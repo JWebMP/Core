@@ -25,17 +25,12 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  *
  * @author GedMarc
  */
-public class InputRangeType<J extends InputRangeType<J>>
-		extends Input<InputRangeAttributes, J>
-{
+public class InputRangeType<J extends InputRangeType<J>> extends Input<InputRangeAttributes, J> {
 
-
-	/**
-	 * Constructs a new check box
-	 */
-	public InputRangeType()
-	{
-		super(InputTypes.Range);
-	}
-
+    /**
+     * Constructs a new check box
+     */
+    public InputRangeType() {
+        super(InputTypes.Range);
+    }
 }

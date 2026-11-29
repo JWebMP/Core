@@ -30,149 +30,132 @@ import com.jwebmp.core.htmlbuilder.css.measurement.MeasurementCSSImpl;
  *
  * @author GedMarc
  */
-public class FontsCSSImpl
-		extends CSSImplementationAdapter<FontsCSS, FontsCSSImpl>
-		implements CSSImplementationClass<FontsCSS, FontsCSSImpl>
-{
+public class FontsCSSImpl extends CSSImplementationAdapter<FontsCSS, FontsCSSImpl>
+        implements CSSImplementationClass<FontsCSS, FontsCSSImpl> {
 
+    @CSSDetail(cssName = "font-family", cssVersion = CSSVersions.CSS21)
+    private FontFamilies fontFamily;
 
-	@CSSDetail(cssName = "font-family",
-			cssVersion = CSSVersions.CSS21)
-	private FontFamilies fontFamily;
-	@CSSDetail(cssName = "font-size",
-			cssVersion = CSSVersions.CSS21)
-	private MeasurementCSSImpl fontSize;
-	@CSSDetail(cssName = "font-style",
-			cssVersion = CSSVersions.CSS21)
-	private FontStyles fontStyle;
-	@CSSDetail(cssName = "font-variant",
-			cssVersion = CSSVersions.CSS21)
-	private FontVariants fontVariant;
-	@CSSDetail(cssName = "font-weight",
-			cssVersion = CSSVersions.CSS21)
-	private FontWeights fontWeight;
-	@CSSDetail(cssName = "font-weight",
-			cssVersion = CSSVersions.CSS21)
-	private Integer fontWeight$;
+    @CSSDetail(cssName = "font-size", cssVersion = CSSVersions.CSS21)
+    private MeasurementCSSImpl fontSize;
 
-	/**
-	 * Returns the font family assigned
-	 *
-	 * @return
-	 */
-	public FontFamilies getFontFamily()
-	{
-		return fontFamily;
-	}
+    @CSSDetail(cssName = "font-style", cssVersion = CSSVersions.CSS21)
+    private FontStyles fontStyle;
 
-	/**
-	 * Sets the font family
-	 *
-	 * @param fontFamily
-	 */
-	public void setFontFamily(FontFamilies fontFamily)
-	{
-		this.fontFamily = fontFamily;
-	}
+    @CSSDetail(cssName = "font-variant", cssVersion = CSSVersions.CSS21)
+    private FontVariants fontVariant;
 
-	/**
-	 * Sets the font size
-	 *
-	 * @return
-	 */
-	public MeasurementCSSImpl getFontSize()
-	{
-		return fontSize;
-	}
+    @CSSDetail(cssName = "font-weight", cssVersion = CSSVersions.CSS21)
+    private FontWeights fontWeight;
 
-	/**
-	 * Sets the font size
-	 *
-	 * @param fontSize
-	 */
-	public void setFontSize(MeasurementCSSImpl fontSize)
-	{
-		this.fontSize = fontSize;
-	}
+    @CSSDetail(cssName = "font-weight", cssVersion = CSSVersions.CSS21)
+    private Integer fontWeight$;
 
-	/**
-	 * Set the font style
-	 *
-	 * @return
-	 */
-	public FontStyles getFontStyle()
-	{
-		return fontStyle;
-	}
+    /**
+     * Returns the font family assigned
+     *
+     * @return
+     */
+    public FontFamilies getFontFamily() {
+        return fontFamily;
+    }
 
-	/**
-	 * Sets the font style
-	 *
-	 * @param fontStyle
-	 */
-	public void setFontStyle(FontStyles fontStyle)
-	{
-		this.fontStyle = fontStyle;
-	}
+    /**
+     * Sets the font family
+     *
+     * @param fontFamily
+     */
+    public void setFontFamily(FontFamilies fontFamily) {
+        this.fontFamily = fontFamily;
+    }
 
-	/**
-	 * Sets the applicable font variant
-	 *
-	 * @return
-	 */
-	public FontVariants getFontVariant()
-	{
-		return fontVariant;
-	}
+    /**
+     * Sets the font size
+     *
+     * @return
+     */
+    public MeasurementCSSImpl getFontSize() {
+        return fontSize;
+    }
 
-	/**
-	 * Sets the font variant
-	 *
-	 * @param fontVariant
-	 */
-	public void setFontVariant(FontVariants fontVariant)
-	{
-		this.fontVariant = fontVariant;
-	}
+    /**
+     * Sets the font size
+     *
+     * @param fontSize
+     */
+    public void setFontSize(MeasurementCSSImpl fontSize) {
+        this.fontSize = fontSize;
+    }
 
-	/**
-	 * Sets the font weight
-	 *
-	 * @return
-	 */
-	public FontWeights getFontWeight()
-	{
-		return fontWeight;
-	}
+    /**
+     * Set the font style
+     *
+     * @return
+     */
+    public FontStyles getFontStyle() {
+        return fontStyle;
+    }
 
-	/**
-	 * Sets the font weight
-	 *
-	 * @param fontWeight
-	 */
-	public void setFontWeight(FontWeights fontWeight)
-	{
-		this.fontWeight = fontWeight;
-	}
+    /**
+     * Sets the font style
+     *
+     * @param fontStyle
+     */
+    public void setFontStyle(FontStyles fontStyle) {
+        this.fontStyle = fontStyle;
+    }
 
-	/**
-	 * Sets the font weight
-	 *
-	 * @return
-	 */
-	public int getFontWeight$()
-	{
-		return fontWeight$;
-	}
+    /**
+     * Sets the applicable font variant
+     *
+     * @return
+     */
+    public FontVariants getFontVariant() {
+        return fontVariant;
+    }
 
-	/**
-	 * Sets the font weight
-	 *
-	 * @param fontWeight$
-	 */
-	public void setFontWeight$(Integer fontWeight$)
-	{
-		this.fontWeight$ = fontWeight$;
-	}
+    /**
+     * Sets the font variant
+     *
+     * @param fontVariant
+     */
+    public void setFontVariant(FontVariants fontVariant) {
+        this.fontVariant = fontVariant;
+    }
 
+    /**
+     * Sets the font weight
+     *
+     * @return
+     */
+    public FontWeights getFontWeight() {
+        return fontWeight;
+    }
+
+    /**
+     * Sets the font weight
+     *
+     * @param fontWeight
+     */
+    public void setFontWeight(FontWeights fontWeight) {
+        this.fontWeight = fontWeight;
+    }
+
+    /**
+     * Sets the font weight
+     *
+     * @return
+     */
+    public int getFontWeight$() {
+        return fontWeight$;
+    }
+
+    /**
+     * Sets the font weight
+     *
+     * @param fontWeight$
+     */
+    public void setFontWeight$(Integer fontWeight$) {
+        this.fontWeight$ = fontWeight$;
+    }
 }

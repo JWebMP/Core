@@ -51,19 +51,17 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since forever
  */
 public class TableCaption<J extends TableCaption<J>>
-		extends Component<NoChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements TableChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
-	/**
-	 * Constructs a new table caption
-	 * <p>
-	 *
-	 * @param caption
-	 * 		The caption
-	 */
-	public TableCaption(String caption)
-	{
-		super(ComponentTypes.TableCaption);
-		setText(caption);
-	}
+        extends Component<NoChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements TableChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText {
+    /**
+     * Constructs a new table caption
+     * <p>
+     *
+     * @param caption
+     * 		The caption
+     */
+    public TableCaption(String caption) {
+        super(ComponentTypes.TableCaption);
+        setText(caption);
+    }
 }

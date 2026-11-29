@@ -64,16 +64,18 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 public class HeaderText<J extends HeaderText<J>>
         extends Component<IComponentHierarchyBase<?, ?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
         implements BodyChildren,
-        HeaderGroupChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText, FormChildren, ListItemChildren, ListChildren
-
-{
+                HeaderGroupChildren,
+                NoNewLineBeforeClosingTag,
+                NoNewLineForRawText,
+                FormChildren,
+                ListItemChildren,
+                ListChildren {
     private HeaderTypes headerType;
 
     /**
      * Constructs a new blank header of type H1
      */
-    public HeaderText()
-    {
+    public HeaderText() {
         this(HeaderTypes.H1, "");
     }
 
@@ -83,8 +85,7 @@ public class HeaderText<J extends HeaderText<J>>
      * @param headerType The type of header
      * @param text       The text for the header
      */
-    public HeaderText(HeaderTypes headerType, String text)
-    {
+    public HeaderText(HeaderTypes headerType, String text) {
         super(headerType.name().toLowerCase(), headerType.getLinkedComponent());
         setText(text == null ? "" : text);
         this.headerType = headerType;
@@ -95,8 +96,7 @@ public class HeaderText<J extends HeaderText<J>>
      *
      * @return The header text
      */
-    public String getHeaderText()
-    {
+    public String getHeaderText() {
         return getText(0).toString();
     }
 
@@ -107,33 +107,27 @@ public class HeaderText<J extends HeaderText<J>>
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setHeaderText(String headerText)
-    {
+    public @org.jspecify.annotations.NonNull J setHeaderText(String headerText) {
         setText(headerText);
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         int result = super.hashCode();
         result = 31 * result + getHeaderType().hashCode();
         return result;
     }
 
     @Override
-    public boolean equals(Object o)
-    {
-        if (this == o)
-        {
+    public boolean equals(Object o) {
+        if (this == o) {
             return true;
         }
-        if (!(o instanceof HeaderText))
-        {
+        if (!(o instanceof HeaderText)) {
             return false;
         }
-        if (!super.equals(o))
-        {
+        if (!super.equals(o)) {
             return false;
         }
 
@@ -147,8 +141,7 @@ public class HeaderText<J extends HeaderText<J>>
      *
      * @return The header type
      */
-    public HeaderTypes getHeaderType()
-    {
+    public HeaderTypes getHeaderType() {
         return headerType;
     }
 
@@ -159,8 +152,7 @@ public class HeaderText<J extends HeaderText<J>>
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setHeaderType(HeaderTypes headerType)
-    {
+    public @org.jspecify.annotations.NonNull J setHeaderType(HeaderTypes headerType) {
         this.headerType = headerType;
         super.setTag(headerType.name());
         super.setComponentType(headerType.getLinkedComponent());

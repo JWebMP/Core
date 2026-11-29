@@ -25,7 +25,6 @@ import com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory;
 
 import lombok.extern.java.Log;
 
-
 import java.lang.annotation.Annotation;
 import java.util.Map;
 import java.util.logging.Level;
@@ -42,106 +41,91 @@ import static tools.jackson.databind.SerializationFeature.*;
  * @version 1.0
  * @since Nov 19, 2016
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,
-		getterVisibility = JsonAutoDetect.Visibility.NONE,
-		setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Log
-public class CSSImplementationAdapter<A extends Annotation, T extends CSSImplementationClass<A,T>>
-		implements CSSImplementationClass<A, T>
-{
-	/**
-	 * The properties factory
-	 */
-	private transient CSSPropertiesFactory<A> propertyFactory;
+public class CSSImplementationAdapter<A extends Annotation, T extends CSSImplementationClass<A, T>>
+        implements CSSImplementationClass<A, T> {
+    /**
+     * The properties factory
+     */
+    private transient CSSPropertiesFactory<A> propertyFactory;
 
-	/**
-	 * For implementing generic methods on CSS
-	 */
-	public CSSImplementationAdapter()
-	{
-		//Nothing Needed
-	}
+    /**
+     * For implementing generic methods on CSS
+     */
+    public CSSImplementationAdapter() {
+        // Nothing Needed
+    }
 
-	/**
-	 * From annotation
-	 *
-	 * @param annotation
-	 * 		The annotation to pull from
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	public T fromAnnotation(A annotation)
-	{
-		T newInstance = null;
-		try
-		{
+    /**
+     * From annotation
+     *
+     * @param annotation
+     * 		The annotation to pull from
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    public T fromAnnotation(A annotation) {
+        T newInstance = null;
+        try {
 
-			Map<StringBuilder, Object> fieldMapping = getPropertyFactory().getCSS(annotation);
-			newInstance = (T) getPropertyFactory().getImplementationObject(annotation, fieldMapping);
-			return newInstance;
-		}
-		catch (Exception ex)
-		{
-			log.log(Level.SEVERE, "[Field Populator]-[Failed];[Object]-[" + newInstance + "]", ex);
-		}
-		return null;
-	}
+            Map<StringBuilder, Object> fieldMapping = getPropertyFactory().getCSS(annotation);
+            newInstance = (T) getPropertyFactory().getImplementationObject(annotation, fieldMapping);
+            return newInstance;
+        } catch (Exception ex) {
+            log.log(Level.SEVERE, "[Field Populator]-[Failed];[Object]-[" + newInstance + "]", ex);
+        }
+        return null;
+    }
 
-	/**
-	 * Returns the properties factory
-	 *
-	 * @return
-	 */
-	protected CSSPropertiesFactory<A> getPropertyFactory()
-	{
-		if (propertyFactory == null)
-		{
-			propertyFactory = new CSSPropertiesFactory<>();
-		}
-		return propertyFactory;
-	}
+    /**
+     * Returns the properties factory
+     *
+     * @return
+     */
+    protected CSSPropertiesFactory<A> getPropertyFactory() {
+        if (propertyFactory == null) {
+            propertyFactory = new CSSPropertiesFactory<>();
+        }
+        return propertyFactory;
+    }
 
-	/**
-	 * Sets the properties factory
-	 *
-	 * @param propertyFactory
-	 */
-	protected void setPropertyFactory(CSSPropertiesFactory<A> propertyFactory)
-	{
-		this.propertyFactory = propertyFactory;
-	}
+    /**
+     * Sets the properties factory
+     *
+     * @param propertyFactory
+     */
+    protected void setPropertyFactory(CSSPropertiesFactory<A> propertyFactory) {
+        this.propertyFactory = propertyFactory;
+    }
 
-	/**
-	 * Returns the object map
-	 *
-	 * @return
-	 */
-	public Map<StringBuilder, Object> getMap()
-	{
-		CSSPropertiesFactory<?> props = new CSSPropertiesFactory<>();
-		return props.getCSSProperties(this);
-	}
+    /**
+     * Returns the object map
+     *
+     * @return
+     */
+    public Map<StringBuilder, Object> getMap() {
+        CSSPropertiesFactory<?> props = new CSSPropertiesFactory<>();
+        return props.getCSSProperties(this);
+    }
 
-	@Override
-	public String toString()
-	{
-		try
-		{
-			return IGuiceContext
-					       .get(ObjectMapper.class)
-					       .writer()
-					       .withoutFeatures(SerializationFeature.INDENT_OUTPUT)
-					       .withoutFeatures(tools.jackson.databind.cfg.EnumFeature.WRITE_ENUMS_USING_TO_STRING)
-					       .writeValueAsString(this);
-		}
-		catch (Exception e)
-		{
-			log.log(Level.SEVERE, "Error in IMPL Object", e);
-			return "Can't Render JSON!";
-		}
-	}
-
+    @Override
+    public String toString() {
+        try {
+            return IGuiceContext.get(ObjectMapper.class)
+                    .writer()
+                    .withoutFeatures(SerializationFeature.INDENT_OUTPUT)
+                    .withoutFeatures(tools.jackson.databind.cfg.EnumFeature.WRITE_ENUMS_USING_TO_STRING)
+                    .writeValueAsString(this);
+        } catch (Exception e) {
+            log.log(Level.SEVERE, "Error in IMPL Object", e);
+            return "Can't Render JSON!";
+        }
+    }
 }

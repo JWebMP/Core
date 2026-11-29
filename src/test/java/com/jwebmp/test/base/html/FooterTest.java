@@ -24,19 +24,14 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class FooterTest
-{
+public class FooterTest {
 
-    public FooterTest()
-    {
-    }
+    public FooterTest() {}
 
     @Test
-    public void testFooter()
-    {
+    public void testFooter() {
         Footer f = new Footer();
         System.out.println(f.toString(true));
         assertEquals("" + "<footer></footer>", f.toString(true));
     }
-
 }

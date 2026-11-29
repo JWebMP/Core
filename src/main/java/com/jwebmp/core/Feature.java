@@ -36,21 +36,17 @@ import java.util.Objects;
  */
 @SuppressWarnings("MissingClassJavaDoc")
 public abstract class Feature<F extends GlobalFeatures, O extends JavaScriptPart<?>, J extends Feature<F, O, J>>
-        extends ComponentFeatureBase<F, J>
-        implements GlobalFeatures, IFeature<F, J>
-{
+        extends ComponentFeatureBase<F, J> implements GlobalFeatures, IFeature<F, J> {
     /**
      * The options object associated with this feature
      */
-
     private O options;
 
     /**
      * Constructs a feature that can be used with all components, but the name is fixed, so only the first one will ever exist....
      * Don't use this
      */
-    public Feature()
-    {
+    public Feature() {
         this("No Name Feature");
     }
 
@@ -59,8 +55,7 @@ public abstract class Feature<F extends GlobalFeatures, O extends JavaScriptPart
      *
      * @param name The unique name of the feature
      */
-    public Feature(String name)
-    {
+    public Feature(String name) {
         super(ComponentTypes.Feature);
         setName(name);
     }
@@ -71,8 +66,7 @@ public abstract class Feature<F extends GlobalFeatures, O extends JavaScriptPart
      * @param name      The unique name and component for the feature
      * @param component The given component
      */
-    public Feature(String name, IComponentHierarchyBase<?, ?> component)
-    {
+    public Feature(String name, IComponentHierarchyBase<?, ?> component) {
         super(ComponentTypes.Feature);
         setName(name);
         super.setComponent(component);
@@ -84,8 +78,7 @@ public abstract class Feature<F extends GlobalFeatures, O extends JavaScriptPart
      * @param query Adds a query as a string builder
      * @return Always this class
      */
-    public J addQuery(String query)
-    {
+    public J addQuery(String query) {
         StringBuilder sb = new StringBuilder(query);
         return super.addQuery(sb);
     }
@@ -96,8 +89,7 @@ public abstract class Feature<F extends GlobalFeatures, O extends JavaScriptPart
      * @return int
      */
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return getName().hashCode();
     }
 
@@ -108,18 +100,14 @@ public abstract class Feature<F extends GlobalFeatures, O extends JavaScriptPart
      * @return boolean
      */
     @Override
-    public boolean equals(Object obj)
-    {
-        if (this == obj)
-        {
+    public boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        if (obj == null || getClass() != obj.getClass())
-        {
+        if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-        if (!super.equals(obj))
-        {
+        if (!super.equals(obj)) {
             return false;
         }
         Feature<?, ?, ?> feature = (Feature<?, ?, ?>) obj;
@@ -133,8 +121,7 @@ public abstract class Feature<F extends GlobalFeatures, O extends JavaScriptPart
      * @see com.jwebmp.core.base.ComponentFeatureBase#getOptions()
      */
     @Override
-    public O getOptions()
-    {
+    public O getOptions() {
         return options;
     }
 
@@ -153,13 +140,9 @@ public abstract class Feature<F extends GlobalFeatures, O extends JavaScriptPart
      */
     @NotNull
     @Override
-    public @org.jspecify.annotations.NonNull J setComponent(IComponentHierarchyBase<?, ?> component)
-    {
-        if (getComponent() != null)
-        {
-            getComponent().asFeatureBase()
-                          .getFeatures()
-                          .remove(this);
+    public @org.jspecify.annotations.NonNull J setComponent(IComponentHierarchyBase<?, ?> component) {
+        if (getComponent() != null) {
+            getComponent().asFeatureBase().getFeatures().remove(this);
         }
         return super.setComponent(component);
     }
@@ -171,10 +154,8 @@ public abstract class Feature<F extends GlobalFeatures, O extends JavaScriptPart
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setOptions(O options)
-    {
+    public @org.jspecify.annotations.NonNull J setOptions(O options) {
         this.options = options;
         return (J) this;
     }
-
 }

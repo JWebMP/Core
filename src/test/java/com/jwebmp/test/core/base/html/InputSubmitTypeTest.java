@@ -22,18 +22,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class InputSubmitTypeTest
-{
+public class InputSubmitTypeTest {
 
-	public InputSubmitTypeTest()
-	{
-	}
+    public InputSubmitTypeTest() {}
 
-	@Test
-	public void testSomeMethod()
-	{
-		InputSubmitType instance = new InputSubmitType();
-		System.out.println(instance.toString(true));
-	}
-
+    @Test
+    public void testSomeMethod() {
+        InputSubmitType instance = new InputSubmitType();
+        System.out.println(instance.toString(true));
+    }
 }

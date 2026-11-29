@@ -23,19 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class TableHeaderTest
-{
+public class TableHeaderTest {
 
-    public TableHeaderTest()
-    {
-    }
+    public TableHeaderTest() {}
 
     /**
      * Test of addTheming method, of class TableHeader.
      */
     @Test
-    public void testAddTheming()
-    {
+    public void testAddTheming() {
         TableHeader th = new TableHeader("text");
         th.setID("id");
         System.out.println(th.toString(true));

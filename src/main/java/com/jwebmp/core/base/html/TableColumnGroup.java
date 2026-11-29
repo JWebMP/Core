@@ -46,16 +46,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since 2014/12/20
  */
 public class TableColumnGroup<J extends TableColumnGroup<J>>
-		extends Component<TableColumnGroupChildren, NoAttributes, NoFeatures, NoEvents, J>
-{
+        extends Component<TableColumnGroupChildren, NoAttributes, NoFeatures, NoEvents, J> {
 
-
-	/**
-	 * Constructs a new Table Column Group
-	 */
-	public TableColumnGroup()
-	{
-		super(ComponentTypes.TableColumnGroup);
-	}
-
+    /**
+     * Constructs a new Table Column Group
+     */
+    public TableColumnGroup() {
+        super(ComponentTypes.TableColumnGroup);
+    }
 }

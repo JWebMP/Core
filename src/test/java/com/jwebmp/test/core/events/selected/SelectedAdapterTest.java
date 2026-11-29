@@ -9,43 +9,28 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class SelectedAdapterTest
-        extends BaseTestClass
-{
+public class SelectedAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Option test = new Option<>("optionValue");
         test.setID("test");
-        SelectedAdapter aa = new SelectedAdapter(test)
-        {
+        SelectedAdapter aa = new SelectedAdapter(test) {
             @Override
-            public void onSelected(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onSelected(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
 
     @Test
-    public void testDirective()
-    {
+    public void testDirective() {
         Option test = new Option<>("optionValue");
         test.setID("test");
 
-        SelectedAdapter aa = new SelectedAdapter(test)
-        {
+        SelectedAdapter aa = new SelectedAdapter(test) {
             @Override
-            public void onSelected(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onSelected(AjaxCall call, AjaxResponse response) {}
         };
         System.out.println(test.toString(0));
-
     }
-
 }

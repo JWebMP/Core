@@ -24,15 +24,11 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class HeaderTextTest
-{
-    public HeaderTextTest()
-    {
-    }
+public class HeaderTextTest {
+    public HeaderTextTest() {}
 
     @Test
-    public void reset()
-    {
+    public void reset() {
         HeaderText h1 = new HeaderText(HeaderTypes.H1, "bla");
         HeaderText h2 = new HeaderText(HeaderTypes.H2, "bla");
         h1.setID("id");
@@ -47,8 +43,7 @@ public class HeaderTextTest
     }
 
     @Test
-    public void allHeaders()
-    {
+    public void allHeaders() {
         H1 h1 = new H1<>("bla").setID("id");
         H2 h2 = new H2<>("bla").setID("id");
         H3 h3 = new H3<>("bla").setID("id");

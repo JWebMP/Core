@@ -28,15 +28,19 @@ import java.lang.annotation.*;
  * @author mmagon
  */
 @CSSAnnotationType
-@Target(
-		{
-				ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE
-		})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @Documented
-public @interface CustomCSS
-{
+public @interface CustomCSS {
 
-	NameValuePairCSS[] value() default @NameValuePairCSS;
+    NameValuePairCSS[] value() default @NameValuePairCSS;
 }

@@ -52,27 +52,23 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class BiDirectionalIsolation<J extends BiDirectionalIsolation<J>>
-		extends Component<NoChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements ParagraphChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText, NoIDTag
-{
+        extends Component<NoChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements ParagraphChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText, NoIDTag {
 
+    /**
+     * Constructs a bold section of text
+     */
+    public BiDirectionalIsolation() {
+        this("");
+    }
 
-	/**
-	 * Constructs a bold section of text
-	 */
-	public BiDirectionalIsolation()
-	{
-		this("");
-	}
-
-	/**
-	 * Specifies the text as bold
-	 *
-	 * @param text
-	 */
-	public BiDirectionalIsolation(String text)
-	{
-		super(ComponentTypes.BiDirectionalIsolation);
-		setText(text);
-	}
+    /**
+     * Specifies the text as bold
+     *
+     * @param text
+     */
+    public BiDirectionalIsolation(String text) {
+        super(ComponentTypes.BiDirectionalIsolation);
+        setText(text);
+    }
 }

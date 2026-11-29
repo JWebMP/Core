@@ -36,277 +36,240 @@ import java.util.Arrays;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-public class BackgroundImpl
-		extends CSSImplementationAdapter<Background, BackgroundImpl>
-		implements CSSShortHand, CSSImplementationClass<Background, BackgroundImpl>
-{
+public class BackgroundImpl extends CSSImplementationAdapter<Background, BackgroundImpl>
+        implements CSSShortHand, CSSImplementationClass<Background, BackgroundImpl> {
 
+    @CSSDetail(cssName = "background-attachment", cssVersion = CSSVersions.CSS21, jsName = "backgroundAttachment")
+    private BackgroundAttachments backgroundAttachment;
 
-	@CSSDetail(cssName = "background-attachment",
-			cssVersion = CSSVersions.CSS21,
-			jsName = "backgroundAttachment")
-	private BackgroundAttachments backgroundAttachment;
-	@CSSDetail(cssName = "background-color",
-			cssVersion = CSSVersions.CSS21,
-			jsName = "backgroundColor")
-	private ColourCSSImpl backgroundColor;
-	@CSSDetail(cssName = "background-color",
-			cssVersion = CSSVersions.CSS21,
-			jsName = "backgroundColor")
-	private ColourNames backgroundColor$;
-	@CSSDetail(cssName = "background-image",
-			cssVersion = CSSVersions.CSS21,
-			jsName = "backgroundImage")
-	private ImageCSSImpl backgroundImage;
-	@CSSDetail(cssName = "background-image",
-			cssVersion = CSSVersions.CSS21,
-			jsName = "backgroundImage")
-	private ImageCSSImpl[] backgroundImage$;
-	@CSSDetail(cssName = "background-position",
-			cssVersion = CSSVersions.CSS21,
-			jsName = "backgroundPosition")
-	private BackgroundPositions backgroundPosition;
-	@CSSDetail(cssName = "background-repeat",
-			cssVersion = CSSVersions.CSS21,
-			jsName = "backgroundRepeat")
-	private Repeats backgroundRepeat;
-	@CSSDetail(cssName = "background-clip",
-			cssVersion = CSSVersions.CSS21,
-			jsName = "backgroundClip")
-	private BackgroundClip backgroundClip;
-	@CSSDetail(cssName = "background-origins",
-			cssVersion = CSSVersions.CSS21,
-			jsName = "backgroundOrigins")
-	private BackgroundOrigins backgroundOrigin;
-	@CSSDetail(cssName = "background-size",
-			cssVersion = CSSVersions.CSS21,
-			jsName = "backgroundSize")
-	private MeasurementCSSImpl[] backgroundSize;
+    @CSSDetail(cssName = "background-color", cssVersion = CSSVersions.CSS21, jsName = "backgroundColor")
+    private ColourCSSImpl backgroundColor;
 
-	@Override
-	public String toString()
-	{
-		String output = backgroundColor +
-		                StaticStrings.STRING_SPACE +
-		                backgroundColor$ +
-		                StaticStrings.STRING_SPACE +
-		                backgroundImage +
-		                StaticStrings.STRING_SPACE +
-		                backgroundPosition +
-		                StaticStrings.STRING_SPACE +
-		                Arrays.toString(
-				                backgroundSize) +
-		                StaticStrings.STRING_SPACE +
-		                backgroundRepeat +
-		                StaticStrings.STRING_SPACE +
-		                backgroundOrigin +
-		                StaticStrings.STRING_SPACE +
-		                backgroundClip +
-		                StaticStrings.STRING_SPACE +
-		                backgroundAttachment;
-		output = output.replaceAll("null", "");
-		output = output.trim();
-		return output;
-	}
+    @CSSDetail(cssName = "background-color", cssVersion = CSSVersions.CSS21, jsName = "backgroundColor")
+    private ColourNames backgroundColor$;
 
-	/**
-	 * Specifies the background color of an element
-	 *
-	 * @return
-	 */
-	public ColourCSSImpl getBackgroundColor()
-	{
-		return backgroundColor;
-	}
+    @CSSDetail(cssName = "background-image", cssVersion = CSSVersions.CSS21, jsName = "backgroundImage")
+    private ImageCSSImpl backgroundImage;
 
-	/**
-	 * Sets the background colour
-	 *
-	 * @param backgroundColor
-	 */
-	public void setBackgroundColor(ColourCSSImpl backgroundColor)
-	{
-		this.backgroundColor = backgroundColor;
-	}
+    @CSSDetail(cssName = "background-image", cssVersion = CSSVersions.CSS21, jsName = "backgroundImage")
+    private ImageCSSImpl[] backgroundImage$;
 
-	/**
-	 * Specifies the background color of an element
-	 *
-	 * @return
-	 */
-	public ColourNames getBackgroundColor$()
-	{
-		return backgroundColor$;
-	}
+    @CSSDetail(cssName = "background-position", cssVersion = CSSVersions.CSS21, jsName = "backgroundPosition")
+    private BackgroundPositions backgroundPosition;
 
-	/**
-	 * Sets the background colour
-	 *
-	 * @param backgroundColor$
-	 */
-	public void setBackgroundColor$(ColourNames backgroundColor$)
-	{
-		this.backgroundColor$ = backgroundColor$;
-	}
+    @CSSDetail(cssName = "background-repeat", cssVersion = CSSVersions.CSS21, jsName = "backgroundRepeat")
+    private Repeats backgroundRepeat;
 
-	/**
-	 * Specifies one or more background images for an element
-	 *
-	 * @return
-	 */
-	public ImageCSSImpl getBackgroundImage()
-	{
-		return backgroundImage;
-	}
+    @CSSDetail(cssName = "background-clip", cssVersion = CSSVersions.CSS21, jsName = "backgroundClip")
+    private BackgroundClip backgroundClip;
 
-	/**
-	 * Sets the background image
-	 *
-	 * @param backgroundImage
-	 */
-	public void setBackgroundImage(ImageCSSImpl backgroundImage)
-	{
-		this.backgroundImage = backgroundImage;
-	}
+    @CSSDetail(cssName = "background-origins", cssVersion = CSSVersions.CSS21, jsName = "backgroundOrigins")
+    private BackgroundOrigins backgroundOrigin;
 
-	/**
-	 * Specifies the position of a background image
-	 *
-	 * @return
-	 */
-	public BackgroundPositions getBackgroundPosition()
-	{
-		return backgroundPosition;
-	}
+    @CSSDetail(cssName = "background-size", cssVersion = CSSVersions.CSS21, jsName = "backgroundSize")
+    private MeasurementCSSImpl[] backgroundSize;
 
-	/**
-	 * Sets the background position
-	 *
-	 * @param backgroundPosition
-	 */
-	public void setBackgroundPosition(BackgroundPositions backgroundPosition)
-	{
-		this.backgroundPosition = backgroundPosition;
-	}
+    @Override
+    public String toString() {
+        String output = backgroundColor
+                + StaticStrings.STRING_SPACE
+                + backgroundColor$
+                + StaticStrings.STRING_SPACE
+                + backgroundImage
+                + StaticStrings.STRING_SPACE
+                + backgroundPosition
+                + StaticStrings.STRING_SPACE
+                + Arrays.toString(backgroundSize)
+                + StaticStrings.STRING_SPACE
+                + backgroundRepeat
+                + StaticStrings.STRING_SPACE
+                + backgroundOrigin
+                + StaticStrings.STRING_SPACE
+                + backgroundClip
+                + StaticStrings.STRING_SPACE
+                + backgroundAttachment;
+        output = output.replaceAll("null", "");
+        output = output.trim();
+        return output;
+    }
 
-	/**
-	 * Sets how a background image will be repeated
-	 *
-	 * @return
-	 */
-	public Repeats getBackgroundRepeat()
-	{
-		return backgroundRepeat;
-	}
+    /**
+     * Specifies the background color of an element
+     *
+     * @return
+     */
+    public ColourCSSImpl getBackgroundColor() {
+        return backgroundColor;
+    }
 
-	/**
-	 * Sets the background repeat
-	 *
-	 * @param backgroundRepeat
-	 */
-	public void setBackgroundRepeat(Repeats backgroundRepeat)
-	{
-		this.backgroundRepeat = backgroundRepeat;
-	}
+    /**
+     * Sets the background colour
+     *
+     * @param backgroundColor
+     */
+    public void setBackgroundColor(ColourCSSImpl backgroundColor) {
+        this.backgroundColor = backgroundColor;
+    }
 
-	/**
-	 * Specifies the painting area of the background
-	 *
-	 * @return
-	 */
-	public BackgroundClip getBackgroundClip()
-	{
-		return backgroundClip;
-	}
+    /**
+     * Specifies the background color of an element
+     *
+     * @return
+     */
+    public ColourNames getBackgroundColor$() {
+        return backgroundColor$;
+    }
 
-	/**
-	 * Sets the background clip
-	 *
-	 * @param backgroundClip
-	 */
-	public void setBackgroundClip(BackgroundClip backgroundClip)
-	{
-		this.backgroundClip = backgroundClip;
-	}
+    /**
+     * Sets the background colour
+     *
+     * @param backgroundColor$
+     */
+    public void setBackgroundColor$(ColourNames backgroundColor$) {
+        this.backgroundColor$ = backgroundColor$;
+    }
 
-	/**
-	 * Specifies where the background image(s) is/are positioned
-	 *
-	 * @return
-	 */
-	public BackgroundOrigins getBackgroundOrigin()
-	{
-		return backgroundOrigin;
-	}
+    /**
+     * Specifies one or more background images for an element
+     *
+     * @return
+     */
+    public ImageCSSImpl getBackgroundImage() {
+        return backgroundImage;
+    }
 
-	/**
-	 * Sets the background clip
-	 *
-	 * @param backgroundOrigin
-	 */
-	public void setBackgroundOrigin(BackgroundOrigins backgroundOrigin)
-	{
-		this.backgroundOrigin = backgroundOrigin;
-	}
+    /**
+     * Sets the background image
+     *
+     * @param backgroundImage
+     */
+    public void setBackgroundImage(ImageCSSImpl backgroundImage) {
+        this.backgroundImage = backgroundImage;
+    }
 
-	/**
-	 * Specifies the size of the background image(s)
-	 *
-	 * @return
-	 */
-	public MeasurementCSSImpl[] getBackgroundSize()
-	{
-		return backgroundSize;
-	}
+    /**
+     * Specifies the position of a background image
+     *
+     * @return
+     */
+    public BackgroundPositions getBackgroundPosition() {
+        return backgroundPosition;
+    }
 
-	/**
-	 * Sets the background size
-	 *
-	 * @param backgroundSize
-	 */
-	public void setBackgroundSize(MeasurementCSSImpl[] backgroundSize)
-	{
-		this.backgroundSize = backgroundSize;
-	}
+    /**
+     * Sets the background position
+     *
+     * @param backgroundPosition
+     */
+    public void setBackgroundPosition(BackgroundPositions backgroundPosition) {
+        this.backgroundPosition = backgroundPosition;
+    }
 
-	/**
-	 * Specifies one or more background images for an element
-	 *
-	 * @return
-	 */
-	public ImageCSSImpl[] getBackgroundImage$()
-	{
-		return backgroundImage$;
-	}
+    /**
+     * Sets how a background image will be repeated
+     *
+     * @return
+     */
+    public Repeats getBackgroundRepeat() {
+        return backgroundRepeat;
+    }
 
-	/**
-	 * Sets the background image
-	 *
-	 * @param backgroundImage$
-	 */
-	public void setBackgroundImage$(ImageCSSImpl[] backgroundImage$)
-	{
-		this.backgroundImage$ = backgroundImage$;
-	}
+    /**
+     * Sets the background repeat
+     *
+     * @param backgroundRepeat
+     */
+    public void setBackgroundRepeat(Repeats backgroundRepeat) {
+        this.backgroundRepeat = backgroundRepeat;
+    }
 
-	/**
-	 * Sets whether a background image is fixed or scrolls with the rest of the page
-	 *
-	 * @return
-	 */
-	public BackgroundAttachments getBackgroundAttachment()
-	{
-		return backgroundAttachment;
-	}
+    /**
+     * Specifies the painting area of the background
+     *
+     * @return
+     */
+    public BackgroundClip getBackgroundClip() {
+        return backgroundClip;
+    }
 
-	/**
-	 * Sets the background attachment
-	 *
-	 * @param backgroundAttachment
-	 */
-	public void setBackgroundAttachment(BackgroundAttachments backgroundAttachment)
-	{
-		this.backgroundAttachment = backgroundAttachment;
-	}
+    /**
+     * Sets the background clip
+     *
+     * @param backgroundClip
+     */
+    public void setBackgroundClip(BackgroundClip backgroundClip) {
+        this.backgroundClip = backgroundClip;
+    }
 
+    /**
+     * Specifies where the background image(s) is/are positioned
+     *
+     * @return
+     */
+    public BackgroundOrigins getBackgroundOrigin() {
+        return backgroundOrigin;
+    }
+
+    /**
+     * Sets the background clip
+     *
+     * @param backgroundOrigin
+     */
+    public void setBackgroundOrigin(BackgroundOrigins backgroundOrigin) {
+        this.backgroundOrigin = backgroundOrigin;
+    }
+
+    /**
+     * Specifies the size of the background image(s)
+     *
+     * @return
+     */
+    public MeasurementCSSImpl[] getBackgroundSize() {
+        return backgroundSize;
+    }
+
+    /**
+     * Sets the background size
+     *
+     * @param backgroundSize
+     */
+    public void setBackgroundSize(MeasurementCSSImpl[] backgroundSize) {
+        this.backgroundSize = backgroundSize;
+    }
+
+    /**
+     * Specifies one or more background images for an element
+     *
+     * @return
+     */
+    public ImageCSSImpl[] getBackgroundImage$() {
+        return backgroundImage$;
+    }
+
+    /**
+     * Sets the background image
+     *
+     * @param backgroundImage$
+     */
+    public void setBackgroundImage$(ImageCSSImpl[] backgroundImage$) {
+        this.backgroundImage$ = backgroundImage$;
+    }
+
+    /**
+     * Sets whether a background image is fixed or scrolls with the rest of the page
+     *
+     * @return
+     */
+    public BackgroundAttachments getBackgroundAttachment() {
+        return backgroundAttachment;
+    }
+
+    /**
+     * Sets the background attachment
+     *
+     * @param backgroundAttachment
+     */
+    public void setBackgroundAttachment(BackgroundAttachments backgroundAttachment) {
+        this.backgroundAttachment = backgroundAttachment;
+    }
 }

@@ -32,80 +32,70 @@ import com.guicedee.modules.services.jsonrepresentation.json.StaticStrings;
  *
  * @author GedMarc
  */
-public enum VerticalAlignments
-		implements CSSEnumeration<VerticalAlignments>
-{
-	/**
-	 * Align the baseline of the element with the baseline of the parent element. This is default
-	 */
-	Baseline,
-	/**
-	 * Aligns the element as it was subscript
-	 */
-	Sub,
-	/**
-	 * Aligns the element as it was superscript
-	 */
-	Super,
-	/**
-	 * The top of the element is aligned with the top of the tallest element on the line
-	 */
-	Top,
-	/**
-	 * The top of the element is aligned with the top of the parent element's font
-	 */
-	Text_Top,
-	/**
-	 * The element is placed in the middle of the parent element
-	 */
-	Middle,
-	/**
-	 * The bottom of the element is aligned with the lowest element on the line
-	 */
-	Bottom,
-	/**
-	 * The bottom of the element is aligned with the bottom of the parent element's font
-	 */
-	Text_Bottom,
-	/**
-	 * Specifies that the value of the vertical-align property should be inherited from the parent element
-	 */
-	Inherited,
-	/**
-	 * Sets this field as not set
-	 */
-	Unset;
+public enum VerticalAlignments implements CSSEnumeration<VerticalAlignments> {
+    /**
+     * Align the baseline of the element with the baseline of the parent element. This is default
+     */
+    Baseline,
+    /**
+     * Aligns the element as it was subscript
+     */
+    Sub,
+    /**
+     * Aligns the element as it was superscript
+     */
+    Super,
+    /**
+     * The top of the element is aligned with the top of the tallest element on the line
+     */
+    Top,
+    /**
+     * The top of the element is aligned with the top of the parent element's font
+     */
+    Text_Top,
+    /**
+     * The element is placed in the middle of the parent element
+     */
+    Middle,
+    /**
+     * The bottom of the element is aligned with the lowest element on the line
+     */
+    Bottom,
+    /**
+     * The bottom of the element is aligned with the bottom of the parent element's font
+     */
+    Text_Bottom,
+    /**
+     * Specifies that the value of the vertical-align property should be inherited from the parent element
+     */
+    Inherited,
+    /**
+     * Sets this field as not set
+     */
+    Unset;
 
-	@Override
-	public String toString()
-	{
-		return super.toString()
-		            .toLowerCase()
-		            .replace(StaticStrings.CHAR_UNDERSCORE, StaticStrings.CHAR_DASH);
-	}
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, StaticStrings.CHAR_DASH);
+    }
 
-	@Override
-	public String getJavascriptSyntax()
-	{
-		return "style.verticalAlign";
-	}
+    @Override
+    public String getJavascriptSyntax() {
+        return "style.verticalAlign";
+    }
 
-	@Override
-	public CSSVersions getCSSVersion()
-	{
-		return CSSVersions.CSS1;
-	}
+    @Override
+    public CSSVersions getCSSVersion() {
+        return CSSVersions.CSS1;
+    }
 
-	@Override
-	public String getValue()
-	{
-		return name();
-	}
+    @Override
+    public String getValue() {
+        return name();
+    }
 
-	@Override
-	public VerticalAlignments getDefault()
-	{
-		return Unset;
-	}
-
+    @Override
+    public VerticalAlignments getDefault() {
+        return Unset;
+    }
 }

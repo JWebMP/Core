@@ -23,19 +23,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class FigureTest
-{
+public class FigureTest {
 
-    public FigureTest()
-    {
-    }
+    public FigureTest() {}
 
     @Test
-    public void testFigure()
-    {
+    public void testFigure() {
         Figure f = new Figure();
         System.out.println(f.toString(true));
         Assertions.assertEquals("" + "<figure></figure>", f.toString(true));
     }
-
 }

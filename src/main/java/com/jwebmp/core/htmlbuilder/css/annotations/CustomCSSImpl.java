@@ -28,55 +28,47 @@ import java.lang.annotation.Annotation;
  * @version 1.0
  * @since Nov 20, 2016
  */
-public class CustomCSSImpl
-		implements CustomCSS
-{
+public class CustomCSSImpl implements CustomCSS {
 
-	private NameValuePairCSSImpl[] value;
+    private NameValuePairCSSImpl[] value;
 
-	/**
-	 * Any custom CSS implementation
-	 */
-	public CustomCSSImpl()
-	{
-		//No Coniguration Needed
-	}
+    /**
+     * Any custom CSS implementation
+     */
+    public CustomCSSImpl() {
+        // No Coniguration Needed
+    }
 
-	@Override
-	public Class<? extends Annotation> annotationType()
-	{
-		return CustomCSS.class;
-	}
+    @Override
+    public Class<? extends Annotation> annotationType() {
+        return CustomCSS.class;
+    }
 
-	/**
-	 * use getValue
-	 *
-	 * @return
-	 */
-	@Override
-	public NameValuePairCSS[] value()
-	{
-		return new NameValuePairCSS[]{};
-	}
+    /**
+     * use getValue
+     *
+     * @return
+     */
+    @Override
+    public NameValuePairCSS[] value() {
+        return new NameValuePairCSS[] {};
+    }
 
-	/**
-	 * Returns the value pairs
-	 *
-	 * @return
-	 */
-	public NameValuePairCSSImpl[] getValue()
-	{
-		return value;
-	}
+    /**
+     * Returns the value pairs
+     *
+     * @return
+     */
+    public NameValuePairCSSImpl[] getValue() {
+        return value;
+    }
 
-	/**
-	 * Returns the value pairs
-	 *
-	 * @param value
-	 */
-	public void setValue(NameValuePairCSSImpl[] value)
-	{
-		this.value = value;
-	}
-
+    /**
+     * Returns the value pairs
+     *
+     * @param value
+     */
+    public void setValue(NameValuePairCSSImpl[] value) {
+        this.value = value;
+    }
 }

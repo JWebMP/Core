@@ -25,33 +25,27 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  *
  * @author GedMarc
  */
-public class InputNumberType<J extends InputNumberType<J>>
-		extends Input<InputButtonTypeAttributes, J>
-{
+public class InputNumberType<J extends InputNumberType<J>> extends Input<InputButtonTypeAttributes, J> {
 
+    /**
+     * Constructs a new instance of a button type
+     */
+    public InputNumberType() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new instance of a button type
-	 */
-	public InputNumberType()
-	{
-		this(null);
-	}
+    /**
+     * Constructs a new button with the given text
+     *
+     * @param text
+     */
+    public InputNumberType(String text) {
+        super(InputTypes.Number);
+        addAttribute(InputButtonTypeAttributes.Value, text);
+    }
 
-	/**
-	 * Constructs a new button with the given text
-	 *
-	 * @param text
-	 */
-	public InputNumberType(String text)
-	{
-		super(InputTypes.Number);
-		addAttribute(InputButtonTypeAttributes.Value, text);
-	}
-	
-	@Override
-	public @org.jspecify.annotations.NonNull J setMinimum(int minimum)
-	{
-		return super.setMinimum(minimum);
-	}
+    @Override
+    public @org.jspecify.annotations.NonNull J setMinimum(int minimum) {
+        return super.setMinimum(minimum);
+    }
 }

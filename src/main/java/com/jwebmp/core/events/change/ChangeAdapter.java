@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.change;
 
-
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
 import com.jwebmp.core.base.ajax.AjaxResponse;
@@ -38,35 +37,26 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class ChangeAdapter<J extends ChangeAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class ChangeAdapter<J extends ChangeAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
     /**
      * Performs on a change
      *
      * @param component The component that will react will a change occurs
      */
-    public ChangeAdapter(IComponentHierarchyBase<?, ?> component)
-    {
+    public ChangeAdapter(IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.change, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onChange(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             ChangeAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -81,21 +71,16 @@ public abstract class ChangeAdapter<J extends ChangeAdapter<J>>
     /**
      * Method onCall ...
      */
-    @SuppressWarnings({"unchecked",
-            "rawtypes"})
-    private void onCall()
-    {
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void onCall() {
         Set<IOnChangeService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                          .getLoader(IOnChangeService.class, ServiceLoader.load(IOnChangeService.class));
+                .getLoader(IOnChangeService.class, ServiceLoader.load(IOnChangeService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -104,13 +89,10 @@ public abstract class ChangeAdapter<J extends ChangeAdapter<J>>
     /**
      * Occurs when the event is called
      */
-    @SuppressWarnings({"unchecked",
-            "rawtypes"})
-    private void onCreate()
-    {
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void onCreate() {
         Set<IOnChangeService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                          .getLoader(IOnChangeService.class, ServiceLoader.load(IOnChangeService.class));
+                .getLoader(IOnChangeService.class, ServiceLoader.load(IOnChangeService.class));
         services.forEach(service -> service.onCreate(this));
     }
-
 }

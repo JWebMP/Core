@@ -51,15 +51,11 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since 2015/02/09
  */
 public class KeyboardInput<J extends KeyboardInput<J>>
-		extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements PhraseChildren
-{
-	/**
-	 * Constructs a new Keyboard Input
-	 */
-	public KeyboardInput()
-	{
-		super(ComponentTypes.KeyboardInput);
-	}
-	
+        extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J> implements PhraseChildren {
+    /**
+     * Constructs a new Keyboard Input
+     */
+    public KeyboardInput() {
+        super(ComponentTypes.KeyboardInput);
+    }
 }

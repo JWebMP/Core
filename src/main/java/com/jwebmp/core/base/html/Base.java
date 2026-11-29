@@ -59,23 +59,19 @@ import java.util.logging.Level;
  * @since 2013/11/12
  */
 @Log
-public class Base<J extends Base<J>>
-        extends Component<NoChildren, BaseAttributes, NoFeatures, NoEvents, J>
-        implements NoIDTag, NoClosingTag, HeadChildren, NoClosingBracket, NoClassAttribute
-{
+public class Base<J extends Base<J>> extends Component<NoChildren, BaseAttributes, NoFeatures, NoEvents, J>
+        implements NoIDTag, NoClosingTag, HeadChildren, NoClosingBracket, NoClassAttribute {
 
     /**
      * Serial Version for all Components and their compatibility
      */
-
 
     /**
      * Constructs a base instance with the given reference
      *
      * @param baseReference
      */
-    public Base(String baseReference)
-    {
+    public Base(String baseReference) {
         this();
         addAttribute(BaseAttributes.HRef, baseReference);
     }
@@ -83,8 +79,7 @@ public class Base<J extends Base<J>>
     /**
      * Constructs a new Base
      */
-    public Base()
-    {
+    public Base() {
         super(ComponentTypes.Base);
     }
 
@@ -96,23 +91,17 @@ public class Base<J extends Base<J>>
      * In XHTML the base tag must be properly closed.
      */
     @Override
-    protected void preConfigure()
-    {
+    protected void preConfigure() {
         super.preConfigure();
-        try
-        {
-            if (getPage().getBrowser()
-                         .getHtmlVersion()
-                         .name()
-                         .startsWith("X"))
-            {
+        try {
+            if (getPage().getBrowser().getHtmlVersion().name().startsWith("X")) {
                 setInlineClosingTag(true);
             }
-        }
-        catch (Exception e)
-        {
-            Base.log.log(Level.FINE, "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.", e);
+        } catch (Exception e) {
+            Base.log.log(
+                    Level.FINE,
+                    "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.",
+                    e);
         }
     }
-
 }

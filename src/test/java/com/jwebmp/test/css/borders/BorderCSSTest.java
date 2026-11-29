@@ -24,21 +24,17 @@ import java.util.LinkedHashSet;
 /**
  * @author GedMarc
  */
-public class BorderCSSTest
-{
+public class BorderCSSTest {
 
-    public BorderCSSTest()
-    {
-    }
+    public BorderCSSTest() {}
 
     @Test
-    public void testBorder()
-    {
+    public void testBorder() {
         BorderCSSObjectTest cssObject = new BorderCSSObjectTest();
         CSSComposer composer = new CSSComposer();
         composer.addComponent(cssObject, new LinkedHashSet<>());
         System.out.println("out from : " + composer.toString());
-        //   Assertions.assertEquals(composer.toString(), "#TestBorder {border:really deep colour;border-bottom-color:colourTop;border-left-style:double;}#text {border-bottom-color:antiquewhite;}");
+        //   Assertions.assertEquals(composer.toString(), "#TestBorder {border:really deep
+        // colour;border-bottom-color:colourTop;border-left-style:double;}#text {border-bottom-color:antiquewhite;}");
     }
-
 }

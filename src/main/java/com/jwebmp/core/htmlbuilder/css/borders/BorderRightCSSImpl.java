@@ -35,121 +35,106 @@ import com.guicedee.modules.services.jsonrepresentation.json.StaticStrings;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-public class BorderRightCSSImpl
-		extends CSSImplementationAdapter<BorderRightCSS, BorderRightCSSImpl>
-		implements CSSImplementationClass<BorderRightCSS, BorderRightCSSImpl>
-{
+public class BorderRightCSSImpl extends CSSImplementationAdapter<BorderRightCSS, BorderRightCSSImpl>
+        implements CSSImplementationClass<BorderRightCSS, BorderRightCSSImpl> {
 
+    @CSSDetail(cssName = "border-right-color", cssVersion = CSSVersions.CSS21)
+    private ColourCSSImpl borderRightColor;
 
-	@CSSDetail(cssName = "border-right-color",
-			cssVersion = CSSVersions.CSS21)
-	private ColourCSSImpl borderRightColor;
-	@CSSDetail(cssName = "border-right-color",
-			cssVersion = CSSVersions.CSS21)
-	private ColourNames borderRightColor$;
-	@CSSDetail(cssName = "border-right-style",
-			cssVersion = CSSVersions.CSS21)
-	private BorderStyles borderRightStyle;
-	@CSSDetail(cssName = "border-right-width",
-			cssVersion = CSSVersions.CSS21)
-	private MeasurementCSSImpl borderRightWidth;
+    @CSSDetail(cssName = "border-right-color", cssVersion = CSSVersions.CSS21)
+    private ColourNames borderRightColor$;
 
-	public BorderRightCSSImpl()
-	{
-		//Nothing Needed
-	}
+    @CSSDetail(cssName = "border-right-style", cssVersion = CSSVersions.CSS21)
+    private BorderStyles borderRightStyle;
 
-	@Override
-	public String toString()
-	{
-		String out = "";
-		out += borderRightWidth + StaticStrings.STRING_SPACE;
-		out += borderRightStyle + StaticStrings.STRING_SPACE;
-		out += borderRightColor + StaticStrings.STRING_SPACE;
-		out += borderRightColor$ + StaticStrings.STRING_SPACE;
-		out = out.replaceAll("null", "");
-		out = out.trim();
-		return out;
-	}
+    @CSSDetail(cssName = "border-right-width", cssVersion = CSSVersions.CSS21)
+    private MeasurementCSSImpl borderRightWidth;
 
-	/**
-	 * Gets the colour of the right border
-	 *
-	 * @return
-	 */
-	public ColourCSSImpl getBorderRightColor()
-	{
-		return borderRightColor;
-	}
+    public BorderRightCSSImpl() {
+        // Nothing Needed
+    }
 
-	/**
-	 * Sets the border colour
-	 *
-	 * @param borderRightColor
-	 */
-	public void setBorderRightColor(ColourCSSImpl borderRightColor)
-	{
-		this.borderRightColor = borderRightColor;
-	}
+    @Override
+    public String toString() {
+        String out = "";
+        out += borderRightWidth + StaticStrings.STRING_SPACE;
+        out += borderRightStyle + StaticStrings.STRING_SPACE;
+        out += borderRightColor + StaticStrings.STRING_SPACE;
+        out += borderRightColor$ + StaticStrings.STRING_SPACE;
+        out = out.replaceAll("null", "");
+        out = out.trim();
+        return out;
+    }
 
-	/**
-	 * Sets the colour of the right border
-	 *
-	 * @return
-	 */
-	public ColourNames getBorderRightColor$()
-	{
-		return borderRightColor$;
-	}
+    /**
+     * Gets the colour of the right border
+     *
+     * @return
+     */
+    public ColourCSSImpl getBorderRightColor() {
+        return borderRightColor;
+    }
 
-	/**
-	 * Sets the border colour
-	 *
-	 * @param borderRightColor$
-	 */
-	public void setBorderRightColor$(ColourNames borderRightColor$)
-	{
-		this.borderRightColor$ = borderRightColor$;
-	}
+    /**
+     * Sets the border colour
+     *
+     * @param borderRightColor
+     */
+    public void setBorderRightColor(ColourCSSImpl borderRightColor) {
+        this.borderRightColor = borderRightColor;
+    }
 
-	/**
-	 * Gets the style of the right border
-	 *
-	 * @return
-	 */
-	public BorderStyles getBorderRightStyle()
-	{
-		return borderRightStyle;
-	}
+    /**
+     * Sets the colour of the right border
+     *
+     * @return
+     */
+    public ColourNames getBorderRightColor$() {
+        return borderRightColor$;
+    }
 
-	/**
-	 * Sets the border style
-	 *
-	 * @param borderRightStyle
-	 */
-	public void setBorderRightStyle(BorderStyles borderRightStyle)
-	{
-		this.borderRightStyle = borderRightStyle;
-	}
+    /**
+     * Sets the border colour
+     *
+     * @param borderRightColor$
+     */
+    public void setBorderRightColor$(ColourNames borderRightColor$) {
+        this.borderRightColor$ = borderRightColor$;
+    }
 
-	/**
-	 * Gets the width of the right border
-	 *
-	 * @return
-	 */
-	public MeasurementCSSImpl getBorderRightWidth()
-	{
-		return borderRightWidth;
-	}
+    /**
+     * Gets the style of the right border
+     *
+     * @return
+     */
+    public BorderStyles getBorderRightStyle() {
+        return borderRightStyle;
+    }
 
-	/**
-	 * Sets the border width
-	 *
-	 * @param borderRightWidth
-	 */
-	public void setBorderRightWidth(MeasurementCSSImpl borderRightWidth)
-	{
-		this.borderRightWidth = borderRightWidth;
-	}
+    /**
+     * Sets the border style
+     *
+     * @param borderRightStyle
+     */
+    public void setBorderRightStyle(BorderStyles borderRightStyle) {
+        this.borderRightStyle = borderRightStyle;
+    }
 
+    /**
+     * Gets the width of the right border
+     *
+     * @return
+     */
+    public MeasurementCSSImpl getBorderRightWidth() {
+        return borderRightWidth;
+    }
+
+    /**
+     * Sets the border width
+     *
+     * @param borderRightWidth
+     */
+    public void setBorderRightWidth(MeasurementCSSImpl borderRightWidth) {
+        this.borderRightWidth = borderRightWidth;
+    }
 }

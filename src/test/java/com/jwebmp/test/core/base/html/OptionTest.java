@@ -22,18 +22,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class OptionTest
-{
+public class OptionTest {
 
-    public OptionTest()
-    {
-    }
+    public OptionTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Option o = new Option("oo");
         System.out.println(o.toString(true));
     }
-
 }

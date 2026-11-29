@@ -28,39 +28,31 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class ComponentTest
-		extends BaseTestClass
-{
+public class ComponentTest extends BaseTestClass {
 
-	public ComponentTest()
-	{
-	}
+    public ComponentTest() {}
 
-	@Test
-	public void test()
-	{
-		Component head = new Component(ComponentTypes.Head);
-		head.add(new Meta("name"));
-		head.add(new Meta(Meta.MetadataFields.Author, "Author Me"));
-		ComponentHierarchyBase body = new ComponentHierarchyBase(ComponentTypes.Body);
-		System.out.println(head.toString());
-		System.out.println(head.toString(true));
-		System.out.println(body.toString(true));
-	}
+    @Test
+    public void test() {
+        Component head = new Component(ComponentTypes.Head);
+        head.add(new Meta("name"));
+        head.add(new Meta(Meta.MetadataFields.Author, "Author Me"));
+        ComponentHierarchyBase body = new ComponentHierarchyBase(ComponentTypes.Body);
+        System.out.println(head.toString());
+        System.out.println(head.toString(true));
+        System.out.println(body.toString(true));
+    }
 
-	/**
-	 * Test of add method, of class Component.
-	 */
-	@Test
-	public void testAdd()
-	{
-		Page<?> p = new Page();
-		Body b = p.getBody();
-		Paragraph pa = new Paragraph("String adds a paragraph");
-		b.add(pa);
-		pa.setID("paragraph");
-		System.out.println(p.toString(true));
-
-	}
-
+    /**
+     * Test of add method, of class Component.
+     */
+    @Test
+    public void testAdd() {
+        Page<?> p = new Page();
+        Body b = p.getBody();
+        Paragraph pa = new Paragraph("String adds a paragraph");
+        b.add(pa);
+        pa.setID("paragraph");
+        System.out.println(p.toString(true));
+    }
 }

@@ -55,16 +55,13 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class RubyTranslate<J extends RubyTranslate<J>>
-		extends Component<IComponentHierarchyBase<?,?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements RubyChildren
-{
+        extends Component<IComponentHierarchyBase<?, ?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements RubyChildren {
 
-
-	/**
-	 * Constructs a new instance of ruby translate
-	 */
-	public RubyTranslate()
-	{
-		super(ComponentTypes.RubyTranslate);
-	}
+    /**
+     * Constructs a new instance of ruby translate
+     */
+    public RubyTranslate() {
+        super(ComponentTypes.RubyTranslate);
+    }
 }

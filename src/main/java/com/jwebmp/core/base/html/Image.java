@@ -57,15 +57,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @param <J>
  * @author GedMarc
  */
-public class Image<J extends Image<J>>
-        extends Component<NoChildren, ImageAttributes, GlobalFeatures, GlobalEvents, J>
-        implements ImageMapChildren, FigureChildren, GlobalChildren, ListItemChildren
-{
+public class Image<J extends Image<J>> extends Component<NoChildren, ImageAttributes, GlobalFeatures, GlobalEvents, J>
+        implements ImageMapChildren, FigureChildren, GlobalChildren, ListItemChildren {
     /**
      * Construct a new Image
      */
-    public Image()
-    {
+    public Image() {
         this(null);
     }
 
@@ -74,51 +71,39 @@ public class Image<J extends Image<J>>
      *
      * @param image
      */
-    public Image(String image)
-    {
+    public Image(String image) {
         super(ComponentTypes.Image);
         setInlineClosingTag(true);
         addAttribute(ImageAttributes.Src, image);
     }
 
     @SuppressWarnings("unchecked")
-    public J bind(String binding)
-    {
-        if (Strings.isNullOrEmpty(binding))
-        {
+    public J bind(String binding) {
+        if (Strings.isNullOrEmpty(binding)) {
             removeAttribute("ng-src");
-        } else
-            addAttribute("ng-src", "{{" + binding + "}}");
+        } else addAttribute("ng-src", "{{" + binding + "}}");
         return (J) this;
     }
-    
+
     @SuppressWarnings("unchecked")
-    public J bindAlt(String binding)
-    {
-        if (Strings.isNullOrEmpty(binding))
-        {
+    public J bindAlt(String binding) {
+        if (Strings.isNullOrEmpty(binding)) {
             removeAttribute("alt");
-        } else
-            addAttribute("alt", "{{" + binding + "}}");
+        } else addAttribute("alt", "{{" + binding + "}}");
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return 7;
     }
-    
+
     @Override
-    public boolean equals(Object obj)
-    {
-        if (!(obj instanceof Image))
-        {
+    public boolean equals(Object obj) {
+        if (!(obj instanceof Image)) {
             return false;
         }
 
-        return getAttribute(ImageAttributes.Src).equals(((Image<?>) obj)
-                .getAttribute(ImageAttributes.Src));
+        return getAttribute(ImageAttributes.Src).equals(((Image<?>) obj).getAttribute(ImageAttributes.Src));
     }
-
 }

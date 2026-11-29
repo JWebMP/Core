@@ -43,9 +43,7 @@ import java.util.Set;
  * @since 23 Apr 2016
  */
 public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentFeatureBase<F, J>>
-        extends ComponentDependencyBase<J>
-        implements IComponentFeatureBase<F, J>, Comparator<J>, Comparable<J>
-{
+        extends ComponentDependencyBase<J> implements IComponentFeatureBase<F, J>, Comparator<J>, Comparable<J> {
     /**
      * A linked component if required
      */
@@ -96,8 +94,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      *
      * @param name The name of this component/feature
      */
-    public ComponentFeatureBase(@NotNull String name)
-    {
+    public ComponentFeatureBase(@NotNull String name) {
         super(ComponentTypes.Feature);
         this.name = name;
         variables = new LinkedHashSet<>();
@@ -108,8 +105,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      *
      * @param componentType The given component type of this component
      */
-    public ComponentFeatureBase(ComponentTypes componentType)
-    {
+    public ComponentFeatureBase(ComponentTypes componentType) {
         super(componentType);
     }
 
@@ -120,8 +116,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @SuppressWarnings({"unused"})
     @NotNull
-    public IComponentFeatureBase<?, ?> asFeatureBase()
-    {
+    public IComponentFeatureBase<?, ?> asFeatureBase() {
         return this;
     }
 
@@ -133,17 +128,14 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @Override
     @NotNull
-    public Set<CSSReference> getCssReferencesAll()
-    {
+    public Set<CSSReference> getCssReferencesAll() {
         Set<CSSReference> allCss = super.getCssReferencesAll();
-        getFeatures().forEach(feature ->
-                              {
-                                  ComponentFeatureBase<?, ?> cfb = (ComponentFeatureBase<?, ?>) feature;
-                                  for (Object css : cfb.getCssReferencesAll())
-                                  {
-                                      allCss.add((CSSReference) css);
-                                  }
-                              });
+        getFeatures().forEach(feature -> {
+            ComponentFeatureBase<?, ?> cfb = (ComponentFeatureBase<?, ?>) feature;
+            for (Object css : cfb.getCssReferencesAll()) {
+                allCss.add((CSSReference) css);
+            }
+        });
         return allCss;
     }
 
@@ -155,17 +147,14 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @Override
     @NotNull
-    public Set<JavascriptReference> getJavascriptReferencesAll()
-    {
+    public Set<JavascriptReference> getJavascriptReferencesAll() {
         Set<JavascriptReference> allJs = super.getJavascriptReferencesAll();
-        getFeatures().forEach(feature ->
-                              {
-                                  ComponentFeatureBase<?, ?> cfb = (ComponentFeatureBase<?, ?>) feature;
-                                  for (Object js : cfb.getJavascriptReferencesAll())
-                                  {
-                                      allJs.add((JavascriptReference) js);
-                                  }
-                              });
+        getFeatures().forEach(feature -> {
+            ComponentFeatureBase<?, ?> cfb = (ComponentFeatureBase<?, ?>) feature;
+            for (Object js : cfb.getJavascriptReferencesAll()) {
+                allJs.add((JavascriptReference) js);
+            }
+        });
         return allJs;
     }
 
@@ -173,8 +162,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @see ComponentDependencyBase#hashCode()
      */
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
@@ -185,8 +173,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @return boolean
      */
     @Override
-    public boolean equals(Object obj)
-    {
+    public boolean equals(Object obj) {
         return super.equals(obj);
     }
 
@@ -194,20 +181,16 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * Destroys this class cleanly
      */
     @Override
-    public void destroy()
-    {
-        if (features != null)
-        {
+    public void destroy() {
+        if (features != null) {
             features.clear();
             features = null;
         }
-        if (queries != null)
-        {
+        if (queries != null) {
             queries.clear();
             queries = null;
         }
-        if (variables != null)
-        {
+        if (variables != null) {
             variables.clear();
             variables = null;
         }
@@ -224,10 +207,8 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J addFeature(@NotNull IComponentFeatureBase<?, ?> feature)
-    {
-        if (feature.getComponent() == null && this instanceof ComponentHierarchyBase)
-        {
+    public J addFeature(@NotNull IComponentFeatureBase<?, ?> feature) {
+        if (feature.getComponent() == null && this instanceof ComponentHierarchyBase) {
             ComponentHierarchyBase chb = (ComponentHierarchyBase) this;
             feature.setComponent(chb);
         }
@@ -245,8 +226,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addVariable(@NotNull String variable)
-    {
+    public J addVariable(@NotNull String variable) {
         getVariables().add(variable);
         return (J) this;
     }
@@ -258,8 +238,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @Override
     @NotNull
-    public String getName()
-    {
+    public String getName() {
         return name == null ? getClassCanonicalName() : name;
     }
 
@@ -270,8 +249,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @see com.jwebmp.core.base.interfaces.IComponentFeatureBase#getOptions()
      */
     @Override
-    public JavaScriptPart<?> getOptions()
-    {
+    public JavaScriptPart<?> getOptions() {
         return null;
     }
 
@@ -283,8 +261,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @Override
     @NotNull
-    public RequirementsPriority getPriority()
-    {
+    public RequirementsPriority getPriority() {
         return priority;
     }
 
@@ -296,8 +273,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @Override
     @NotNull
-    public Set<StringBuilder> getQueriesAll()
-    {
+    public Set<StringBuilder> getQueriesAll() {
         return getQueries();
     }
 
@@ -309,8 +285,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @Override
     @NotNull
-    public Integer getSortOrder()
-    {
+    public Integer getSortOrder() {
         return sortOrder;
     }
 
@@ -322,8 +297,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @NotNull
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setSortOrder(int sortOrder)
-    {
+    public @org.jspecify.annotations.NonNull J setSortOrder(int sortOrder) {
         this.sortOrder = sortOrder;
         return (J) this;
     }
@@ -336,10 +310,8 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @Override
     @NotNull
-    public Set<String> getVariables()
-    {
-        if (variables == null)
-        {
+    public Set<String> getVariables() {
+        if (variables == null) {
             variables = new LinkedHashSet<>();
         }
         return variables;
@@ -351,8 +323,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @return If this feature has executed the assignFunctionToComponents method
      */
     @Override
-    public boolean isRenderAfterLoad()
-    {
+    public boolean isRenderAfterLoad() {
         return renderAfterLoad;
     }
 
@@ -367,8 +338,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J removeFeature(F feature)
-    {
+    public J removeFeature(F feature) {
         getFeatures().remove(feature);
         return (J) this;
     }
@@ -382,8 +352,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J removeVariable(@NotNull String variable)
-    {
+    public J removeVariable(@NotNull String variable) {
         getVariables().remove(variable);
         return (J) this;
     }
@@ -396,31 +365,24 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @Override
     @NotNull
-    public StringBuilder renderJavascript()
-    {
+    public StringBuilder renderJavascript() {
         checkAssignedFunctions();
         StringBuilder sb = new StringBuilder();
         Set<String> allQueries = new LinkedHashSet<>();
-        getQueriesAll().forEach(query ->
-                                {
-                                    if (query != null)
-                                    {
-                                        String queryS = query.toString();
-                                        if (!queryS.isEmpty())
-                                        {
-                                            allQueries.add(query.toString());
-                                        }
-                                    }
-                                });
-        allQueries.forEach(query ->
-                           {
-                               if (!query.trim()
-                                         .equals(StaticStrings.STRING_NEWLINE_TEXT) && !sb.toString()
-                                                                                          .contains(query))
-                               {
-                                   sb.append(query);
-                               }
-                           });
+        getQueriesAll().forEach(query -> {
+            if (query != null) {
+                String queryS = query.toString();
+                if (!queryS.isEmpty()) {
+                    allQueries.add(query.toString());
+                }
+            }
+        });
+        allQueries.forEach(query -> {
+            if (!query.trim().equals(StaticStrings.STRING_NEWLINE_TEXT)
+                    && !sb.toString().contains(query)) {
+                sb.append(query);
+            }
+        });
         return sb;
     }
 
@@ -430,8 +392,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @return True if a script is located inside the feature
      */
     @Override
-    public boolean scriptAvailable()
-    {
+    public boolean scriptAvailable() {
         return !getQueries().isEmpty();
     }
 
@@ -443,10 +404,8 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @NotNull
     @Override
-    public Set<F> getFeatures()
-    {
-        if (features == null)
-        {
+    public Set<F> getFeatures() {
+        if (features == null) {
             features = new LinkedHashSet<>();
         }
         return features;
@@ -456,21 +415,15 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * Checks if this feature has been configured and rendered with all the features
      */
     @Override
-    public void checkAssignedFunctions()
-    {
-        if (!isRenderAfterLoad())
-        {
-            if (!getFeatures().isEmpty())
-            {
-                getFeatures().forEach(t -> t.asFeatureBase()
-                                            .checkAssignedFunctions());
+    public void checkAssignedFunctions() {
+        if (!isRenderAfterLoad()) {
+            if (!getFeatures().isEmpty()) {
+                getFeatures().forEach(t -> t.asFeatureBase().checkAssignedFunctions());
             }
-            if (!isInitialized())
-            {
+            if (!isInitialized()) {
                 init();
             }
-            if (!isConfigured())
-            {
+            if (!isConfigured()) {
                 preConfigure();
             }
 
@@ -482,9 +435,8 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
     /**
      * Use Add Query to add a query to the container
      */
-    protected void assignFunctionsToComponent()
-    {
-        //Nothing needed to be here
+    protected void assignFunctionsToComponent() {
+        // Nothing needed to be here
     }
 
     /**
@@ -495,10 +447,8 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
     @JsonProperty("queries")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     @NotNull
-    public Set<StringBuilder> getQueries()
-    {
-        if (queries == null)
-        {
+    public Set<StringBuilder> getQueries() {
+        if (queries == null) {
             queries = new LinkedHashSet<>();
         }
         return queries;
@@ -511,10 +461,8 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @return Always this class
      */
     @NotNull
-    @SuppressWarnings({"unchecked",
-            "UnusedReturnValue"})
-    public @org.jspecify.annotations.NonNull J setRenderAfterLoad(boolean renderAfterLoad)
-    {
+    @SuppressWarnings({"unchecked", "UnusedReturnValue"})
+    public @org.jspecify.annotations.NonNull J setRenderAfterLoad(boolean renderAfterLoad) {
         this.renderAfterLoad = renderAfterLoad;
         return (J) this;
     }
@@ -527,8 +475,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @NotNull
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setPriority(@NotNull RequirementsPriority priority)
-    {
+    public @org.jspecify.annotations.NonNull J setPriority(@NotNull RequirementsPriority priority) {
         this.priority = priority;
         return (J) this;
     }
@@ -541,8 +488,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @NotNull
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setName(@NotNull String name)
-    {
+    public @org.jspecify.annotations.NonNull J setName(@NotNull String name) {
         this.name = name;
         return (J) this;
     }
@@ -555,14 +501,11 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @return int
      */
     @Override
-    public int compare(ComponentFeatureBase o1, ComponentFeatureBase o2)
-    {
-        if (o2 == null)
-        {
+    public int compare(ComponentFeatureBase o1, ComponentFeatureBase o2) {
+        if (o2 == null) {
             return -1;
         }
-        return o1.getSortOrder()
-                 .compareTo(o2.getSortOrder());
+        return o1.getSortOrder().compareTo(o2.getSortOrder());
     }
 
     /**
@@ -574,10 +517,8 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @NotNull
     @Override
-    public @org.jspecify.annotations.NonNull J setTiny(boolean tiny)
-    {
-        for (F f : getFeatures())
-        {
+    public @org.jspecify.annotations.NonNull J setTiny(boolean tiny) {
+        for (F f : getFeatures()) {
             ComponentFeatureBase<?, ?> next = (ComponentFeatureBase<?, ?>) f;
             next.setTiny(tiny);
         }
@@ -591,8 +532,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @see ComponentBase#toString()
      */
     @Override
-    public String toString()
-    {
+    public String toString() {
         checkAssignedFunctions();
         return super.toString();
     }
@@ -605,11 +545,8 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addQuery(@NotNull StringBuilder query)
-    {
-        if (!query.toString()
-                  .endsWith(getNewLine()))
-        {
+    public J addQuery(@NotNull StringBuilder query) {
+        if (!query.toString().endsWith(getNewLine())) {
             query.append(getNewLine());
         }
         getQueries().add(query);
@@ -621,8 +558,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      *
      * @return if the elements must be rendered elsewhere
      */
-    public boolean isJavascriptRenderedElsewhere()
-    {
+    public boolean isJavascriptRenderedElsewhere() {
         return javascriptRenderedElsewhere;
     }
 
@@ -633,10 +569,8 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @return this class
      */
     @NotNull
-    @SuppressWarnings({"unused",
-            "unchecked"})
-    public @org.jspecify.annotations.NonNull J setJavascriptRenderedElsewhere(boolean javascriptRenderedElsewhere)
-    {
+    @SuppressWarnings({"unused", "unchecked"})
+    public @org.jspecify.annotations.NonNull J setJavascriptRenderedElsewhere(boolean javascriptRenderedElsewhere) {
         this.javascriptRenderedElsewhere = javascriptRenderedElsewhere;
         return (J) this;
     }
@@ -648,17 +582,13 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @return int
      */
     @Override
-    public int compareTo(@NotNull J o)
-    {
+    public int compareTo(@NotNull J o) {
         int comp = getSortOrder().compareTo(o.getSortOrder());
-        if (comp == 0)
-        {
-            if (getName() != null)
-            {
+        if (comp == 0) {
+            if (getName() != null) {
                 comp = getName().compareTo(o.getName());
             }
-            if (comp == 0)
-            {
+            if (comp == 0) {
                 return getID().compareTo(o.getID());
             }
             return comp;
@@ -672,8 +602,7 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @return the assigned component
      */
     @Override
-    public IComponentHierarchyBase<?, ?> getComponent()
-    {
+    public IComponentHierarchyBase<?, ?> getComponent() {
         return component;
     }
 
@@ -684,14 +613,10 @@ public class ComponentFeatureBase<F extends GlobalFeatures, J extends ComponentF
      * @return Always this
      */
     @NotNull
-    @SuppressWarnings({"unused",
-            "unchecked"})
+    @SuppressWarnings({"unused", "unchecked"})
     @Override
-    public @org.jspecify.annotations.NonNull J setComponent(IComponentHierarchyBase<?, ?> component)
-    {
+    public @org.jspecify.annotations.NonNull J setComponent(IComponentHierarchyBase<?, ?> component) {
         this.component = component;
         return (J) this;
     }
-
-
 }

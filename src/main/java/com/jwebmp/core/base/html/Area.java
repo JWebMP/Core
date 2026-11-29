@@ -51,11 +51,9 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since 2013/11/22
  */
 public class Area<J extends Area<J>>
-		extends ComponentHierarchyBase<AreaChildren, AreaAttributes, GlobalFeatures, GlobalEvents, J>
-		implements MapChildren
-{
-	public Area()
-	{
-		super(ComponentTypes.Area);
-	}
+        extends ComponentHierarchyBase<AreaChildren, AreaAttributes, GlobalFeatures, GlobalEvents, J>
+        implements MapChildren {
+    public Area() {
+        super(ComponentTypes.Area);
+    }
 }

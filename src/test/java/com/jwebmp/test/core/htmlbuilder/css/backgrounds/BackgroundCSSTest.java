@@ -28,23 +28,19 @@ import java.util.Map;
 /**
  * @author GedMarc
  */
-public class BackgroundCSSTest
-{
+public class BackgroundCSSTest {
 
-	public BackgroundCSSTest()
-	{
+    public BackgroundCSSTest() {}
 
-	}
-
-	@Test
-	public void testBackgroundOutput()
-	{
-		BackgroundCSSObjectTest cssObject = new BackgroundCSSObjectTest();
-		CSSPropertiesFactory factory = new CSSPropertiesFactory();
-		Map<String, Object> strings = factory.getCSS(cssObject);
-		CSSBlock newBlock = factory.getCSSBlock("NewBlock", CSSTypes.None, strings, CSSBlockIdentifier.Class);
-		System.out.println("out : " + newBlock.toString());
-		Assertions.assertEquals(newBlock.toString(), ".NewBlock{background-attachment:inherit;background-color:colour1;background-image:url(url 1) url(url 2) ;}");
-	}
-
+    @Test
+    public void testBackgroundOutput() {
+        BackgroundCSSObjectTest cssObject = new BackgroundCSSObjectTest();
+        CSSPropertiesFactory factory = new CSSPropertiesFactory();
+        Map<String, Object> strings = factory.getCSS(cssObject);
+        CSSBlock newBlock = factory.getCSSBlock("NewBlock", CSSTypes.None, strings, CSSBlockIdentifier.Class);
+        System.out.println("out : " + newBlock.toString());
+        Assertions.assertEquals(
+                newBlock.toString(),
+                ".NewBlock{background-attachment:inherit;background-color:colour1;background-image:url(url 1) url(url 2) ;}");
+    }
 }

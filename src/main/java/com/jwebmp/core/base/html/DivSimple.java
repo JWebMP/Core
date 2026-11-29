@@ -30,34 +30,30 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * 		This type
  */
 public class DivSimple<J extends DivSimple<J>>
-		extends Div<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-{
-	/**
-	 * Constructs a new simple div
-	 */
-	public DivSimple()
-	{
-		//Quick consutructor
-	}
+        extends Div<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J> {
+    /**
+     * Constructs a new simple div
+     */
+    public DivSimple() {
+        // Quick consutructor
+    }
 
-	/**
-	 * Constructs a new simple div
-	 *
-	 * @param myComponent
-	 */
-	public DivSimple(ComponentTypes myComponent)
-	{
-		super(myComponent);
-	}
+    /**
+     * Constructs a new simple div
+     *
+     * @param myComponent
+     */
+    public DivSimple(ComponentTypes myComponent) {
+        super(myComponent);
+    }
 
-	/**
-	 * Constructs a new simple div with the given text
-	 *
-	 * @param text
-	 * 		Raw text to apply
-	 */
-	public DivSimple(String text)
-	{
-		super(text);
-	}
+    /**
+     * Constructs a new simple div with the given text
+     *
+     * @param text
+     * 		Raw text to apply
+     */
+    public DivSimple(String text) {
+        super(text);
+    }
 }

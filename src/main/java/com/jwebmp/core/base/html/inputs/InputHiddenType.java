@@ -25,16 +25,12 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  *
  * @author GedMarc
  */
-public class InputHiddenType<J extends InputHiddenType<J>>
-		extends Input<InputHiddenTypeAttributes, J>
-{
+public class InputHiddenType<J extends InputHiddenType<J>> extends Input<InputHiddenTypeAttributes, J> {
 
-
-	/**
-	 * Constructs a new button with the given text
-	 */
-	public InputHiddenType()
-	{
-		super(InputTypes.Hidden);
-	}
+    /**
+     * Constructs a new button with the given text
+     */
+    public InputHiddenType() {
+        super(InputTypes.Hidden);
+    }
 }

@@ -41,82 +41,73 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @param <J>
  * @author GedMarc
  */
-public class Option<J extends Option<J>>
-		extends Component<GlobalChildren, OptionAttributes, NoFeatures, NoEvents, J>
-		implements DataListChildren, SelectChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText,
-		           DisplayObjectType
-{
-	/**
-	 * Constructs a new Option tag
-	 * <p>
-	 */
-	public Option()
-	{
-		this(null);
-	}
-	
-	/**
-	 * Constructs a new Option tag
-	 * <p>
-	 *
-	 * @param optionValue
-	 */
-	public Option(String optionValue)
-	{
-		super(ComponentTypes.Option);
-		setInlineClosingTag(false);
-		addAttribute(OptionAttributes.Value, optionValue);
-		addAttribute(OptionAttributes.Label, optionValue);
-		setText(optionValue);
-	}
-	
-	/**
-	 * Returns the label
-	 * <p>
-	 *
-	 * @return
-	 */
-	public String getLabel()
-	{
-		return getAttribute(OptionAttributes.Label);
-	}
-	
-	/**
-	 * Sets the label of this option tag
-	 * <p>
-	 *
-	 * @param label
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	public @org.jspecify.annotations.NonNull J setLabel(String label)
-	{
-		addAttribute(OptionAttributes.Label, label);
-		return (J) this;
-	}
-	
-	/**
-	 * Returns the label
-	 * <p>
-	 *
-	 * @return
-	 */
-	public String getValue()
-	{
-		return getAttribute(OptionAttributes.Value);
-	}
-	
-	/**
-	 * Sets the value of this option
-	 * <p>
-	 *
-	 * @param value
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	public @org.jspecify.annotations.NonNull J setValue(String value)
-	{
-		addAttribute(OptionAttributes.Value, value);
-		return (J) this;
-	}
+public class Option<J extends Option<J>> extends Component<GlobalChildren, OptionAttributes, NoFeatures, NoEvents, J>
+        implements DataListChildren, SelectChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText, DisplayObjectType {
+    /**
+     * Constructs a new Option tag
+     * <p>
+     */
+    public Option() {
+        this(null);
+    }
+
+    /**
+     * Constructs a new Option tag
+     * <p>
+     *
+     * @param optionValue
+     */
+    public Option(String optionValue) {
+        super(ComponentTypes.Option);
+        setInlineClosingTag(false);
+        addAttribute(OptionAttributes.Value, optionValue);
+        addAttribute(OptionAttributes.Label, optionValue);
+        setText(optionValue);
+    }
+
+    /**
+     * Returns the label
+     * <p>
+     *
+     * @return
+     */
+    public String getLabel() {
+        return getAttribute(OptionAttributes.Label);
+    }
+
+    /**
+     * Sets the label of this option tag
+     * <p>
+     *
+     * @param label
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    public @org.jspecify.annotations.NonNull J setLabel(String label) {
+        addAttribute(OptionAttributes.Label, label);
+        return (J) this;
+    }
+
+    /**
+     * Returns the label
+     * <p>
+     *
+     * @return
+     */
+    public String getValue() {
+        return getAttribute(OptionAttributes.Value);
+    }
+
+    /**
+     * Sets the value of this option
+     * <p>
+     *
+     * @param value
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    public @org.jspecify.annotations.NonNull J setValue(String value) {
+        addAttribute(OptionAttributes.Value, value);
+        return (J) this;
+    }
 }

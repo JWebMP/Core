@@ -7,16 +7,11 @@ import tools.jackson.databind.ValueDeserializer;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.htmlbuilder.javascript.events.interfaces.IEvent;
 
-
-public class JacksonEventDeserializer extends ValueDeserializer<IEvent<?, ?>>
-{
+public class JacksonEventDeserializer extends ValueDeserializer<IEvent<?, ?>> {
     @Override
-    public IEvent<?, ?> deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException
-    {
+    public IEvent<?, ?> deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
         String valueAsString = p.getValueAsString();
-        Event o = (Event) new Event("")
-        {
-        }.fromJson(valueAsString);
+        Event o = (Event) new Event("") {}.fromJson(valueAsString);
 
         return o;
     }

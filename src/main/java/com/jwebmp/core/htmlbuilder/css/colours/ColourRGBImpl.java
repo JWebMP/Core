@@ -3,64 +3,53 @@ package com.jwebmp.core.htmlbuilder.css.colours;
 import jakarta.validation.constraints.Max;
 import java.lang.annotation.Annotation;
 
-public class ColourRGBImpl
-		implements ColourRGB
-{
-	@Max(value = 255,
-			message = "Max 255 for red value in colour")
-	private int red;
-	@Max(value = 255,
-			message = "Max 255 for green value in colour")
-	private int green;
-	@Max(value = 255,
-			message = "Max 255 for blue value in colour")
-	private int blue;
+public class ColourRGBImpl implements ColourRGB {
+    @Max(value = 255, message = "Max 255 for red value in colour")
+    private int red;
 
-	@Override
-	public int Red()
-	{
-		return red;
-	}
+    @Max(value = 255, message = "Max 255 for green value in colour")
+    private int green;
 
-	@Override
-	public int Green()
-	{
-		return green;
-	}
+    @Max(value = 255, message = "Max 255 for blue value in colour")
+    private int blue;
 
-	@Override
-	public int Blue()
-	{
-		return blue;
-	}
+    @Override
+    public int Red() {
+        return red;
+    }
 
-	public ColourRGBImpl setRed(int red)
-	{
-		this.red = red;
-		return this;
-	}
+    @Override
+    public int Green() {
+        return green;
+    }
 
-	public ColourRGBImpl setGreen(int green)
-	{
-		this.green = green;
-		return this;
-	}
+    @Override
+    public int Blue() {
+        return blue;
+    }
 
-	public ColourRGBImpl setBlue(int blue)
-	{
-		this.blue = blue;
-		return this;
-	}
+    public ColourRGBImpl setRed(int red) {
+        this.red = red;
+        return this;
+    }
 
-	@Override
-	public String toString()
-	{
-		return "rgb(" + red + "," + green + "," + blue + ")";
-	}
+    public ColourRGBImpl setGreen(int green) {
+        this.green = green;
+        return this;
+    }
 
-	@Override
-	public Class<? extends Annotation> annotationType()
-	{
-		return ColourRGB.class;
-	}
+    public ColourRGBImpl setBlue(int blue) {
+        this.blue = blue;
+        return this;
+    }
+
+    @Override
+    public String toString() {
+        return "rgb(" + red + "," + green + "," + blue + ")";
+    }
+
+    @Override
+    public Class<? extends Annotation> annotationType() {
+        return ColourRGB.class;
+    }
 }

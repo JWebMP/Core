@@ -23,20 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class TableCaptionTest
-{
+public class TableCaptionTest {
 
-    public TableCaptionTest()
-    {
-    }
+    public TableCaptionTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         TableCaption tc = new TableCaption("caption");
         tc.setID("id");
         System.out.println(tc.toString(true));
         Assertions.assertEquals("" + "<caption id=\"id\">caption</caption>", tc.toString(true));
     }
-
 }

@@ -27,67 +27,74 @@ import java.lang.annotation.*;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface Padding
-{
+public @interface Padding {
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MeasurementCSS PaddingRight() default @MeasurementCSS;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MeasurementCSS PaddingRight() default @MeasurementCSS;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	PaddingSetting PaddingRight$() default PaddingSetting.Unset;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    PaddingSetting PaddingRight$() default PaddingSetting.Unset;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MeasurementCSS PaddingLeft() default @MeasurementCSS;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MeasurementCSS PaddingLeft() default @MeasurementCSS;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	PaddingSetting PaddingLeft$() default PaddingSetting.Unset;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    PaddingSetting PaddingLeft$() default PaddingSetting.Unset;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MeasurementCSS PaddingTop() default @MeasurementCSS;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MeasurementCSS PaddingTop() default @MeasurementCSS;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	PaddingSetting PaddingTop$() default PaddingSetting.Unset;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    PaddingSetting PaddingTop$() default PaddingSetting.Unset;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MeasurementCSS PaddingBottom() default @MeasurementCSS;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MeasurementCSS PaddingBottom() default @MeasurementCSS;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	PaddingSetting PaddingBottom$() default PaddingSetting.Unset;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    PaddingSetting PaddingBottom$() default PaddingSetting.Unset;
 }

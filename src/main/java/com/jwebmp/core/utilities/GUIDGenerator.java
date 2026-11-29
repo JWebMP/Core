@@ -22,82 +22,68 @@ import java.util.UUID;
 /**
  * @author Woops lost the site
  */
-public class GUIDGenerator
-{
-	/**
-	 * Never constructable
-	 */
-	private GUIDGenerator()
-	{
-		//Static class
-	}
+public class GUIDGenerator {
+    /**
+     * Never constructable
+     */
+    private GUIDGenerator() {
+        // Static class
+    }
 
-	/**
-	 * Retrieve a new unique GUID
-	 *
-	 * @return
-	 */
-	public static synchronized String generateGuid()
-	{
-		return "jw" + UUID.randomUUID()
-		                  .toString()
-		                  .substring(0, 6);
-	}
+    /**
+     * Retrieve a new unique GUID
+     *
+     * @return
+     */
+    public static synchronized String generateGuid() {
+        return "jw" + UUID.randomUUID().toString().substring(0, 6);
+    }
 
-	/**
-	 * Retrieve a new unique GUID
-	 *
-	 * @return
-	 */
-	public static synchronized String generateGuidFull()
-	{
-		return UUID.randomUUID()
-		           .toString();
-	}
+    /**
+     * Retrieve a new unique GUID
+     *
+     * @return
+     */
+    public static synchronized String generateGuidFull() {
+        return UUID.randomUUID().toString();
+    }
 
-	/**
-	 * Pads a string to the given length with blanks
-	 *
-	 * @param original
-	 * @param length
-	 *
-	 * @return
-	 */
-	public static String ensureLength(String original, int length)
-	{
-		StringBuilder output = new StringBuilder(original);
-		int diff = output.length() - length;
-		if (diff > 0)
-		{
-			// String is too long; trim it down to the proper side
-			output.delete(0, length);
-		}
-		else if (diff < 0)
-		{
-			// String is too short; pad it with trailing zeroes
-			for (int i = 0; i < diff; i++)
-			{
-				output.append("0");
-			}
-		}
-		return output.toString();
-	}
+    /**
+     * Pads a string to the given length with blanks
+     *
+     * @param original
+     * @param length
+     *
+     * @return
+     */
+    public static String ensureLength(String original, int length) {
+        StringBuilder output = new StringBuilder(original);
+        int diff = output.length() - length;
+        if (diff > 0) {
+            // String is too long; trim it down to the proper side
+            output.delete(0, length);
+        } else if (diff < 0) {
+            // String is too short; pad it with trailing zeroes
+            for (int i = 0; i < diff; i++) {
+                output.append("0");
+            }
+        }
+        return output.toString();
+    }
 
-	/**
-	 * Returns a specific GUID section
-	 *
-	 * @param characters
-	 *
-	 * @return
-	 */
-	public static String createGuidSection(int characters)
-	{
-		StringBuilder ret = new StringBuilder();
-		Random random = new Random();
-		for (int i = 0; i < characters; i++)
-		{
-			ret.append(Integer.toHexString(random.nextInt(15)));
-		}
-		return ret.toString();
-	}
+    /**
+     * Returns a specific GUID section
+     *
+     * @param characters
+     *
+     * @return
+     */
+    public static String createGuidSection(int characters) {
+        StringBuilder ret = new StringBuilder();
+        Random random = new Random();
+        for (int i = 0; i < characters; i++) {
+            ret.append(Integer.toHexString(random.nextInt(15)));
+        }
+        return ret.toString();
+    }
 }

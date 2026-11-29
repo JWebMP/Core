@@ -24,21 +24,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author ged_m
  */
-public class DataDescriptionTest
-        extends BaseTestClass
-{
+public class DataDescriptionTest extends BaseTestClass {
 
-    public DataDescriptionTest()
-    {
-    }
+    public DataDescriptionTest() {}
 
     @Test
-    public void testDataDescription()
-    {
+    public void testDataDescription() {
         DataDescription dd = new DataDescription("data desc");
         dd.setID("id");
         System.out.println(dd.toString(true));
         Assertions.assertEquals("<dd id=\"id\">data desc</dd>", dd.toString(true));
     }
-
 }

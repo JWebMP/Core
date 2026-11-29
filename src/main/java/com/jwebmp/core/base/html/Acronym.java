@@ -59,10 +59,8 @@ import java.util.logging.Level;
  * @since 2014 09 22
  */
 @Log
-public class Acronym<J extends Acronym<J>>
-        extends Component<NoChildren, NoAttributes, NoFeatures, GlobalEvents, J>
-        implements NoNewLineBeforeClosingTag, NoNewLineForRawText, HtmlChildren, BodyChildren, Serializable, NoIDTag
-{
+public class Acronym<J extends Acronym<J>> extends Component<NoChildren, NoAttributes, NoFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText, HtmlChildren, BodyChildren, Serializable, NoIDTag {
 
     /**
      * Constructs an Acronym
@@ -70,8 +68,7 @@ public class Acronym<J extends Acronym<J>>
      *
      * @param text
      */
-    public Acronym(String text)
-    {
+    public Acronym(String text) {
         this();
         setText(text);
     }
@@ -80,8 +77,7 @@ public class Acronym<J extends Acronym<J>>
      * Constructs an Acronym
      * <p>
      */
-    public Acronym()
-    {
+    public Acronym() {
         super(ComponentTypes.Acronym.getComponentTag(), ComponentTypes.Acronym);
     }
 
@@ -91,19 +87,13 @@ public class Acronym<J extends Acronym<J>>
      * The &gt;acronym&lt; tag is not supported in HTML5. Use the &gt;abbr&lt; tag instead.
      */
     @Override
-    protected void preConfigure()
-    {
+    protected void preConfigure() {
         super.preConfigure();
-        try
-        {
-            if (getPage().getBrowser()
-                         .getHtmlVersion() == HTMLVersions.HTML5)
-            {
+        try {
+            if (getPage().getBrowser().getHtmlVersion() == HTMLVersions.HTML5) {
                 setTag("abbr");
             }
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             Acronym.log.log(Level.FINE, "Unable to determine whether HTML or HTML5. Document type not set?", e);
         }
     }

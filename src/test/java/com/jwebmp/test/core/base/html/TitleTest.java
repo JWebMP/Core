@@ -22,19 +22,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class TitleTest
-{
+public class TitleTest {
 
-    public TitleTest()
-    {
-    }
+    public TitleTest() {}
 
     /**
      * Test of getTitle method, of class Title.
      */
     @Test
-    public void testGetTitle()
-    {
+    public void testGetTitle() {
         Title t = new Title("title");
         System.out.println(t.toString(true));
     }

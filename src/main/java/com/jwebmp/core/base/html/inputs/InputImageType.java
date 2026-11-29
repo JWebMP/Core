@@ -27,16 +27,12 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  *
  * @author GedMarc
  */
-public class InputImageType<J extends InputImageType<J>>
-		extends Input<InputImageTypeAttributes, J>
-{
+public class InputImageType<J extends InputImageType<J>> extends Input<InputImageTypeAttributes, J> {
 
-
-	/**
-	 * Constructs a new button with the given text
-	 */
-	public InputImageType()
-	{
-		super(InputTypes.Image);
-	}
+    /**
+     * Constructs a new button with the given text
+     */
+    public InputImageType() {
+        super(InputTypes.Image);
+    }
 }

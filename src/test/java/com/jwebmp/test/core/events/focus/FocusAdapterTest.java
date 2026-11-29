@@ -27,25 +27,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class FocusAdapterTest
-        extends BaseTestClass
-{
+public class FocusAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        FocusAdapter aa = new FocusAdapter(test)
-        {
+        FocusAdapter aa = new FocusAdapter(test) {
             @Override
-            public void onFocus(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onFocus(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
-
 }

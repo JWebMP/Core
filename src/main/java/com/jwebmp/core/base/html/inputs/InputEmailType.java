@@ -25,29 +25,22 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  *
  * @author GedMarc
  */
-public class InputEmailType<J extends InputEmailType<J>>
-		extends Input<InputButtonTypeAttributes, J>
-{
+public class InputEmailType<J extends InputEmailType<J>> extends Input<InputButtonTypeAttributes, J> {
 
+    /**
+     * Constructs a new instance of a button type
+     */
+    public InputEmailType() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new instance of a button type
-	 */
-	public InputEmailType()
-	{
-		this(null);
-	}
-
-	/**
-	 * Constructs a new button with the given text
-	 *
-	 * @param text
-	 */
-	public InputEmailType(String text)
-	{
-		super(InputTypes.Email);
-		if(text != null)
-		addAttribute(InputButtonTypeAttributes.Value, text);
-	}
-
+    /**
+     * Constructs a new button with the given text
+     *
+     * @param text
+     */
+    public InputEmailType(String text) {
+        super(InputTypes.Email);
+        if (text != null) addAttribute(InputButtonTypeAttributes.Value, text);
+    }
 }

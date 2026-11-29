@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.slide;
 
-
 import com.guicedee.client.*;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,34 +37,26 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class SlideAdapter<J extends SlideAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class SlideAdapter<J extends SlideAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public SlideAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public SlideAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.slide, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onSlide(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             SlideAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -80,20 +71,15 @@ public abstract class SlideAdapter<J extends SlideAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
-        Set<IOnSlideService> services = IGuiceContext
-                .instance()
-                .getLoader(IOnSlideService.class, ServiceLoader.load(IOnSlideService.class));
+    private void onCall() {
+        Set<IOnSlideService> services =
+                IGuiceContext.instance().getLoader(IOnSlideService.class, ServiceLoader.load(IOnSlideService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -103,10 +89,9 @@ public abstract class SlideAdapter<J extends SlideAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnSlideService> services = IGuiceContext.instance()
-                                                     .getLoader(IOnSlideService.class, ServiceLoader.load(IOnSlideService.class));
+    private void onCreate() {
+        Set<IOnSlideService> services =
+                IGuiceContext.instance().getLoader(IOnSlideService.class, ServiceLoader.load(IOnSlideService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

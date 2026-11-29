@@ -24,19 +24,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class TableColumnGroupTest
-{
+public class TableColumnGroupTest {
 
-    public TableColumnGroupTest()
-    {
-    }
+    public TableColumnGroupTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         TableColumnGroup<?> tc = new TableColumnGroup<>();
         tc.add(new TableColumn<>().addAttribute(TableColumnAttributes.Span, 2));
         System.out.println(tc.toString(true));
     }
-
 }

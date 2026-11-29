@@ -27,47 +27,36 @@ import com.jwebmp.core.htmlbuilder.css.annotations.CSSImplementationClass;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-public class BorderImpl
-		extends CSSImplementationAdapter<Border, BorderImpl>
-		implements CSSImplementationClass<Border, BorderImpl>
-{
+public class BorderImpl extends CSSImplementationAdapter<Border, BorderImpl>
+        implements CSSImplementationClass<Border, BorderImpl> {
 
+    @CSSDetail(cssName = "border-bottom-color", cssVersion = CSSVersions.CSS21)
+    private BorderLeftCSSImpl border;
 
-	@CSSDetail(cssName = "border-bottom-color",
-			cssVersion = CSSVersions.CSS21)
-	private BorderLeftCSSImpl border;
+    @Override
+    public String toString() {
+        if (border != null) {
+            return border.toString();
+        } else {
+            return "";
+        }
+    }
 
-	@Override
-	public String toString()
-	{
-		if (border != null)
-		{
-			return border.toString();
-		}
-		else
-		{
-			return "";
-		}
-	}
+    /**
+     * Returns the border
+     *
+     * @return
+     */
+    public BorderLeftCSSImpl getBorder() {
+        return border;
+    }
 
-	/**
-	 * Returns the border
-	 *
-	 * @return
-	 */
-	public BorderLeftCSSImpl getBorder()
-	{
-		return border;
-	}
-
-	/**
-	 * Sets the border
-	 *
-	 * @param Border
-	 */
-	public void setBorder(BorderLeftCSSImpl Border)
-	{
-		border = Border;
-	}
-
+    /**
+     * Sets the border
+     *
+     * @param Border
+     */
+    public void setBorder(BorderLeftCSSImpl Border) {
+        border = Border;
+    }
 }

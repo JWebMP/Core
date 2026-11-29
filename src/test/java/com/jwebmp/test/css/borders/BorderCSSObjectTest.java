@@ -31,35 +31,33 @@ import org.junit.jupiter.api.Test;
  * @author GedMarc
  * @since 17 Jan 2016
  */
-@BorderCSS(BorderBottomColor = @ColourCSS("colourTop"),
+@BorderCSS(
+        BorderBottomColor = @ColourCSS("colourTop"),
         BorderLeftStyle = BorderStyles.Double,
         Border = @Border(Border = @BorderLeftCSS(BorderLeftColor = @ColourCSS("really deep colour"))))
-public class BorderCSSObjectTest
-        extends DivSimple<BorderCSSObjectTest>
-{
+public class BorderCSSObjectTest extends DivSimple<BorderCSSObjectTest> {
 
-    @BorderCSS(BorderBottomColor$ = ColourNames.AntiqueWhite,
-            Border = @Border())
+    @BorderCSS(BorderBottomColor$ = ColourNames.AntiqueWhite, Border = @Border())
     private H1 hello;
 
-    public BorderCSSObjectTest()
-    {
+    public BorderCSSObjectTest() {
         hello = new H1("Testing CSS Object Hello Field");
         setID("TestBorder");
         hello.setID("text");
     }
 
     @Test
-    public void testObject()
-    {
+    public void testObject() {
         CSSComposer comp = new CSSComposer();
         comp.addComponent(this, true);
         System.out.println(comp.toString());
         // comp.getBlockMaster().reset();
-        //comp.addComponent(hello, true);
+        // comp.addComponent(hello, true);
         // hello.setBackgroundColor$(ColourNames.DarkGoldenRod);
         // System.out.println(comp);
 
-        //        Assertions.assertEquals("#TestBorder {border:really deep colour;border-bottom-color:colourTop;border-left-style:double;}#text {border-bottom-color:antiquewhite;}", comp.toString());
+        //        Assertions.assertEquals("#TestBorder {border:really deep
+        // colour;border-bottom-color:colourTop;border-left-style:double;}#text {border-bottom-color:antiquewhite;}",
+        // comp.toString());
     }
 }

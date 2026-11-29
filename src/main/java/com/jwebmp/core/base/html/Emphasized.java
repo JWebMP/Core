@@ -48,17 +48,15 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class Emphasized<J extends Emphasized<J>>
-		extends Component<ParagraphChildren, NoAttributes, NoFeatures, NoEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText, NoIDTag, PhraseChildren
-{
-	/**
-	 * Constructs a new Emphasized Text String
-	 *
-	 * @param text
-	 */
-	public Emphasized(String text)
-	{
-		super(ComponentTypes.Emphasized);
-		setText(text);
-	}
+        extends Component<ParagraphChildren, NoAttributes, NoFeatures, NoEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText, NoIDTag, PhraseChildren {
+    /**
+     * Constructs a new Emphasized Text String
+     *
+     * @param text
+     */
+    public Emphasized(String text) {
+        super(ComponentTypes.Emphasized);
+        setText(text);
+    }
 }

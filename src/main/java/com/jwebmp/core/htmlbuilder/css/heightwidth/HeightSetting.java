@@ -25,62 +25,52 @@ import com.jwebmp.core.htmlbuilder.css.enumarations.CSSEnumeration;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-public enum HeightSetting
-		implements CSSEnumeration<HeightSetting>
-{
-	/**
-	 * Sets the type to auto
-	 */
-	Auto,
-	/**
-	 * Sets this property to its default value
-	 * <p>
-	 * see http://www.w3schools.com/cssref/css_initial.asp
-	 */
-	Initial,
-	/**
-	 * Inherits this property from its parent element.
-	 * <p>
-	 * see http://www.w3schools.com/cssref/css_inherit.asp
-	 */
-	Inherit,
-	/**
-	 * Sets this field as not set
-	 */
-	Unset;
+public enum HeightSetting implements CSSEnumeration<HeightSetting> {
+    /**
+     * Sets the type to auto
+     */
+    Auto,
+    /**
+     * Sets this property to its default value
+     * <p>
+     * see http://www.w3schools.com/cssref/css_initial.asp
+     */
+    Initial,
+    /**
+     * Inherits this property from its parent element.
+     * <p>
+     * see http://www.w3schools.com/cssref/css_inherit.asp
+     */
+    Inherit,
+    /**
+     * Sets this field as not set
+     */
+    Unset;
 
-	HeightSetting()
-	{
-	}
+    HeightSetting() {}
 
-	@Override
-	public String toString()
-	{
-		return super.name()
-		            .toLowerCase();
-	}
+    @Override
+    public String toString() {
+        return super.name().toLowerCase();
+    }
 
-	@Override
-	public String getJavascriptSyntax()
-	{
-		return "style.height";
-	}
+    @Override
+    public String getJavascriptSyntax() {
+        return "style.height";
+    }
 
-	@Override
-	public CSSVersions getCSSVersion()
-	{
-		return CSSVersions.CSS1;
-	}
+    @Override
+    public CSSVersions getCSSVersion() {
+        return CSSVersions.CSS1;
+    }
 
-	@Override
-	public String getValue()
-	{
-		return name();
-	}
+    @Override
+    public String getValue() {
+        return name();
+    }
 
-	@Override
-	public HeightSetting getDefault()
-	{
-		return Unset;
-	}
+    @Override
+    public HeightSetting getDefault() {
+        return Unset;
+    }
 }

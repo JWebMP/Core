@@ -29,23 +29,19 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class HeadTest
-        extends BaseTestClass
-{
+public class HeadTest extends BaseTestClass {
 
     Head instance = new Head();
 
-    public HeadTest()
-    {
-        //System.out.println("Testing <HEAD> Tag");
+    public HeadTest() {
+        // System.out.println("Testing <HEAD> Tag");
     }
 
     /**
      * I expect the head tag to show, to see that it's being added The page object manages the presentation of it
      */
     @Test
-    public void testOutput()
-    {
+    public void testOutput() {
         System.out.println("testOutput");
 
         System.out.println(instance.toString(true));
@@ -55,8 +51,7 @@ public class HeadTest
     }
 
     @Test
-    public void testTiny()
-    {
+    public void testTiny() {
         String expResult;
         String result;
         instance.setTiny(true);
@@ -67,25 +62,20 @@ public class HeadTest
     }
 
     @Test
-    public void testHtml()
-    {
+    public void testHtml() {
         String result;
         String expResult;
         Html html = getInstance();
         html.setTiny(false);
-        expResult = "<!DOCTYPE html>\n" +
-                "<html>\n" +
-                "\t<head></head>\n" +
-                "\t<body id=\"body\"></body>\n" +
-                "</html>";
+        expResult =
+                "<!DOCTYPE html>\n" + "<html>\n" + "\t<head></head>\n" + "\t<body id=\"body\"></body>\n" + "</html>";
         result = html.toString(true);
         System.out.println(html.toString(true));
         assertEquals(expResult, result);
     }
 
     @Test
-    public void testHtmlTiny()
-    {
+    public void testHtmlTiny() {
         String result;
         String expResult;
         Page html = getInstance();

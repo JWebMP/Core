@@ -54,16 +54,13 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class RubyNoSupport<J extends RubyNoSupport<J>>
-		extends Component<IComponentHierarchyBase<?,?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements RubyChildren
-{
+        extends Component<IComponentHierarchyBase<?, ?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements RubyChildren {
 
-
-	/**
-	 * Constructs a new instance of Ruby No Support
-	 */
-	public RubyNoSupport()
-	{
-		super(ComponentTypes.RubyNoSupport);
-	}
+    /**
+     * Constructs a new instance of Ruby No Support
+     */
+    public RubyNoSupport() {
+        super(ComponentTypes.RubyNoSupport);
+    }
 }

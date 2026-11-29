@@ -46,26 +46,23 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since 2014/12/21
  */
 public class DataList<J extends DataList<J>>
-		extends Component<DataListChildren, NoAttributes, NoFeatures, NoEvents, J>
-{
-	/**
-	 * Creates a new DataList with the given.
-	 * <p>
-	 */
-	public DataList()
-	{
-		this(null);
-	}
-	
-	/**
-	 * Creates a new DataList with the given.
-	 * <p>
-	 *
-	 * @param id The ID of the data list to be linked with the Input Tag
-	 */
-	public DataList(String id)
-	{
-		super(ComponentTypes.DataList);
-		setID(id);
-	}
+        extends Component<DataListChildren, NoAttributes, NoFeatures, NoEvents, J> {
+    /**
+     * Creates a new DataList with the given.
+     * <p>
+     */
+    public DataList() {
+        this(null);
+    }
+
+    /**
+     * Creates a new DataList with the given.
+     * <p>
+     *
+     * @param id The ID of the data list to be linked with the Input Tag
+     */
+    public DataList(String id) {
+        super(ComponentTypes.DataList);
+        setID(id);
+    }
 }

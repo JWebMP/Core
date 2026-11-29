@@ -45,10 +45,8 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  */
 public class NoScript<J extends NoScript<J>>
         extends Component<IComponentHierarchyBase<?, ?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
-        implements BodyChildren, NoIDTag
-{
-    public NoScript()
-    {
+        implements BodyChildren, NoIDTag {
+    public NoScript() {
         super(ComponentTypes.NoScript);
     }
 
@@ -56,10 +54,8 @@ public class NoScript<J extends NoScript<J>>
      * Means no script available, so no point in rendering ID tags
      */
     @Override
-    protected void preConfigure()
-    {
+    protected void preConfigure() {
         setRenderIDAttribute(false);
         super.preConfigure();
     }
-
 }

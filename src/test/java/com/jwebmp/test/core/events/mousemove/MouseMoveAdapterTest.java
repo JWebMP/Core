@@ -27,42 +27,28 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MouseMoveAdapterTest
-        extends BaseTestClass
-{
+public class MouseMoveAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        MouseMoveAdapter aa = new MouseMoveAdapter(test)
-        {
+        MouseMoveAdapter aa = new MouseMoveAdapter(test) {
             @Override
-            public void onMouseMove(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onMouseMove(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
 
     @Test
-    public void testDirective()
-    {
+    public void testDirective() {
         Div test = new DivSimple<>();
         test.setID("test");
 
-        MouseMoveAdapter aa = new MouseMoveAdapter(test)
-        {
+        MouseMoveAdapter aa = new MouseMoveAdapter(test) {
             @Override
-            public void onMouseMove(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onMouseMove(AjaxCall call, AjaxResponse response) {}
         };
         System.out.println(test.toString(0));
-
     }
 }

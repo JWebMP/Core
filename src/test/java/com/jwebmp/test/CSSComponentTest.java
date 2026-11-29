@@ -23,42 +23,33 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class CSSComponentTest
-		extends BaseTestClass
-{
-	@Test
-	public void getJQueryID()
-	{
-	}
+public class CSSComponentTest extends BaseTestClass {
+    @Test
+    public void getJQueryID() {}
 
-	@Test
-	public void getID()
-	{
-		CSSComponentImpl impl = new CSSComponentImpl();
-		System.out.println(impl.getID(true));
-		Assertions.assertEquals(".TestClass", impl.getID(true));
-	}
+    @Test
+    public void getID() {
+        CSSComponentImpl impl = new CSSComponentImpl();
+        System.out.println(impl.getID(true));
+        Assertions.assertEquals(".TestClass", impl.getID(true));
+    }
 
-	@Test
-	public void renderHTML()
-	{
-		CSSComponentImpl impl = new CSSComponentImpl();
-		impl.add("stuffs");
-		System.out.println(impl.toString(true));
-		Assertions.assertEquals(impl.toString(true), "");
-	}
+    @Test
+    public void renderHTML() {
+        CSSComponentImpl impl = new CSSComponentImpl();
+        impl.add("stuffs");
+        System.out.println(impl.toString(true));
+        Assertions.assertEquals(impl.toString(true), "");
+    }
 
-	private class CSSComponentImpl
-			extends CSSComponent<CSSComponentImpl>
-	{
+    private class CSSComponentImpl extends CSSComponent<CSSComponentImpl> {
 
-		/**
-		 * Constructs a new CSS Class with the given features and events associated
-		 * <p>
-		 */
-		public CSSComponentImpl()
-		{
-			super("TestClass");
-		}
-	}
+        /**
+         * Constructs a new CSS Class with the given features and events associated
+         * <p>
+         */
+        public CSSComponentImpl() {
+            super("TestClass");
+        }
+    }
 }

@@ -25,16 +25,12 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  *
  * @author GedMarc
  */
-public class InputPasswordType<J extends InputPasswordType<J>>
-		extends Input<InputPasswordTypeAttributes, J>
-{
+public class InputPasswordType<J extends InputPasswordType<J>> extends Input<InputPasswordTypeAttributes, J> {
 
-
-	/**
-	 * Constructs a new button with the given text
-	 */
-	public InputPasswordType()
-	{
-		super(InputTypes.Password);
-	}
+    /**
+     * Constructs a new button with the given text
+     */
+    public InputPasswordType() {
+        super(InputTypes.Password);
+    }
 }

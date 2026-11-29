@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.mouseover;
 
-
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
 import com.jwebmp.core.base.ajax.AjaxResponse;
@@ -37,34 +36,26 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class MouseOverAdapter<J extends MouseOverAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class MouseOverAdapter<J extends MouseOverAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public MouseOverAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public MouseOverAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.mouseOver, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onMouseOver(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             MouseOverAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -79,18 +70,15 @@ public abstract class MouseOverAdapter<J extends MouseOverAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnMouseOverService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                             .getLoader(IOnMouseOverService.class, ServiceLoader.load(IOnMouseOverService.class));
+                .getLoader(IOnMouseOverService.class, ServiceLoader.load(IOnMouseOverService.class));
         services.forEach(service -> service.onCall(this));
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -100,10 +88,9 @@ public abstract class MouseOverAdapter<J extends MouseOverAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
+    private void onCreate() {
         Set<IOnMouseOverService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                             .getLoader(IOnMouseOverService.class, ServiceLoader.load(IOnMouseOverService.class));
+                .getLoader(IOnMouseOverService.class, ServiceLoader.load(IOnMouseOverService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

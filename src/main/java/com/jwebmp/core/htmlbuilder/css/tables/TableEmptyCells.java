@@ -34,65 +34,56 @@ import com.jwebmp.core.htmlbuilder.css.enumarations.CSSAnnotationType;
  * @since 18 Jan 2016
  */
 @CSSAnnotationType
-public enum TableEmptyCells
-		implements CSSEnumeration<TableEmptyCells>
-{
-	/**
-	 * Background and borders are shown on empty cells. This is default
-	 */
-	Show,
-	/**
-	 * No background or borders are shown on empty cells
-	 */
-	Hide,
-	/**
-	 * Sets this property to its default value
-	 * <p>
-	 * see http://www.w3schools.com/cssref/css_initial.asp
-	 */
-	Initial,
-	/**
-	 * Inherits this property from its parent element.
-	 * <p>
-	 * see http://www.w3schools.com/cssref/css_inherit.asp
-	 */
-	Inherit,
-	/**
-	 * Sets this field as not set
-	 */
-	Unset;
+public enum TableEmptyCells implements CSSEnumeration<TableEmptyCells> {
+    /**
+     * Background and borders are shown on empty cells. This is default
+     */
+    Show,
+    /**
+     * No background or borders are shown on empty cells
+     */
+    Hide,
+    /**
+     * Sets this property to its default value
+     * <p>
+     * see http://www.w3schools.com/cssref/css_initial.asp
+     */
+    Initial,
+    /**
+     * Inherits this property from its parent element.
+     * <p>
+     * see http://www.w3schools.com/cssref/css_inherit.asp
+     */
+    Inherit,
+    /**
+     * Sets this field as not set
+     */
+    Unset;
 
-	TableEmptyCells()
-	{
-	}
+    TableEmptyCells() {}
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 
-	@Override
-	public String getJavascriptSyntax()
-	{
-		return "style.emptyCells";
-	}
+    @Override
+    public String getJavascriptSyntax() {
+        return "style.emptyCells";
+    }
 
-	@Override
-	public CSSVersions getCSSVersion()
-	{
-		return CSSVersions.CSS2;
-	}
+    @Override
+    public CSSVersions getCSSVersion() {
+        return CSSVersions.CSS2;
+    }
 
-	@Override
-	public String getValue()
-	{
-		return name();
-	}
+    @Override
+    public String getValue() {
+        return name();
+    }
 
-	@Override
-	public TableEmptyCells getDefault()
-	{
-		return Unset;
-	}
+    @Override
+    public TableEmptyCells getDefault() {
+        return Unset;
+    }
 }

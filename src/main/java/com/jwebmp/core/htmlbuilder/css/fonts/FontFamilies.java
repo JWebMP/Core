@@ -46,52 +46,41 @@ import com.guicedee.modules.services.jsonrepresentation.json.StaticStrings;
  *
  * @author GedMarc
  */
-public enum FontFamilies
-		implements CSSEnumeration<FontFamilies>
-{
+public enum FontFamilies implements CSSEnumeration<FontFamilies> {
+    Times$New$Roman,
+    Georgia,
+    Courier$New,
+    Verdana,
+    Arial,
+    Lucida$Console,
+    None,
+    /**
+     * Sets this field as not set
+     */
+    Unset;
 
-	Times$New$Roman,
-	Georgia,
-	Courier$New,
-	Verdana,
-	Arial,
-	Lucida$Console,
-	None,
-	/**
-	 * Sets this field as not set
-	 */
-	Unset;
+    @Override
+    public String toString() {
+        return super.toString().replace('$', StaticStrings.CHAR_SPACE).toLowerCase();
+    }
 
-	@Override
-	public String toString()
-	{
-		return super.toString()
-		            .replace('$', StaticStrings.CHAR_SPACE)
-		            .toLowerCase();
-	}
+    @Override
+    public String getJavascriptSyntax() {
+        return "style.fontFamily";
+    }
 
-	@Override
-	public String getJavascriptSyntax()
-	{
-		return "style.fontFamily";
-	}
+    @Override
+    public CSSVersions getCSSVersion() {
+        return CSSVersions.CSS1;
+    }
 
-	@Override
-	public CSSVersions getCSSVersion()
-	{
-		return CSSVersions.CSS1;
-	}
+    @Override
+    public String getValue() {
+        return name();
+    }
 
-	@Override
-	public String getValue()
-	{
-		return name();
-	}
-
-	@Override
-	public FontFamilies getDefault()
-	{
-		return Unset;
-	}
-
+    @Override
+    public FontFamilies getDefault() {
+        return Unset;
+    }
 }

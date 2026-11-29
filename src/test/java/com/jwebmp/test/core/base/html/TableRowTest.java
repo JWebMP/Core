@@ -22,18 +22,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class TableRowTest
-{
+public class TableRowTest {
 
-    public TableRowTest()
-    {
-    }
+    public TableRowTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         TableRow tr = new TableRow();
         System.out.println(tr.toString(true));
     }
-
 }

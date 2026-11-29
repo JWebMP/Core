@@ -30,81 +30,59 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class ClickAdapterTest
-        extends BaseTestClass
-{
+public class ClickAdapterTest extends BaseTestClass {
 
-    public ClickAdapterTest()
-    {
-    }
+    public ClickAdapterTest() {}
 
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        ClickAdapter aa = new ClickAdapter(test)
-        {
+        ClickAdapter aa = new ClickAdapter(test) {
             @Override
-            public Uni<Void> onClick(AjaxCall call, AjaxResponse response)
-            {
-                return Uni.createFrom()
-                          .voidItem();
+            public Uni<Void> onClick(AjaxCall call, AjaxResponse response) {
+                return Uni.createFrom().voidItem();
             }
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                        .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
 
     @Test
-    public void testDirective()
-    {
+    public void testDirective() {
         Div test = new DivSimple<>();
         test.setID("test");
 
-        ClickAdapter aa = new ClickAdapter(test)
-        {
+        ClickAdapter aa = new ClickAdapter(test) {
             @Override
-            public Uni<Void> onClick(AjaxCall call, AjaxResponse response)
-            {
-                return Uni.createFrom()
-                          .voidItem();
+            public Uni<Void> onClick(AjaxCall call, AjaxResponse response) {
+                return Uni.createFrom().voidItem();
             }
         };
         test.addEvent(aa.setID("test"));
         System.out.println(test.toString(0));
-
     }
 
     @Test
-    public void testDouble()
-    {
+    public void testDouble() {
         Div test = new DivSimple<>();
         test.setID("test");
 
-        ClickAdapter aa = new ClickAdapter(test)
-        {
+        ClickAdapter aa = new ClickAdapter(test) {
             @Override
-            public Uni<Void> onClick(AjaxCall call, AjaxResponse response)
-            {
-                return Uni.createFrom()
-                          .voidItem();
+            public Uni<Void> onClick(AjaxCall call, AjaxResponse response) {
+                return Uni.createFrom().voidItem();
             }
         };
-        ClickAdapter ab = new ClickAdapter(test)
-        {
+        ClickAdapter ab = new ClickAdapter(test) {
             @Override
-            public Uni<Void> onClick(AjaxCall call, AjaxResponse response)
-            {
-                return Uni.createFrom()
-                          .voidItem();
+            public Uni<Void> onClick(AjaxCall call, AjaxResponse response) {
+                return Uni.createFrom().voidItem();
             }
         };
         ab.setID("test4");
         test.addEvent(aa.setID("test"));
         test.addEvent(ab);
         System.out.println(test.toString(0));
-
     }
 }

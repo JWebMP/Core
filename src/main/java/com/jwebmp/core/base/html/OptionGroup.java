@@ -43,46 +43,41 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Feb 9, 2015
  */
 public class OptionGroup<J extends OptionGroup<J>>
-		extends Component<SelectChildren, OptionGroupAttributes, GlobalFeatures, GlobalEvents, J>
-		implements SelectChildren, NoIDTag, NoNewLineBeforeClosingTag
-{
-	/**
-	 * Constructs a new OptionGroup for select Children
-	 */
-	public OptionGroup()
-	{
-		this(null);
-	}
+        extends Component<SelectChildren, OptionGroupAttributes, GlobalFeatures, GlobalEvents, J>
+        implements SelectChildren, NoIDTag, NoNewLineBeforeClosingTag {
+    /**
+     * Constructs a new OptionGroup for select Children
+     */
+    public OptionGroup() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new OptionGroup for select Children
-	 *
-	 * @param label
-	 * 		The displayed label of this option group
-	 */
-	public OptionGroup(String label)
-	{
-		super(ComponentTypes.OptionGroup);
-		addAttribute(OptionGroupAttributes.Label, label);
-	}
+    /**
+     * Constructs a new OptionGroup for select Children
+     *
+     * @param label
+     * 		The displayed label of this option group
+     */
+    public OptionGroup(String label) {
+        super(ComponentTypes.OptionGroup);
+        addAttribute(OptionGroupAttributes.Label, label);
+    }
 
-	/**
-	 * Returns the label
-	 *
-	 * @return
-	 */
-	public String getLabel()
-	{
-		return getAttribute(OptionGroupAttributes.Label);
-	}
+    /**
+     * Returns the label
+     *
+     * @return
+     */
+    public String getLabel() {
+        return getAttribute(OptionGroupAttributes.Label);
+    }
 
-	/**
-	 * Sets this option groups label
-	 *
-	 * @param label
-	 */
-	public void setLabel(String label)
-	{
-		addAttribute(OptionGroupAttributes.Label, label);
-	}
+    /**
+     * Sets this option groups label
+     *
+     * @param label
+     */
+    public void setLabel(String label) {
+        addAttribute(OptionGroupAttributes.Label, label);
+    }
 }

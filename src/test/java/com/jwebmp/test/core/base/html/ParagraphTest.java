@@ -24,19 +24,15 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class ParagraphTest
-{
+public class ParagraphTest {
 
-    public ParagraphTest()
-    {
-    }
+    public ParagraphTest() {}
 
     /**
      * Test of getText method, of class Paragraph.
      */
     @Test
-    public void testGetText()
-    {
+    public void testGetText() {
         System.out.println("getText");
         Paragraph instance = new Paragraph();
         instance.setID("Paragraph");
@@ -45,5 +41,4 @@ public class ParagraphTest
         StringBuilder result = new StringBuilder(instance.toString(true));
         assertEquals(expResult, result.toString());
     }
-
 }

@@ -31,7 +31,6 @@ import com.jwebmp.core.base.references.CSSReference;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 import lombok.extern.java.Log;
 
-
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -68,11 +67,8 @@ import java.util.logging.Logger;
  * @since 2013/11/12
  */
 @Log
-public class CSSLink<J extends CSSLink<J>>
-        extends Component<NoChildren, CSSLinkAttributes, NoFeatures, NoEvents, J>
-        implements NoClosingTag, HeadChildren
-{
-
+public class CSSLink<J extends CSSLink<J>> extends Component<NoChildren, CSSLinkAttributes, NoFeatures, NoEvents, J>
+        implements NoClosingTag, HeadChildren {
 
     /**
      * If this link is a theme link
@@ -87,8 +83,7 @@ public class CSSLink<J extends CSSLink<J>>
     /**
      * Constructs an empty link
      */
-    public CSSLink()
-    {
+    public CSSLink() {
         super(ComponentTypes.CSSLink);
         setRenderIDAttribute(false);
     }
@@ -98,11 +93,9 @@ public class CSSLink<J extends CSSLink<J>>
      *
      * @param linkedReference
      */
-    public CSSLink(CSSReference linkedReference)
-    {
+    public CSSLink(CSSReference linkedReference) {
         this(linkedReference.toString());
         this.linkedReference = linkedReference;
-
     }
 
     /**
@@ -110,8 +103,7 @@ public class CSSLink<J extends CSSLink<J>>
      *
      * @param cssFile The file to route
      */
-    public CSSLink(String cssFile)
-    {
+    public CSSLink(String cssFile) {
         super("link", ComponentTypes.CSSLink);
         addAttribute(CSSLinkAttributes.Type, "text/css");
         addAttribute(CSSLinkAttributes.Rel, "stylesheet");
@@ -126,19 +118,15 @@ public class CSSLink<J extends CSSLink<J>>
      * @param rel
      * @param href
      */
-    public CSSLink(String type, String rel, String href)
-    {
+    public CSSLink(String type, String rel, String href) {
         super("link", ComponentTypes.CSSLink);
-        if (type != null)
-        {
+        if (type != null) {
             addAttribute(CSSLinkAttributes.Type, type);
         }
-        if (rel != null)
-        {
+        if (rel != null) {
             addAttribute(CSSLinkAttributes.Rel, rel);
         }
-        if (href != null)
-        {
+        if (href != null) {
             addAttribute(CSSLinkAttributes.HRef, href);
         }
         setInlineClosingTag(false);
@@ -152,28 +140,22 @@ public class CSSLink<J extends CSSLink<J>>
      * In XHTML the base tag must be properly closed.
      */
     @Override
-    protected void preConfigure()
-    {
+    protected void preConfigure() {
         super.preConfigure();
-        try
-        {
-            if (getPage().getBrowser()
-                         .getHtmlVersion()
-                         .name()
-                         .startsWith("X"))
-            {
+        try {
+            if (getPage().getBrowser().getHtmlVersion().name().startsWith("X")) {
                 setInlineClosingTag(true);
             }
-        }
-        catch (Exception e)
-        {
-            log.log(Level.WARNING, "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.", e);
+        } catch (Exception e) {
+            log.log(
+                    Level.WARNING,
+                    "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.",
+                    e);
         }
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
@@ -185,10 +167,8 @@ public class CSSLink<J extends CSSLink<J>>
      * @return
      */
     @Override
-    public boolean equals(Object obj)
-    {
-        if (obj == null || !(obj instanceof CSSLink))
-        {
+    public boolean equals(Object obj) {
+        if (obj == null || !(obj instanceof CSSLink)) {
             return false;
         }
         CSSLink lin = (CSSLink) obj;
@@ -201,8 +181,7 @@ public class CSSLink<J extends CSSLink<J>>
      *
      * @return
      */
-    public CSSReference getLinkedReference()
-    {
+    public CSSReference getLinkedReference() {
         return linkedReference;
     }
 
@@ -211,8 +190,7 @@ public class CSSLink<J extends CSSLink<J>>
      *
      * @param linkedReference
      */
-    public void setLinkedReference(CSSReference linkedReference)
-    {
+    public void setLinkedReference(CSSReference linkedReference) {
         this.linkedReference = linkedReference;
     }
 
@@ -220,10 +198,9 @@ public class CSSLink<J extends CSSLink<J>>
      * @return
      */
     @JsonIgnore
-    public boolean isThemeLink()
-    {
-        if (getAttribute(CSSLinkAttributes.HRef) != null && getAttribute(CSSLinkAttributes.HRef).contains("_theme"))
-        {
+    public boolean isThemeLink() {
+        if (getAttribute(CSSLinkAttributes.HRef) != null
+                && getAttribute(CSSLinkAttributes.HRef).contains("_theme")) {
             themeLink = true;
         }
 
@@ -233,9 +210,7 @@ public class CSSLink<J extends CSSLink<J>>
     /**
      * @param themeLink
      */
-    public void setThemeLink(boolean themeLink)
-    {
+    public void setThemeLink(boolean themeLink) {
         this.themeLink = themeLink;
     }
-
 }

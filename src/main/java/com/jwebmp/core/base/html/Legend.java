@@ -43,11 +43,9 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Feb 9, 2015
  */
 public class Legend<J extends Legend<J>>
-		extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements FieldSetChildren, NoNewLineBeforeClosingTag
-{
-	public Legend()
-	{
-		super(ComponentTypes.Legend);
-	}
+        extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements FieldSetChildren, NoNewLineBeforeClosingTag {
+    public Legend() {
+        super(ComponentTypes.Legend);
+    }
 }

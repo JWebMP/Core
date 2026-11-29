@@ -23,20 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class SectionTest
-{
+public class SectionTest {
 
-    public SectionTest()
-    {
-    }
+    public SectionTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Section s = new Section();
         s.setID("s");
         System.out.println(s.toString(true));
         Assertions.assertEquals("" + "<section id=\"s\"></section>", s.toString(true));
     }
-
 }

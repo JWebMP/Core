@@ -25,52 +25,45 @@ import com.jwebmp.core.htmlbuilder.css.annotations.CSSImplementationClass;
  *
  * @author ANGELFIRE
  */
-public class NameValuePairCSSImpl
-		extends CSSImplementationAdapter<NameValuePairCSS, NameValuePairCSSImpl>
-		implements CSSImplementationClass<NameValuePairCSS, NameValuePairCSSImpl>
-{
+public class NameValuePairCSSImpl extends CSSImplementationAdapter<NameValuePairCSS, NameValuePairCSSImpl>
+        implements CSSImplementationClass<NameValuePairCSS, NameValuePairCSSImpl> {
 
+    private String name;
+    private String value;
 
-	private String name;
-	private String value;
+    /**
+     * The name of this pair
+     *
+     * @return
+     */
+    public String getName() {
+        return name;
+    }
 
-	/**
-	 * The name of this pair
-	 *
-	 * @return
-	 */
-	public String getName()
-	{
-		return name;
-	}
+    /**
+     * Sets the name of the name value pair
+     *
+     * @param name
+     */
+    public void setName(String name) {
+        this.name = name;
+    }
 
-	/**
-	 * Sets the name of the name value pair
-	 *
-	 * @param name
-	 */
-	public void setName(String name)
-	{
-		this.name = name;
-	}
+    /**
+     * Gets the name of this value pair
+     *
+     * @return
+     */
+    public String getValue() {
+        return value;
+    }
 
-	/**
-	 * Gets the name of this value pair
-	 *
-	 * @return
-	 */
-	public String getValue()
-	{
-		return value;
-	}
-
-	/**
-	 * Sets the value of this value pair
-	 *
-	 * @param value
-	 */
-	public void setValue(String value)
-	{
-		this.value = value;
-	}
+    /**
+     * Sets the value of this value pair
+     *
+     * @param value
+     */
+    public void setValue(String value) {
+        this.value = value;
+    }
 }

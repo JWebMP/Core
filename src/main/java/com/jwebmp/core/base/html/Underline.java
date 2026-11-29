@@ -62,16 +62,13 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class Underline<J extends Underline<J>>
-		extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineForRawText, NoNewLineBeforeClosingTag
-{
+        extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineForRawText, NoNewLineBeforeClosingTag {
 
-
-	/**
-	 * Constructs new Underlined Text
-	 */
-	public Underline()
-	{
-		super(ComponentTypes.Underline);
-	}
+    /**
+     * Constructs new Underlined Text
+     */
+    public Underline() {
+        super(ComponentTypes.Underline);
+    }
 }

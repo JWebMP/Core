@@ -27,25 +27,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class SearchAdapterTest
-        extends BaseTestClass
-{
+public class SearchAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        SearchAdapter aa = new SearchAdapter(test)
-        {
+        SearchAdapter aa = new SearchAdapter(test) {
             @Override
-            public void onSearch(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onSearch(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
-
 }

@@ -20,15 +20,12 @@ package com.jwebmp.test.core.utilities.dualquickpivot;
 import com.jwebmp.core.utilities.dualquickpivot.QuickDualPivot;
 import org.junit.jupiter.api.Test;
 
-public class QuickDualPivotTest
-{
+public class QuickDualPivotTest {
     @Test
-    public void testMe()
-    {
-        String[] args = new String[]{"test", "asdf", "zxcvzxcv", "asdfasd"};
+    public void testMe() {
+        String[] args = new String[] {"test", "asdf", "zxcvzxcv", "asdfasd"};
         QuickDualPivot.sort(args);
-        for (int i = 0; i < args.length; i++)
-        {
+        for (int i = 0; i < args.length; i++) {
             System.out.println(args[i]);
         }
     }

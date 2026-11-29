@@ -29,39 +29,27 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class CSSLineSorterTest
-{
+public class CSSLineSorterTest {
 
-    public CSSLineSorterTest()
-    {
-    }
+    public CSSLineSorterTest() {}
 
     @BeforeAll
-    public static void setUpClass()
-    {
-    }
+    public static void setUpClass() {}
 
     @AfterAll
-    public static void tearDownClass()
-    {
-    }
+    public static void tearDownClass() {}
 
     @BeforeEach
-    public void setUp()
-    {
-    }
+    public void setUp() {}
 
     @AfterEach
-    public void tearDown()
-    {
-    }
+    public void tearDown() {}
 
     /**
      * Test of compare method, of class CSSLineSorter.
      */
     @Test
-    public void testCompare()
-    {
+    public void testCompare() {
         System.out.println("Testing Line Sorter Compare");
         CSSLine line1 = new CSSLine("Propert1", "Value1");
         CSSLine line2 = new CSSLine("text-decoration", "textDecoration");
@@ -81,17 +69,13 @@ public class CSSLineSorterTest
         CSSLineSorter instance = new CSSLineSorter();
         Collections.sort(line, instance);
 
-        if (line.indexOf(line1) != 0)
-        {
+        if (line.indexOf(line1) != 0) {
             fail("Didn't sort correctly");
-        } else if (line.indexOf(line2) != 6)
-        {
+        } else if (line.indexOf(line2) != 6) {
             fail("Didn't sort correctly");
-        } else if (line.indexOf(line5) != 3)
-        {
+        } else if (line.indexOf(line5) != 3) {
             fail("didn't sort correctly");
-        } else if (line.indexOf(line6) != 1)
-        {
+        } else if (line.indexOf(line6) != 1) {
             fail("didn't sort correctly");
         }
 

@@ -53,27 +53,23 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since 2015/02/09
  */
 public class KeyGen<J extends KeyGen<J>>
-		extends Component<IComponentHierarchyBase<?,?>, KeyGenAttributes, GlobalFeatures, GlobalEvents, J>
-{
-	/**
-	 * Constructs a new KeyGen
-	 */
-	public KeyGen()
-	{
-		this(null);
-	}
+        extends Component<IComponentHierarchyBase<?, ?>, KeyGenAttributes, GlobalFeatures, GlobalEvents, J> {
+    /**
+     * Constructs a new KeyGen
+     */
+    public KeyGen() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new KeyGen with the given name
-	 * <p>
-	 *
-	 * @param name
-	 * 		The name
-	 */
-	public KeyGen(String name)
-	{
-		super(ComponentTypes.KeyGen);
-		addAttribute(GlobalAttributes.Name, name);
-	}
-
+    /**
+     * Constructs a new KeyGen with the given name
+     * <p>
+     *
+     * @param name
+     * 		The name
+     */
+    public KeyGen(String name) {
+        super(ComponentTypes.KeyGen);
+        addAttribute(GlobalAttributes.Name, name);
+    }
 }

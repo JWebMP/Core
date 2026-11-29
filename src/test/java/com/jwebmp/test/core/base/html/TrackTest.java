@@ -23,20 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class TrackTest
-{
+public class TrackTest {
 
-    public TrackTest()
-    {
-    }
+    public TrackTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Track t = new Track();
         t.setID("id");
         System.out.println(t.toString(true));
         Assertions.assertEquals("" + "<track id=\"id\"></track>", t.toString(true));
     }
-
 }

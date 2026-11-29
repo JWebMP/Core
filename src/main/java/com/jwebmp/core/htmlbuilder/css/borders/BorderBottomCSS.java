@@ -34,40 +34,46 @@ import java.lang.annotation.*;
  * @since 18 Jan 2016
  * 		see http://www.w3schools.com/css/css_border.asp
  */
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface BorderBottomCSS
-{
+public @interface BorderBottomCSS {
 
-	/**
-	 * Sets the color of the bottom border
-	 *
-	 * @return
-	 */
-	ColourCSS BorderBottomColor() default @ColourCSS;
+    /**
+     * Sets the color of the bottom border
+     *
+     * @return
+     */
+    ColourCSS BorderBottomColor() default @ColourCSS;
 
-	/**
-	 * Sets the color of the bottom border
-	 *
-	 * @return
-	 */
-	ColourNames BorderBottomColor$() default ColourNames.Unset;
+    /**
+     * Sets the color of the bottom border
+     *
+     * @return
+     */
+    ColourNames BorderBottomColor$() default ColourNames.Unset;
 
-	/**
-	 * Sets the Style of the bottom border
-	 *
-	 * @return
-	 */
-	BorderStyles BorderBottomStyle() default BorderStyles.Unset;
+    /**
+     * Sets the Style of the bottom border
+     *
+     * @return
+     */
+    BorderStyles BorderBottomStyle() default BorderStyles.Unset;
 
-	/**
-	 * Sets the width of the bottom border
-	 *
-	 * @return
-	 */
-	MeasurementCSS BorderBottomWidth() default @MeasurementCSS;
-
+    /**
+     * Sets the width of the bottom border
+     *
+     * @return
+     */
+    MeasurementCSS BorderBottomWidth() default @MeasurementCSS;
 }

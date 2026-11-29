@@ -24,19 +24,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class NavigationSectionTest
-{
+public class NavigationSectionTest {
 
-    public NavigationSectionTest()
-    {
-    }
+    public NavigationSectionTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         NavigationSection ns = new NavigationSection();
         ns.add(new HeaderText(HeaderTypes.H1, "asd"));
         System.out.println(ns.toString(true));
     }
-
 }

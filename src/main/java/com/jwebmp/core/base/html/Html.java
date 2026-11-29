@@ -72,12 +72,12 @@ import jakarta.validation.constraints.NotNull;
  */
 public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
         extends Component<C, NoAttributes, HTMLFeatures, NoEvents, J>
-        implements NoIDTag, NoClassAttribute, IHtml<C, J>
-{
+        implements NoIDTag, NoClassAttribute, IHtml<C, J> {
     /**
      * The head object
      */
     private Head<?> head;
+
     @JsonProperty("runningEnvironment")
     private DevelopmentEnvironments runningEnvironment = DevelopmentEnvironments.Development;
     /**
@@ -98,8 +98,7 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
     /**
      * Constructs a new HTML Tag with I.E. 10 support
      */
-    public Html()
-    {
+    public Html() {
         this(Browsers.Edge);
     }
 
@@ -110,8 +109,7 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
      *
      * @param browser The minimum browser to support. Please don't choose IE5.5, or even 7 for that matter, You're making life difficult.
      */
-    public Html(Browsers browser)
-    {
+    public Html(Browsers browser) {
         super(ComponentTypes.Html);
         htmlVersion = browser.getHtmlVersion();
         setHead(new Head<>());
@@ -124,12 +122,9 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
      * @return The associated DocType for the HTML Document
      */
     @Override
-    protected StringBuilder renderBeforeTag()
-    {
+    protected StringBuilder renderBeforeTag() {
         StringBuilder sb = new StringBuilder();
-        sb.append(getBrowser().getHtmlVersion()
-                        .getDtd())
-                .append(getNewLine());
+        sb.append(getBrowser().getHtmlVersion().getDtd()).append(getNewLine());
         return sb;
     }
 
@@ -139,10 +134,8 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
      * @return
      */
     @Override
-    public IComponentHierarchyBase<BodyChildren, ?> getBody()
-    {
-        if (body == null)
-        {
+    public IComponentHierarchyBase<BodyChildren, ?> getBody() {
+        if (body == null) {
             body = new Body<>();
         }
         return body;
@@ -154,10 +147,8 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
      * @return
      */
     @Override
-    public Browsers getBrowser()
-    {
-        if (browser == null)
-        {
+    public Browsers getBrowser() {
+        if (browser == null) {
             browser = Browsers.Firefox19;
         }
         return browser;
@@ -169,21 +160,18 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
      * @param browser
      */
     @Override
-    public @org.jspecify.annotations.NonNull J setBrowser(Browsers browser)
-    {
+    public @org.jspecify.annotations.NonNull J setBrowser(Browsers browser) {
         this.browser = browser;
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 
@@ -194,8 +182,7 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
      * @return Browser
      */
     @Override
-    public HTMLVersions getHtmlVersion()
-    {
+    public HTMLVersions getHtmlVersion() {
         return htmlVersion;
     }
 
@@ -206,8 +193,7 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
      * @return The current Environment.
      */
     @Override
-    public DevelopmentEnvironments getRunningEnvironment()
-    {
+    public DevelopmentEnvironments getRunningEnvironment() {
         return runningEnvironment;
     }
 
@@ -219,8 +205,7 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
      */
     @SuppressWarnings("unchecked")
     @Override
-    public @NotNull J setRunningEnvironment(DevelopmentEnvironments runningEnvironmentSetting)
-    {
+    public @NotNull J setRunningEnvironment(DevelopmentEnvironments runningEnvironmentSetting) {
         runningEnvironment = runningEnvironmentSetting;
         return (J) this;
     }
@@ -231,10 +216,8 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
      * @return
      */
     @Override
-    public Head<?> getHead()
-    {
-        if (head == null)
-        {
+    public Head<?> getHead() {
+        if (head == null) {
             setHead(new Head<>());
         }
         return head;
@@ -246,8 +229,7 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
      * @param body
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setBody(IBody<?, ?> body)
-    {
+    public @org.jspecify.annotations.NonNull J setBody(IBody<?, ?> body) {
         this.body = (Body<?, ?>) body;
         return (J) this;
     }
@@ -259,17 +241,14 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setHead(IHead head)
-    {
+    public @org.jspecify.annotations.NonNull J setHead(IHead head) {
         this.head = (Head<?>) head;
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             add((C) head);
             add((C) body);
         }

@@ -25,18 +25,22 @@ import java.lang.annotation.*;
 /**
  * @author GedMarc
  */
-@Target(
-		{
-				ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE
-		})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface MeasurementCSS
-{
+public @interface MeasurementCSS {
 
-	double value() default CSSPropertiesFactory.DefaultIntValue;
+    double value() default CSSPropertiesFactory.DefaultIntValue;
 
-	MeasurementTypes MeasurementType() default MeasurementTypes.Pixels;
+    MeasurementTypes MeasurementType() default MeasurementTypes.Pixels;
 }

@@ -28,45 +28,32 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MouseDownAdapterTest
-        extends BaseTestClass
-{
+public class MouseDownAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        MouseDownAdapter aa = new MouseDownAdapter(test)
-        {
+        MouseDownAdapter aa = new MouseDownAdapter(test) {
             @Override
-            public Uni<Void> onMouseDown(AjaxCall call, AjaxResponse response)
-            {
-                return Uni.createFrom()
-                          .voidItem();
+            public Uni<Void> onMouseDown(AjaxCall call, AjaxResponse response) {
+                return Uni.createFrom().voidItem();
             }
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                        .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
 
     @Test
-    public void testDirective()
-    {
+    public void testDirective() {
         Div test = new DivSimple<>();
         test.setID("test");
 
-        MouseDownAdapter aa = new MouseDownAdapter(test)
-        {
+        MouseDownAdapter aa = new MouseDownAdapter(test) {
             @Override
-            public Uni<Void> onMouseDown(AjaxCall call, AjaxResponse response)
-            {
-                return Uni.createFrom()
-                          .voidItem();
+            public Uni<Void> onMouseDown(AjaxCall call, AjaxResponse response) {
+                return Uni.createFrom().voidItem();
             }
         };
         System.out.println(test.toString(0));
-
     }
-
 }

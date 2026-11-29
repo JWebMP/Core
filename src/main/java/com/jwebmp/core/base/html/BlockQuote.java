@@ -52,41 +52,37 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class BlockQuote<J extends BlockQuote<J>>
-		extends Component<ParagraphChildren, BlockQuoteAttributes, GlobalFeatures, GlobalEvents, J>
+        extends Component<ParagraphChildren, BlockQuoteAttributes, GlobalFeatures, GlobalEvents, J> {
 
-{
-	/**
-	 * Constructs a new block quote with the given text
-	 *
-	 * @param text
-	 */
-	public BlockQuote(String text)
-	{
-		this();
-		setText(text);
-	}
-	
-	/**
-	 * Constructs a new Block Quote Item
-	 */
-	public BlockQuote()
-	{
-		super(ComponentTypes.BlockQuotes);
-	}
-	
-	/**
-	 * Constructs a new block quote with the given text and footer
-	 *
-	 * @param text
-	 * @param footer
-	 */
-	public BlockQuote(String text, String footer)
-	{
-		this();
-		add(text);
-		Span d = new Span();
-		d.setTag("footer");
-		d.setText(footer);
-		add(d);
-	}
+    /**
+     * Constructs a new block quote with the given text
+     *
+     * @param text
+     */
+    public BlockQuote(String text) {
+        this();
+        setText(text);
+    }
+
+    /**
+     * Constructs a new Block Quote Item
+     */
+    public BlockQuote() {
+        super(ComponentTypes.BlockQuotes);
+    }
+
+    /**
+     * Constructs a new block quote with the given text and footer
+     *
+     * @param text
+     * @param footer
+     */
+    public BlockQuote(String text, String footer) {
+        this();
+        add(text);
+        Span d = new Span();
+        d.setTag("footer");
+        d.setText(footer);
+        add(d);
+    }
 }

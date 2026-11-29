@@ -54,16 +54,13 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since forever, was created for the jwimagemap
  */
 public class Canvas<J extends Canvas<J>>
-		extends Component<IComponentHierarchyBase<?,?>, CanvasAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag
-{
+        extends Component<IComponentHierarchyBase<?, ?>, CanvasAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag {
 
-
-	/**
-	 * Constructs a new canvas
-	 */
-	public Canvas()
-	{
-		super(ComponentTypes.Canvas);
-	}
+    /**
+     * Constructs a new canvas
+     */
+    public Canvas() {
+        super(ComponentTypes.Canvas);
+    }
 }

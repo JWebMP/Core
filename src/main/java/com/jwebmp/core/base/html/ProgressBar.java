@@ -51,15 +51,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class ProgressBar<J extends ProgressBar<J>>
-		extends Component<IComponentHierarchyBase<?,?>, ProgressBarAttributes, GlobalFeatures, GlobalEvents, J>
-{
+        extends Component<IComponentHierarchyBase<?, ?>, ProgressBarAttributes, GlobalFeatures, GlobalEvents, J> {
 
-
-	/**
-	 * Constructs a new progress bar
-	 */
-	public ProgressBar()
-	{
-		super(ComponentTypes.ProgressBar);
-	}
+    /**
+     * Constructs a new progress bar
+     */
+    public ProgressBar() {
+        super(ComponentTypes.ProgressBar);
+    }
 }

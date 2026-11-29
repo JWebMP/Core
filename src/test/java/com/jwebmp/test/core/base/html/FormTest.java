@@ -23,32 +23,26 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class FormTest
-{
+public class FormTest {
 
     Form f = new Form();
 
-    public FormTest()
-    {
-    }
+    public FormTest() {}
 
     @Test
-    public void testForm()
-    {
+    public void testForm() {
         reset();
         System.out.println(f.toString(true));
         Assertions.assertEquals("<form id=\"id\" name=\"id\"></form>", f.toString(true));
     }
 
-    private void reset()
-    {
+    private void reset() {
         f = new Form();
         f.setID("id");
     }
 
     @Test
-    public void testFormTiny()
-    {
+    public void testFormTiny() {
         reset();
         f.setTiny(true);
         System.out.println(f.toString(true));

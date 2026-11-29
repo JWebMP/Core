@@ -24,61 +24,56 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 
-
 /**
  * @author ged_m
  */
-public class ComponentDependancyBaseTest
-		extends BaseTestClass
-{
+public class ComponentDependancyBaseTest extends BaseTestClass {
 
-	public ComponentDependancyBaseTest()
-	{
-	}
+    public ComponentDependancyBaseTest() {}
 
-	@Test
-	public void testReferences()
-	{
-		com.jwebmp.core.base.ComponentDependencyBase cd = new com.jwebmp.core.base.ComponentDependencyBase(ComponentTypes.Abbreviation);
-		cd.setID("ID");
-		Assertions.assertThrows(NullPointerException.class, new Executable()
-		{
-			@Override
-			public void execute()
-			{
-				cd.addCssReference(null);
-			}
-		});
-		System.out.println(cd);
-/*		Assertions.assertEquals(
-				"{\n" + "  \"id\" : \"ID\",\n" + "  \"componentType\" : \"abbreviation\",\n" + "  \"tiny\" : false,\n" + "  " + "\"configured\"" + " : true,\n" + "  \"initialized\" : true,\n" + "  \"touched\" : false,\n" + "  " + "\"javascriptReferences\" : [ {\n" + "    \"cordovaRequired\" : false,\n" + "    \"name\" : \"AjaxEnabler\",\n" + "    \"version\" : 1.0,\n" + "    " + "\"reference\" : \"javascript/jwebswing/ajax-enabler.js\"\n" + "  } ],\n" + "  \"componentClass\" : \"com.jwebmp.core.base.ComponentDependancyBase\"\n" + "}",
-				cd.toJson());*/
-	}
+    @Test
+    public void testReferences() {
+        com.jwebmp.core.base.ComponentDependencyBase cd =
+                new com.jwebmp.core.base.ComponentDependencyBase(ComponentTypes.Abbreviation);
+        cd.setID("ID");
+        Assertions.assertThrows(NullPointerException.class, new Executable() {
+            @Override
+            public void execute() {
+                cd.addCssReference(null);
+            }
+        });
+        System.out.println(cd);
+        /*		Assertions.assertEquals(
+        "{\n" + "  \"id\" : \"ID\",\n" + "  \"componentType\" : \"abbreviation\",\n" + "  \"tiny\" : false,\n" + "  " + "\"configured\"" + " : true,\n" + "  \"initialized\" : true,\n" + "  \"touched\" : false,\n" + "  " + "\"javascriptReferences\" : [ {\n" + "    \"cordovaRequired\" : false,\n" + "    \"name\" : \"AjaxEnabler\",\n" + "    \"version\" : 1.0,\n" + "    " + "\"reference\" : \"javascript/jwebswing/ajax-enabler.js\"\n" + "  } ],\n" + "  \"componentClass\" : \"com.jwebmp.core.base.ComponentDependancyBase\"\n" + "}",
+        cd.toJson());*/
+    }
 
-	@Test
-	public void testClone()
-	{
-		com.jwebmp.core.base.ComponentDependencyBase shell = new ComponentDependencyBase(ComponentTypes.Abbreviation);
-		shell.setID("shell");
-		ComponentBase shell2 = shell.cloneComponent();
-		shell2.setID("shell2");
-		System.out.println(shell);
-		System.out.println(shell2);
-		String shellExpected = "{\n" +
-		                       "  \" id\" : \"shell\",\n"
-		                       + "  \"componentType\" : \"abbreviation\",\n"
-		                       + "  \"tiny\" : false,\n"
-		                       + "  \"configured\" : true,\n"
-		                       + "  \"initialized\" : true,\n"
-		                       + "  \"touched\" : false,\n" + "  " + "\"javascriptReferences\" : [ {\n" + "    \"cordovaRequired\" : false,\n" +
-		                       "    \"name\" : " + "\"AjaxEnabler\",\n" + "    \"version\" : 1.0,\n" + "    \"reference\" : " + "\"javascript/jwebswing/ajax-enabler.js\"\n" +
-		                       "  } ],\n" + "  \"componentClass\" : \"com.jwebmp.core.base.ComponentDependancyBase\"\n" + "}";
-		String shell2Expected = "{\n" + "  \"id\" : \"shell2\",\n" + "  \"componentType\" : \"abbreviation\",\n" + "  \"tiny\" : false,\n" + "  \"configured\" : true,\n" +
-		                        "  \"initialized\" : true,\n" + "  \"touched\" : false,\n" + "  " + "\"javascriptReferences\" : [ {\n" + "    \"cordovaRequired\" : false,\n" +
-		                        "    \"name\" : " + "\"AjaxEnabler\",\n" + "    \"version\" : 1.0,\n" + "    \"reference\" : " + "\"javascript/jwebswing/ajax-enabler.js\"\n" +
-		                        "  } ],\n" + "  \"componentClass\" : \"com.jwebmp.core.base.ComponentDependancyBase\"\n" + "}";
-		//Assertions.assertEquals(shell.toJson(), shellExpected);
-		//Assertions.assertEquals(shell2.toJson(), shell2Expected);
-	}
-
+    @Test
+    public void testClone() {
+        com.jwebmp.core.base.ComponentDependencyBase shell = new ComponentDependencyBase(ComponentTypes.Abbreviation);
+        shell.setID("shell");
+        ComponentBase shell2 = shell.cloneComponent();
+        shell2.setID("shell2");
+        System.out.println(shell);
+        System.out.println(shell2);
+        String shellExpected = "{\n" + "  \" id\" : \"shell\",\n"
+                + "  \"componentType\" : \"abbreviation\",\n"
+                + "  \"tiny\" : false,\n"
+                + "  \"configured\" : true,\n"
+                + "  \"initialized\" : true,\n"
+                + "  \"touched\" : false,\n" + "  " + "\"javascriptReferences\" : [ {\n"
+                + "    \"cordovaRequired\" : false,\n" + "    \"name\" : "
+                + "\"AjaxEnabler\",\n" + "    \"version\" : 1.0,\n" + "    \"reference\" : "
+                + "\"javascript/jwebswing/ajax-enabler.js\"\n" + "  } ],\n"
+                + "  \"componentClass\" : \"com.jwebmp.core.base.ComponentDependancyBase\"\n" + "}";
+        String shell2Expected = "{\n" + "  \"id\" : \"shell2\",\n" + "  \"componentType\" : \"abbreviation\",\n"
+                + "  \"tiny\" : false,\n" + "  \"configured\" : true,\n" + "  \"initialized\" : true,\n"
+                + "  \"touched\" : false,\n" + "  " + "\"javascriptReferences\" : [ {\n"
+                + "    \"cordovaRequired\" : false,\n" + "    \"name\" : "
+                + "\"AjaxEnabler\",\n" + "    \"version\" : 1.0,\n" + "    \"reference\" : "
+                + "\"javascript/jwebswing/ajax-enabler.js\"\n" + "  } ],\n"
+                + "  \"componentClass\" : \"com.jwebmp.core.base.ComponentDependancyBase\"\n" + "}";
+        // Assertions.assertEquals(shell.toJson(), shellExpected);
+        // Assertions.assertEquals(shell2.toJson(), shell2Expected);
+    }
 }

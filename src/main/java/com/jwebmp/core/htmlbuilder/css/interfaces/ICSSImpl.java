@@ -18,8 +18,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Map;
 
 public interface ICSSImpl<A extends java.lang.annotation.Annotation, T extends CSSImplementationClass<A, T>>
-        extends CSSImplementationClass<A, T>
-{
+        extends CSSImplementationClass<A, T> {
     /**
      * Returns all the maps of the underlying objects
      *

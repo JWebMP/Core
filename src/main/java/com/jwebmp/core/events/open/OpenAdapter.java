@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.open;
 
-
 import com.guicedee.client.*;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,35 +37,26 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class OpenAdapter<J extends OpenAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class OpenAdapter<J extends OpenAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public OpenAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public OpenAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.open, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onOpen(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             OpenAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -81,19 +71,15 @@ public abstract class OpenAdapter<J extends OpenAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
-        Set<IOnOpenService> services = IGuiceContext.instance()
-                                                    .getLoader(IOnOpenService.class, ServiceLoader.load(IOnOpenService.class));
+    private void onCall() {
+        Set<IOnOpenService> services =
+                IGuiceContext.instance().getLoader(IOnOpenService.class, ServiceLoader.load(IOnOpenService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -103,11 +89,9 @@ public abstract class OpenAdapter<J extends OpenAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnOpenService> services = IGuiceContext
-                .instance()
-                .getLoader(IOnOpenService.class, ServiceLoader.load(IOnOpenService.class));
+    private void onCreate() {
+        Set<IOnOpenService> services =
+                IGuiceContext.instance().getLoader(IOnOpenService.class, ServiceLoader.load(IOnOpenService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

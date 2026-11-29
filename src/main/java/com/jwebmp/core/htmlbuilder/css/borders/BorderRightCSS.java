@@ -34,40 +34,46 @@ import java.lang.annotation.*;
  * @since 18 Jan 2016
  * 		see http://www.w3schools.com/css/css_border.asp
  */
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface BorderRightCSS
-{
+public @interface BorderRightCSS {
 
-	/**
-	 * Sets the color of the right border
-	 *
-	 * @return
-	 */
-	ColourCSS BorderRightColor() default @ColourCSS;
+    /**
+     * Sets the color of the right border
+     *
+     * @return
+     */
+    ColourCSS BorderRightColor() default @ColourCSS;
 
-	/**
-	 * Sets the color of the right border
-	 *
-	 * @return
-	 */
-	ColourNames BorderRightColor$() default ColourNames.Unset;
+    /**
+     * Sets the color of the right border
+     *
+     * @return
+     */
+    ColourNames BorderRightColor$() default ColourNames.Unset;
 
-	/**
-	 * Sets the style of the right border
-	 *
-	 * @return
-	 */
-	BorderStyles BorderRightStyle() default BorderStyles.Unset;
+    /**
+     * Sets the style of the right border
+     *
+     * @return
+     */
+    BorderStyles BorderRightStyle() default BorderStyles.Unset;
 
-	/**
-	 * Sets the style of the right border
-	 *
-	 * @return
-	 */
-	MeasurementCSS BorderRightWidth() default @MeasurementCSS;
-
+    /**
+     * Sets the style of the right border
+     *
+     * @return
+     */
+    MeasurementCSS BorderRightWidth() default @MeasurementCSS;
 }

@@ -33,30 +33,24 @@ import io.smallrye.mutiny.Uni;
  * @author MMagon
  * @since 2012-12-30
  */
-public abstract class OnComponentLoadedEvent<J extends OnComponentLoadedEvent<J>>
-        extends Event<GlobalFeatures, J>
-{
-    public OnComponentLoadedEvent(IComponentHierarchyBase<?, ?> component)
-    {
+public abstract class OnComponentLoadedEvent<J extends OnComponentLoadedEvent<J>> extends Event<GlobalFeatures, J> {
+    public OnComponentLoadedEvent(IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.performCommand, component);
     }
 
     @Override
-    public void assignFunctionsToComponent()
-    {
-        String jQuery = "jw.env.controller.makeCall(jw.env.controller.makeEmptyArticle('" +
-                getComponent().asBase()
-                              .getID() + "','" + getClassCanonicalName() + "'," + renderVariables() + "));" + getNewLine();
+    public void assignFunctionsToComponent() {
+        String jQuery = "jw.env.controller.makeCall(jw.env.controller.makeEmptyArticle('"
+                + getComponent().asBase().getID()
+                + "','" + getClassCanonicalName() + "'," + renderVariables() + "));" + getNewLine();
 
         addQuery(new StringBuilder(jQuery));
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
         perform(call, response);
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**

@@ -1,25 +1,21 @@
 package com.jwebmp.test.implementations;
 
-
 import com.jwebmp.testing.BaseTest;
 import com.jwebmp.testing.services.ITestInstanceDestroyService;
 import com.jwebmp.testing.services.ITestInstanceInitializerService;
 import com.jwebmp.testing.services.ITestInstanceResetService;
 
 public class InstanceManagementPageTest<J extends InstanceManagementPageTest<J>>
-        implements ITestInstanceResetService<J>, ITestInstanceDestroyService<J>, ITestInstanceInitializerService<J>
-{
+        implements ITestInstanceResetService<J>, ITestInstanceDestroyService<J>, ITestInstanceInitializerService<J> {
     @Override
-    public void reset(BaseTest testInstance)
-    {
+    public void reset(BaseTest testInstance) {
         destroy(testInstance);
         initialize(testInstance);
     }
 
     @Override
-    public void destroy(BaseTest testInstance)
-    {
-  /*      if (BaseTestClass.class.isAssignableFrom(testInstance.getClass()))
+    public void destroy(BaseTest testInstance) {
+        /*      if (BaseTestClass.class.isAssignableFrom(testInstance.getClass()))
         {
             ((BaseTestClass) testInstance)
                     .getInstance()
@@ -30,15 +26,13 @@ public class InstanceManagementPageTest<J extends InstanceManagementPageTest<J>>
     }
 
     @Override
-    public void initialize(BaseTest testInstance)
-    {
+    public void initialize(BaseTest testInstance) {
         //    IGuiceContext.instance()
         //                  .inject();
     }
 
     @Override
-    public Integer sortOrder()
-    {
+    public Integer sortOrder() {
         return Integer.MIN_VALUE + 1000;
     }
 }

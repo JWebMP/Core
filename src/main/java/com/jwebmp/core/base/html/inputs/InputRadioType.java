@@ -28,49 +28,39 @@ import jakarta.validation.constraints.NotNull;
  *
  * @author GedMarc
  */
-public class InputRadioType<J extends InputRadioType<J>>
-		extends Input<InputRadioTypeAttributes, J>
-		implements InputChoiceType<J>
-{
+public class InputRadioType<J extends InputRadioType<J>> extends Input<InputRadioTypeAttributes, J>
+        implements InputChoiceType<J> {
 
+    /**
+     * Constructs a new check box
+     */
+    public InputRadioType() {
+        super(InputTypes.Radio);
+    }
 
-	/**
-	 * Constructs a new check box
-	 */
-	public InputRadioType()
-	{
-		super(InputTypes.Radio);
-	}
+    /**
+     * Sets the checkbox accordingly
+     *
+     * @param checked
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public @org.jspecify.annotations.NonNull J setChecked(boolean checked) {
+        if (checked) {
+            addAttribute(InputRadioTypeAttributes.Checked, "");
+        } else {
+            removeAttribute(InputRadioTypeAttributes.Checked);
+        }
+        return (J) this;
+    }
 
-	/**
-	 * Sets the checkbox accordingly
-	 *
-	 * @param checked
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public @org.jspecify.annotations.NonNull J setChecked(boolean checked)
-	{
-		if (checked)
-		{
-			addAttribute(InputRadioTypeAttributes.Checked, "");
-		}
-		else
-		{
-			removeAttribute(InputRadioTypeAttributes.Checked);
-		}
-		return (J) this;
-	}
-
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public @org.jspecify.annotations.NonNull J setGroup(String groupName)
-	{
-		addAttribute("name", groupName);
-		return (J) this;
-	}
-
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public @org.jspecify.annotations.NonNull J setGroup(String groupName) {
+        addAttribute("name", groupName);
+        return (J) this;
+    }
 }

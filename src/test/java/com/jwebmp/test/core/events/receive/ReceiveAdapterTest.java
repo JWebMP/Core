@@ -10,25 +10,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ReceiveAdapterTest
-        extends BaseTestClass
-{
+public class ReceiveAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        ReceiveAdapter aa = new ReceiveAdapter(test)
-        {
+        ReceiveAdapter aa = new ReceiveAdapter(test) {
             @Override
-            public void onReceive(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onReceive(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
-
 }

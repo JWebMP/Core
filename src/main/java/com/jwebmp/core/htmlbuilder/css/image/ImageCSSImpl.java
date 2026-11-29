@@ -26,54 +26,41 @@ import com.jwebmp.core.htmlbuilder.css.annotations.CSSImplementationClass;
  * @author GedMarc
  * @since 17 Jan 2016
  */
-public class ImageCSSImpl
-		extends CSSImplementationAdapter<ImageCSS, ImageCSSImpl>
-		implements CSSImplementationClass<ImageCSS, ImageCSSImpl>
+public class ImageCSSImpl extends CSSImplementationAdapter<ImageCSS, ImageCSSImpl>
+        implements CSSImplementationClass<ImageCSS, ImageCSSImpl> {
 
-{
+    private String value;
 
+    /**
+     * Constructs a new instance of the image CSS
+     */
+    public ImageCSSImpl() {}
 
-	private String value;
+    /**
+     * Constructs a new image with the given URL
+     *
+     * @param url
+     */
+    public ImageCSSImpl(String url) {
+        value = url;
+    }
 
-	/**
-	 * Constructs a new instance of the image CSS
-	 */
-	public ImageCSSImpl()
-	{
-	}
+    @Override
+    @JsonValue
+    public String toString() {
+        if (value == null || value.isEmpty()) {
+            return "";
+        } else {
+            return "url('" + value + "')";
+        }
+    }
 
-	/**
-	 * Constructs a new image with the given URL
-	 *
-	 * @param url
-	 */
-	public ImageCSSImpl(String url)
-	{
-		value = url;
-	}
-
-	@Override
-	@JsonValue
-	public String toString()
-	{
-		if (value == null || value.isEmpty())
-		{
-			return "";
-		}
-		else
-		{
-			return "url('" + value + "')";
-		}
-	}
-
-	/**
-	 * Returns the raw value
-	 *
-	 * @return
-	 */
-	public String value()
-	{
-		return value;
-	}
-
+    /**
+     * Returns the raw value
+     *
+     * @return
+     */
+    public String value() {
+        return value;
+    }
 }

@@ -57,44 +57,39 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @param <J> The Clonable object
  * @author GedMarc
  */
-public class Div<C extends GlobalChildren,
-		A extends Enum<?> & AttributeDefinitions,
-		F extends GlobalFeatures,
-		E extends GlobalEvents,
-		J extends Div<C, A, F, E, J>>
-		extends Component<C, A, F, E, J>
-		implements BodyChildren, ImageMapChildren, AreaChildren, LayoutHandler, ListItemChildren, FormChildren
-{
-	
-	
-	/**
-	 * Constructs a new Div Object
-	 */
-	public Div()
-	{
-		super(ComponentTypes.Div);
-	}
-	
-	/**
-	 * Use a different tag for this div
-	 * <p>
-	 *
-	 * @param myComponent
-	 */
-	public Div(ComponentTypes myComponent)
-	{
-		super(myComponent);
-	}
-	
-	/**
-	 * Div with in-line text
-	 *
-	 * @param text
-	 */
-	public Div(String text)
-	{
-		super(ComponentTypes.Div);
-		setText(text);
-		
-	}
+public class Div<
+                C extends GlobalChildren,
+                A extends Enum<?> & AttributeDefinitions,
+                F extends GlobalFeatures,
+                E extends GlobalEvents,
+                J extends Div<C, A, F, E, J>>
+        extends Component<C, A, F, E, J>
+        implements BodyChildren, ImageMapChildren, AreaChildren, LayoutHandler, ListItemChildren, FormChildren {
+
+    /**
+     * Constructs a new Div Object
+     */
+    public Div() {
+        super(ComponentTypes.Div);
+    }
+
+    /**
+     * Use a different tag for this div
+     * <p>
+     *
+     * @param myComponent
+     */
+    public Div(ComponentTypes myComponent) {
+        super(myComponent);
+    }
+
+    /**
+     * Div with in-line text
+     *
+     * @param text
+     */
+    public Div(String text) {
+        super(ComponentTypes.Div);
+        setText(text);
+    }
 }

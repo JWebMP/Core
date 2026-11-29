@@ -25,36 +25,24 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class CSSLineTest
-{
+public class CSSLineTest {
 
-    public CSSLineTest()
-    {
-    }
+    public CSSLineTest() {}
 
     @BeforeAll
-    public static void setUpClass()
-    {
-    }
+    public static void setUpClass() {}
 
     @AfterAll
-    public static void tearDownClass()
-    {
-    }
+    public static void tearDownClass() {}
 
     @BeforeEach
-    public void setUp()
-    {
-    }
+    public void setUp() {}
 
     @AfterEach
-    public void tearDown()
-    {
-    }
+    public void tearDown() {}
 
     @Test
-    public void testToString()
-    {
+    public void testToString() {
         System.out.println("Testing CSS Line");
         CSSLine line1 = new CSSLine("Propert1", "Value1");
         assertEquals("propert1:Value1", line1.toString());

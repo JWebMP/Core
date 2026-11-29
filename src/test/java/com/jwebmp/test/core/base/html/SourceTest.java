@@ -23,16 +23,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class SourceTest
-{
+public class SourceTest {
 
-    public SourceTest()
-    {
-    }
+    public SourceTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Audio a = new Audio("url");
         a.setID("id");
         Source s = new Source();
@@ -40,5 +36,4 @@ public class SourceTest
         a.add(s);
         System.out.println(a.toString(true));
     }
-
 }

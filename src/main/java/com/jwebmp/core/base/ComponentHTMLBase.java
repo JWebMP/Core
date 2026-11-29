@@ -40,13 +40,10 @@ import lombok.Setter;
  * @author GedMarc
  * @since 23 Apr 2016
  */
-@SuppressWarnings({"MissingClassJavaDoc",
-        "WeakerAccess",
-        "UnusedReturnValue"})
-public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends GlobalEvents, J extends ComponentHTMLBase<F, E, J>> extends
-        ComponentEventBase<F, E, J> implements
-        IComponentHTMLBase<J>
-{
+@SuppressWarnings({"MissingClassJavaDoc", "WeakerAccess", "UnusedReturnValue"})
+public abstract class ComponentHTMLBase<
+                F extends GlobalFeatures, E extends GlobalEvents, J extends ComponentHTMLBase<F, E, J>>
+        extends ComponentEventBase<F, E, J> implements IComponentHTMLBase<J> {
 
     /**
      * The actual tag string of this component
@@ -88,8 +85,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      *
      * @param componentType The type of component
      */
-    public ComponentHTMLBase(ComponentTypes componentType)
-    {
+    public ComponentHTMLBase(ComponentTypes componentType) {
         super(componentType);
         setTag(componentType.getComponentTag());
     }
@@ -101,8 +97,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      */
     @SuppressWarnings("unused")
     @NotNull
-    public IComponentHTMLBase<J> asTagBase()
-    {
+    public IComponentHTMLBase<J> asTagBase() {
         return this;
     }
 
@@ -113,8 +108,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return A complete string for the attribute
      */
     @NotNull
-    @SuppressWarnings({"unused",
-            "UnusedReturnValue"})
+    @SuppressWarnings({"unused", "UnusedReturnValue"})
     protected abstract StringBuilder renderAttributes(StringBuilder sb);
 
     protected abstract StringBuilder renderOptions(StringBuilder sb);
@@ -125,8 +119,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return If the tag must close inline
      */
     @NotNull
-    public Boolean getInlineClosingTag()
-    {
+    public Boolean getInlineClosingTag() {
         return inlineClosingTag;
     }
 
@@ -139,8 +132,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      */
     @NotNull
     @SuppressWarnings("unchecked")
-    protected J setInlineClosingTag(boolean inlineClosingTag)
-    {
+    protected J setInlineClosingTag(boolean inlineClosingTag) {
         this.inlineClosingTag = inlineClosingTag;
         return (J) this;
     }
@@ -151,14 +143,11 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @param tempStringBuilder The StringBuilder to be manipulated
      * @return The render before with the given tag
      */
-    @SuppressWarnings({"unused",
-            "UnusedReturnValue"})
+    @SuppressWarnings({"unused", "UnusedReturnValue"})
     @NotNull
-    private StringBuilder renderBeforeTag(StringBuilder tempStringBuilder)
-    {
+    private StringBuilder renderBeforeTag(StringBuilder tempStringBuilder) {
         StringBuilder beforeTag = renderBeforeTag();
-        if (beforeTag != null && beforeTag.length() > 0)
-        {
+        if (beforeTag != null && beforeTag.length() > 0) {
             tempStringBuilder.append(beforeTag);
         }
         return tempStringBuilder;
@@ -172,11 +161,9 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      */
     @SuppressWarnings("UnusedReturnValue")
     @NotNull
-    private StringBuilder renderTextBeforeChildren(StringBuilder tempStringBuilder)
-    {
+    private StringBuilder renderTextBeforeChildren(StringBuilder tempStringBuilder) {
         StringBuilder rawText = getText(0);
-        if (isRenderTextBeforeChildren() && (rawText.length() > 0))
-        {
+        if (isRenderTextBeforeChildren() && (rawText.length() > 0)) {
             tempStringBuilder.append(rawText);
         }
         return tempStringBuilder;
@@ -187,8 +174,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      *
      * @return If the text should render before children
      */
-    public boolean isRenderTextBeforeChildren()
-    {
+    public boolean isRenderTextBeforeChildren() {
         return renderTextBeforeChildren;
     }
 
@@ -199,8 +185,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return Always this object
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setRenderTextBeforeChildren(boolean renderTextBeforeChildren)
-    {
+    public @org.jspecify.annotations.NonNull J setRenderTextBeforeChildren(boolean renderTextBeforeChildren) {
         this.renderTextBeforeChildren = renderTextBeforeChildren;
         return (J) this;
     }
@@ -213,11 +198,9 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      */
     @SuppressWarnings("UnusedReturnValue")
     @NotNull
-    private StringBuilder renderTextAfterChildren(StringBuilder tempStringBuilder)
-    {
+    private StringBuilder renderTextAfterChildren(StringBuilder tempStringBuilder) {
         StringBuilder rawText = getText(0);
-        if (!isRenderTextBeforeChildren() && (rawText.length() > 0))
-        {
+        if (!isRenderTextBeforeChildren() && (rawText.length() > 0)) {
             tempStringBuilder.append(rawText);
         }
         return tempStringBuilder;
@@ -230,11 +213,9 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return The modified string builder with everything rendered before the children
      */
     @NotNull
-    private StringBuilder renderBeforeChildren(StringBuilder tempStringBuilder)
-    {
+    private StringBuilder renderBeforeChildren(StringBuilder tempStringBuilder) {
         StringBuilder beforeChildren = renderBeforeChildren();
-        if (beforeChildren != null && beforeChildren.length() > 0)
-        {
+        if (beforeChildren != null && beforeChildren.length() > 0) {
             tempStringBuilder.append(beforeChildren);
         }
         return tempStringBuilder;
@@ -245,9 +226,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      *
      * @return Custom HTML String to be inserted directly before this components tag
      */
-
-    protected StringBuilder renderBeforeChildren()
-    {
+    protected StringBuilder renderBeforeChildren() {
         return null;
     }
 
@@ -270,9 +249,11 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
         return html;
     }
 
-    *//**
- * Clears the internal html cache for this component for a new render
- *//*
+    */
+    /**
+     * Clears the internal html cache for this component for a new render
+     */
+    /*
     @Override
     public void clearHtmlCache()
     {
@@ -304,33 +285,31 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return The HTML
      */
     @NotNull
-    protected StringBuilder renderHTML(int tabCount)
-    {
+    protected StringBuilder renderHTML(int tabCount) {
 
-        if ((this instanceof Comment && isTiny()) || !renderTag)
-        {
-            return/* html = */new StringBuilder();
+        if ((this instanceof Comment && isTiny()) || !renderTag) {
+            return
+            /* html = */ new StringBuilder();
         }
 
-        if (!isConfigured() || !isInitialized())
-        {
+        if (!isConfigured() || !isInitialized()) {
             assignFunctionsToComponent();
-            if (!isConfigured())
-            {
+            if (!isConfigured()) {
                 setConfigured(true);
                 setInitialized(true);
             }
         }
-        if (true) ;//html == null)
+        if (true)
+            ; // html == null)
         {
             setCurrentTabIndents(tabCount);
             StringBuilder tempStringBuilder = new StringBuilder();
             renderBeforeTag(tempStringBuilder);
             tempStringBuilder.append(renderOpeningTag());
-            if (isInlineClosingTag())
-            {
+            if (isInlineClosingTag()) {
 
-                return /*html = */new StringBuilder(tempStringBuilder);
+                return
+                /*html = */ new StringBuilder(tempStringBuilder);
             }
 
             renderTextBeforeChildren(tempStringBuilder);
@@ -340,10 +319,9 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
             renderAfterChildren(tempStringBuilder);
             tempStringBuilder.append(renderClosingTag());
             renderAfterTag(tempStringBuilder);
-            /*html = */
-            return tempStringBuilder;
+            /*html = */ return tempStringBuilder;
         }
-        //return new StringBuilder();
+        // return new StringBuilder();
     }
 
     /**
@@ -353,11 +331,9 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return The newly modified string builder
      */
     @NotNull
-    private StringBuilder renderChildren(StringBuilder tempStringBuilder)
-    {
+    private StringBuilder renderChildren(StringBuilder tempStringBuilder) {
         StringBuilder childrenRender = renderChildren();
-        if (childrenRender != null && childrenRender.length() > 0)
-        {
+        if (childrenRender != null && childrenRender.length() > 0) {
             tempStringBuilder.append(childrenRender);
         }
         return tempStringBuilder;
@@ -371,8 +347,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      */
     @Override
     @NotNull
-    public final String getTag()
-    {
+    public final String getTag() {
         return tag;
     }
 
@@ -383,10 +358,8 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      */
     @Override
     @NotNull
-    public Boolean isClosingTag()
-    {
-        if (this instanceof NoClosingTag)
-        {
+    public Boolean isClosingTag() {
+        if (this instanceof NoClosingTag) {
             return false;
         }
         return closingTag;
@@ -399,10 +372,8 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      */
     @Override
     @NotNull
-    public Boolean isNewLineForClosingTag()
-    {
-        if (!newLineForClosingTag)
-        {
+    public Boolean isNewLineForClosingTag() {
+        if (!newLineForClosingTag) {
             return false;
         }
 
@@ -418,8 +389,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setNewLineForClosingTag(boolean newLineForClosingTag)
-    {
+    public @org.jspecify.annotations.NonNull J setNewLineForClosingTag(boolean newLineForClosingTag) {
         this.newLineForClosingTag = newLineForClosingTag;
         return (J) this;
     }
@@ -431,10 +401,8 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      */
     @Override
     @NotNull
-    public Boolean isNewLineForRawText()
-    {
+    public Boolean isNewLineForRawText() {
         return (this instanceof NoNewLineForRawText) || newLineForRawText;
-
     }
 
     /**
@@ -446,8 +414,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setClosingTag(boolean noCloseTag)
-    {
+    public @org.jspecify.annotations.NonNull J setClosingTag(boolean noCloseTag) {
         closingTag = noCloseTag;
         return (J) this;
     }
@@ -459,8 +426,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      */
     @Override
     @NotNull
-    public String toTinyString()
-    {
+    public String toTinyString() {
         return setTiny(true).toString(0);
     }
 
@@ -474,8 +440,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setTag(String tag)
-    {
+    public @org.jspecify.annotations.NonNull J setTag(String tag) {
         this.tag = tag;
         return (J) this;
     }
@@ -490,8 +455,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setTag(ComponentTypes tag)
-    {
+    public @org.jspecify.annotations.NonNull J setTag(ComponentTypes tag) {
         this.tag = tag.getComponentTag();
         return (J) this;
     }
@@ -505,23 +469,20 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      */
     @Override
     @NotNull
-    public String toString(boolean outputHtml)
-    {
+    public String toString(boolean outputHtml) {
         return toString(0);
     }
 
     @Override
     @NotNull
-    public String toString(Integer tabCount)
-    {
+    public String toString(Integer tabCount) {
         setStartOfRender(true);
         var out = String.valueOf(renderHTML(tabCount));
         return out;
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return getTag() + " - " + super.toString();
     }
 
@@ -531,9 +492,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      *
      * @return Something new to render at this phase in the generation
      */
-
-    protected StringBuilder renderChildren()
-    {
+    protected StringBuilder renderChildren() {
         return null;
     }
 
@@ -544,11 +503,9 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return The modified or final temp string builder
      */
     @NotNull
-    private StringBuilder renderAfterChildren(StringBuilder tempStringBuilder)
-    {
+    private StringBuilder renderAfterChildren(StringBuilder tempStringBuilder) {
         StringBuilder afterChildren = renderAfterChildren();
-        if (afterChildren != null && afterChildren.length() > 0)
-        {
+        if (afterChildren != null && afterChildren.length() > 0) {
             tempStringBuilder.append(afterChildren);
         }
         return tempStringBuilder;
@@ -559,8 +516,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      *
      * @return The current number of tab indents
      */
-    protected int getCurrentTabIndents()
-    {
+    protected int getCurrentTabIndents() {
         return currentTabIndents;
     }
 
@@ -573,8 +529,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setCurrentTabIndents(int currentTabIndents)
-    {
+    public @org.jspecify.annotations.NonNull J setCurrentTabIndents(int currentTabIndents) {
         this.currentTabIndents = currentTabIndents;
         return (J) this;
     }
@@ -588,8 +543,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public @org.jspecify.annotations.NonNull J setNewLineForRawText(boolean newLineForRawText)
-    {
+    public @org.jspecify.annotations.NonNull J setNewLineForRawText(boolean newLineForRawText) {
         this.newLineForRawText = newLineForRawText;
         return (J) this;
     }
@@ -599,9 +553,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      *
      * @return Custom HTML String to be inserted directly before this components tag
      */
-
-    protected StringBuilder renderAfterChildren()
-    {
+    protected StringBuilder renderAfterChildren() {
         return null;
     }
 
@@ -612,11 +564,9 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return The modified string for the tag
      */
     @NotNull
-    private StringBuilder renderAfterTag(StringBuilder tempStringBuilder)
-    {
+    private StringBuilder renderAfterTag(StringBuilder tempStringBuilder) {
         StringBuilder afterTag = renderAfterTag();
-        if (afterTag != null && afterTag.length() > 0)
-        {
+        if (afterTag != null && afterTag.length() > 0) {
             tempStringBuilder.append(afterTag);
         }
         return tempStringBuilder;
@@ -632,19 +582,16 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return The String Builder coming in
      */
     @NotNull
-    private StringBuilder renderOpeningTag()
-    {
+    private StringBuilder renderOpeningTag() {
         StringBuilder sb = new StringBuilder();
-        if (!isTiny())
-        {
+        if (!isTiny()) {
             sb.append(getCurrentTabIndentString());
         }
         sb.append(StaticStrings.STRING_SHARP_BRACE_OPEN);
         sb.append(getTag());
         renderAttributes(sb);
         renderOptions(sb);
-        if (isInlineClosingTag())
-        {
+        if (isInlineClosingTag()) {
             sb.append(StaticStrings.STRING_FORWARD_SLASH);
         }
         sb.append(StaticStrings.STRING_SHARP_BRACE_CLOSED);
@@ -659,16 +606,13 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return The original String Builder
      */
     @NotNull
-    private StringBuilder renderClosingTag()
-    {
+    private StringBuilder renderClosingTag() {
         StringBuilder sb = new StringBuilder();
-        if (isInlineClosingTag() || !isClosingTag())
-        {
+        if (isInlineClosingTag() || !isClosingTag()) {
             return sb;
         }
 
-        if (!isTiny() && isNewLineForClosingTag())
-        {
+        if (!isTiny() && isNewLineForClosingTag()) {
             sb.append(getNewLine());
             sb.append(getCurrentTabIndentString());
         }
@@ -686,8 +630,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return The current tab indentation
      */
     @NotNull
-    protected StringBuilder getCurrentTabIndentString()
-    {
+    protected StringBuilder getCurrentTabIndentString() {
         return TextUtilities.getTabString(getCurrentTabIndents());
     }
 
@@ -697,9 +640,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      *
      * @return Custom HTML String to be inserted directly before this components tag
      */
-
-    protected StringBuilder renderBeforeTag()
-    {
+    protected StringBuilder renderBeforeTag() {
         return null;
     }
 
@@ -709,9 +650,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      *
      * @return Custom HTML String to be inserted directly after this components tag
      */
-
-    protected StringBuilder renderAfterTag()
-    {
+    protected StringBuilder renderAfterTag() {
         return null;
     }
 
@@ -724,10 +663,8 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      */
     @Override
     @NotNull
-    protected StringBuilder getText(StringBuilder sb)
-    {
-        if (isInlineClosingTag())
-        {
+    protected StringBuilder getText(StringBuilder sb) {
+        if (isInlineClosingTag()) {
             return sb;
         }
         return super.getText(sb);
@@ -740,23 +677,19 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @return True if must close on the same line
      */
     @NotNull
-    protected Boolean isInlineClosingTag()
-    {
-        if (inlineClosingTag == null)
-        {
+    protected Boolean isInlineClosingTag() {
+        if (inlineClosingTag == null) {
             inlineClosingTag = false;
         }
         return inlineClosingTag;
     }
-
 
     /**
      * if the tag should render at all
      *
      * @return
      */
-    public boolean isRenderTag()
-    {
+    public boolean isRenderTag() {
         return renderTag;
     }
 
@@ -766,8 +699,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @param renderTag
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setRenderTag(boolean renderTag)
-    {
+    public @org.jspecify.annotations.NonNull J setRenderTag(boolean renderTag) {
         this.renderTag = renderTag;
         return (J) this;
     }
@@ -776,8 +708,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @see ComponentEventBase#hashCode()
      */
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
@@ -785,8 +716,7 @@ public abstract class ComponentHTMLBase<F extends GlobalFeatures, E extends Glob
      * @see ComponentEventBase#equals(Object)
      */
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

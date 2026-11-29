@@ -21,12 +21,9 @@ import com.jwebmp.core.htmlbuilder.css.backgrounds.BackgroundCSSImpl;
 import com.jwebmp.test.BaseTestClass;
 import org.junit.jupiter.api.Test;
 
-public class BackgroundCSSImplTest
-        extends BaseTestClass
-{
+public class BackgroundCSSImplTest extends BaseTestClass {
     @Test
-    public void testImpl()
-    {
+    public void testImpl() {
         BackgroundCSSImpl impl = new BackgroundCSSImpl();
         System.out.println(impl);
     }

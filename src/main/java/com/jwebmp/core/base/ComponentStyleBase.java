@@ -45,13 +45,13 @@ import java.util.Map;
  * @since 24 Apr 2016
  */
 @SuppressWarnings("MissingClassJavaDoc")
-public abstract class ComponentStyleBase<C extends GlobalChildren,
-        A extends Enum<?> & AttributeDefinitions,
-        F extends GlobalFeatures,
-        E extends GlobalEvents,
-        J extends ComponentStyleBase<C, A, F, E, J>>
-        extends ComponentHierarchyBase<C, A, F, E, J>
-        implements IComponentStyleBase<J> {
+public abstract class ComponentStyleBase<
+                C extends GlobalChildren,
+                A extends Enum<?> & AttributeDefinitions,
+                F extends GlobalFeatures,
+                E extends GlobalEvents,
+                J extends ComponentStyleBase<C, A, F, E, J>>
+        extends ComponentHierarchyBase<C, A, F, E, J> implements IComponentStyleBase<J> {
     /**
      * The CSS Object for all styling
      */
@@ -213,7 +213,8 @@ public abstract class ComponentStyleBase<C extends GlobalChildren,
      */
     @Override
     @NotNull
-    public StringBuilder renderCss(int tabCount, boolean renderOpening, boolean renderInQuotations, boolean isAjaxCall) {
+    public StringBuilder renderCss(
+            int tabCount, boolean renderOpening, boolean renderInQuotations, boolean isAjaxCall) {
         if (!isInitialized()) {
             init();
         }

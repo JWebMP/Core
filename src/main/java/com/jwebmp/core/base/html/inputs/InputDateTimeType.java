@@ -25,28 +25,22 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  *
  * @author GedMarc
  */
-public class InputDateTimeType<J extends InputDateTimeType<J>>
-		extends Input<InputButtonTypeAttributes, J>
-{
+public class InputDateTimeType<J extends InputDateTimeType<J>> extends Input<InputButtonTypeAttributes, J> {
 
+    /**
+     * Constructs a new instance of a button type
+     */
+    public InputDateTimeType() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new instance of a button type
-	 */
-	public InputDateTimeType()
-	{
-		this(null);
-	}
-
-	/**
-	 * Constructs a new button with the given text
-	 *
-	 * @param text
-	 */
-	public InputDateTimeType(String text)
-	{
-		super(InputTypes.Datetime);
-		addAttribute(InputButtonTypeAttributes.Value, text);
-	}
-
+    /**
+     * Constructs a new button with the given text
+     *
+     * @param text
+     */
+    public InputDateTimeType(String text) {
+        super(InputTypes.Datetime);
+        addAttribute(InputButtonTypeAttributes.Value, text);
+    }
 }

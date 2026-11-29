@@ -23,19 +23,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class DefinitionTest
-{
+public class DefinitionTest {
 
-    public DefinitionTest()
-    {
-    }
+    public DefinitionTest() {}
 
     @Test
-    public void testDefinition()
-    {
+    public void testDefinition() {
         Definition d = new Definition("HTML");
         System.out.println(d.toString(true));
         Assertions.assertEquals("<dfn>HTML</dfn>", d.toString(true));
     }
-
 }

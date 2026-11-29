@@ -24,8 +24,4 @@ import com.jwebmp.core.htmlbuilder.css.enumarations.CSSAnnotationType;
  * @author GedMarc
  */
 @CSSAnnotationType
-public interface ICss
-		extends CSS
-{
-
-}
+public interface ICss extends CSS {}

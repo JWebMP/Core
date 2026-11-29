@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.click;
 
-
 import com.guicedee.client.IGuiceContext;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -42,14 +41,9 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log4j2
-public abstract class ClickAdapter<J extends ClickAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements ParagraphEvents<GlobalFeatures, J>,
-        BodyEvents<GlobalFeatures, J>,
-        GlobalEvents<J>
-{
-    protected ClickAdapter()
-    {
+public abstract class ClickAdapter<J extends ClickAdapter<J>> extends Event<GlobalFeatures, J>
+        implements ParagraphEvents<GlobalFeatures, J>, BodyEvents<GlobalFeatures, J>, GlobalEvents<J> {
+    protected ClickAdapter() {
         super("ClickAdapter", EventTypes.click);
     }
 
@@ -58,34 +52,28 @@ public abstract class ClickAdapter<J extends ClickAdapter<J>>
      *
      * @param component The component this click is going to be acting on
      */
-    public ClickAdapter(IComponentHierarchyBase<?, ?> component)
-    {
+    public ClickAdapter(IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.click, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
         return onClick(call, response)
                 .onFailure()
-                .invoke(t -> log.error("fireEvent: onClick Uni failed for {}", getClass().getName(), t))
+                .invoke(t -> log.error(
+                        "fireEvent: onClick Uni failed for {}", getClass().getName(), t))
                 // Use call(...) to make onCall() an ordered side-effect without changing the item
                 .call(() -> {
-                    try
-                    {
+                    try {
                         onCall();
-                    }
-                    catch (Throwable t)
-                    {
+                    } catch (Throwable t) {
                         log.error("fireEvent: onCall() threw", t);
                         // Don’t fail the chain because a legacy onCall() may throw unexpectedly
                     }
-                    return io.smallrye.mutiny.Uni.createFrom()
-                                                 .voidItem();
-                })
-                ;
-        //.onTermination()
-        //.invoke(() -> log.info("fireEvent: terminated for {}", getClass().getName()));
+                    return io.smallrye.mutiny.Uni.createFrom().voidItem();
+                });
+        // .onTermination()
+        // .invoke(() -> log.info("fireEvent: terminated for {}", getClass().getName()));
     }
 
     /**
@@ -101,18 +89,15 @@ public abstract class ClickAdapter<J extends ClickAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
-        Set<IOnClickService> services = IGuiceContext.instance()
-                                                     .getLoader(IOnClickService.class, ServiceLoader.load(IOnClickService.class));
+    private void onCall() {
+        Set<IOnClickService> services =
+                IGuiceContext.instance().getLoader(IOnClickService.class, ServiceLoader.load(IOnClickService.class));
         services.forEach(service -> service.onCall(this));
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -122,11 +107,9 @@ public abstract class ClickAdapter<J extends ClickAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    protected void onCreate()
-    {
-        Set<IOnClickService> services = IGuiceContext
-                .instance()
-                .getLoader(IOnClickService.class, ServiceLoader.load(IOnClickService.class));
+    protected void onCreate() {
+        Set<IOnClickService> services =
+                IGuiceContext.instance().getLoader(IOnClickService.class, ServiceLoader.load(IOnClickService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

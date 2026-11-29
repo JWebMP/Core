@@ -31,62 +31,45 @@ import com.jwebmp.core.htmlbuilder.css.measurement.MeasurementCSSImpl;
  * @author GedMarc
  * @since 17 Jan 2016
  */
-public class BackgroundCSSImpl
-        extends CSSImplementationAdapter<BackgroundCSS, BackgroundCSSImpl>
-{
+public class BackgroundCSSImpl extends CSSImplementationAdapter<BackgroundCSS, BackgroundCSSImpl> {
 
-
-    @CSSDetail(cssName = "background-attachment",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundAttachment")
+    @CSSDetail(cssName = "background-attachment", cssVersion = CSSVersions.CSS21, jsName = "backgroundAttachment")
     private BackgroundAttachments backgroundAttachment;
-    @CSSDetail(cssName = "background-color",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundColor")
+
+    @CSSDetail(cssName = "background-color", cssVersion = CSSVersions.CSS21, jsName = "backgroundColor")
     private ColourCSSImpl backgroundColor;
-    @CSSDetail(cssName = "background-color",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundColor")
+
+    @CSSDetail(cssName = "background-color", cssVersion = CSSVersions.CSS21, jsName = "backgroundColor")
     private ColourNames backgroundColor$;
-    @CSSDetail(cssName = "background-image",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundImage")
+
+    @CSSDetail(cssName = "background-image", cssVersion = CSSVersions.CSS21, jsName = "backgroundImage")
     private ImageCSSImpl backgroundImage;
-    @CSSDetail(cssName = "background-image",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundImage")
+
+    @CSSDetail(cssName = "background-image", cssVersion = CSSVersions.CSS21, jsName = "backgroundImage")
     private ImageCSSImpl[] backgroundImage$;
-    @CSSDetail(cssName = "background-position",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundPosition")
+
+    @CSSDetail(cssName = "background-position", cssVersion = CSSVersions.CSS21, jsName = "backgroundPosition")
     private BackgroundPositions backgroundPosition;
-    @CSSDetail(cssName = "background-repeat",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundRepeat")
+
+    @CSSDetail(cssName = "background-repeat", cssVersion = CSSVersions.CSS21, jsName = "backgroundRepeat")
     private Repeats backgroundRepeat;
-    @CSSDetail(cssName = "background-blendmode",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundBlendmode")
+
+    @CSSDetail(cssName = "background-blendmode", cssVersion = CSSVersions.CSS21, jsName = "backgroundBlendmode")
     private BackgroundBlendMode backgroundBlendMode;
-    @CSSDetail(cssName = "background-clip",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundClip")
+
+    @CSSDetail(cssName = "background-clip", cssVersion = CSSVersions.CSS21, jsName = "backgroundClip")
     private BackgroundClip backgroundClip;
-    @CSSDetail(cssName = "background-origins",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundOrigins")
+
+    @CSSDetail(cssName = "background-origins", cssVersion = CSSVersions.CSS21, jsName = "backgroundOrigins")
     private BackgroundOrigins backgroundOrigin;
-    @CSSDetail(cssName = "background-size",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundSize")
+
+    @CSSDetail(cssName = "background-size", cssVersion = CSSVersions.CSS21, jsName = "backgroundSize")
     private BackgroundSizes backgroundSize$;
-    @CSSDetail(cssName = "background-size",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "backgroundSize")
+
+    @CSSDetail(cssName = "background-size", cssVersion = CSSVersions.CSS21, jsName = "backgroundSize")
     private MeasurementCSSImpl[] backgroundSize;
-    @CSSDetail(cssName = "background",
-            cssVersion = CSSVersions.CSS21,
-            jsName = "background")
+
+    @CSSDetail(cssName = "background", cssVersion = CSSVersions.CSS21, jsName = "background")
     private BackgroundImpl background;
 
     /**
@@ -94,9 +77,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public ColourCSSImpl getBackgroundColor()
-    {
+    public ColourCSSImpl getBackgroundColor() {
         return backgroundColor;
     }
 
@@ -105,9 +86,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundColor
      */
-
-    public void setBackgroundColor(ColourCSSImpl backgroundColor)
-    {
+    public void setBackgroundColor(ColourCSSImpl backgroundColor) {
         this.backgroundColor = backgroundColor;
     }
 
@@ -116,9 +95,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public ColourNames getBackgroundColor$()
-    {
+    public ColourNames getBackgroundColor$() {
         return backgroundColor$;
     }
 
@@ -127,9 +104,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundColor$
      */
-
-    public void setBackgroundColor$(ColourNames backgroundColor$)
-    {
+    public void setBackgroundColor$(ColourNames backgroundColor$) {
         this.backgroundColor$ = backgroundColor$;
     }
 
@@ -138,9 +113,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public ImageCSSImpl getBackgroundImage()
-    {
+    public ImageCSSImpl getBackgroundImage() {
         return backgroundImage;
     }
 
@@ -149,9 +122,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundImage
      */
-
-    public void setBackgroundImage(ImageCSSImpl backgroundImage)
-    {
+    public void setBackgroundImage(ImageCSSImpl backgroundImage) {
         this.backgroundImage = backgroundImage;
     }
 
@@ -160,9 +131,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public BackgroundPositions getBackgroundPosition()
-    {
+    public BackgroundPositions getBackgroundPosition() {
         return backgroundPosition;
     }
 
@@ -171,9 +140,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundPosition
      */
-
-    public void setBackgroundPosition(BackgroundPositions backgroundPosition)
-    {
+    public void setBackgroundPosition(BackgroundPositions backgroundPosition) {
         this.backgroundPosition = backgroundPosition;
     }
 
@@ -182,9 +149,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public Repeats getBackgroundRepeat()
-    {
+    public Repeats getBackgroundRepeat() {
         return backgroundRepeat;
     }
 
@@ -193,9 +158,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundRepeat
      */
-
-    public void setBackgroundRepeat(Repeats backgroundRepeat)
-    {
+    public void setBackgroundRepeat(Repeats backgroundRepeat) {
         this.backgroundRepeat = backgroundRepeat;
     }
 
@@ -204,9 +167,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public BackgroundBlendMode getBackgroundBlendMode()
-    {
+    public BackgroundBlendMode getBackgroundBlendMode() {
         return backgroundBlendMode;
     }
 
@@ -215,9 +176,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundBlendMode
      */
-
-    public void setBackgroundBlendMode(BackgroundBlendMode backgroundBlendMode)
-    {
+    public void setBackgroundBlendMode(BackgroundBlendMode backgroundBlendMode) {
         this.backgroundBlendMode = backgroundBlendMode;
     }
 
@@ -226,9 +185,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public BackgroundClip getBackgroundClip()
-    {
+    public BackgroundClip getBackgroundClip() {
         return backgroundClip;
     }
 
@@ -237,9 +194,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundClip
      */
-
-    public void setBackgroundClip(BackgroundClip backgroundClip)
-    {
+    public void setBackgroundClip(BackgroundClip backgroundClip) {
         this.backgroundClip = backgroundClip;
     }
 
@@ -248,9 +203,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public BackgroundOrigins getBackgroundOrigin()
-    {
+    public BackgroundOrigins getBackgroundOrigin() {
         return backgroundOrigin;
     }
 
@@ -259,9 +212,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundOrigin
      */
-
-    public void setBackgroundOrigin(BackgroundOrigins backgroundOrigin)
-    {
+    public void setBackgroundOrigin(BackgroundOrigins backgroundOrigin) {
         this.backgroundOrigin = backgroundOrigin;
     }
 
@@ -270,9 +221,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public MeasurementCSSImpl[] getBackgroundSize()
-    {
+    public MeasurementCSSImpl[] getBackgroundSize() {
         return backgroundSize;
     }
 
@@ -281,9 +230,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundSize
      */
-
-    public void setBackgroundSize(MeasurementCSSImpl[] backgroundSize)
-    {
+    public void setBackgroundSize(MeasurementCSSImpl[] backgroundSize) {
         this.backgroundSize = backgroundSize;
     }
 
@@ -292,9 +239,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public BackgroundSizes getBackgroundSize$()
-    {
+    public BackgroundSizes getBackgroundSize$() {
         return backgroundSize$;
     }
 
@@ -303,9 +248,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundSize$
      */
-
-    public void setBackgroundSize$(BackgroundSizes backgroundSize$)
-    {
+    public void setBackgroundSize$(BackgroundSizes backgroundSize$) {
         this.backgroundSize$ = backgroundSize$;
     }
 
@@ -314,9 +257,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public ImageCSSImpl[] getBackgroundImage$()
-    {
+    public ImageCSSImpl[] getBackgroundImage$() {
         return backgroundImage$;
     }
 
@@ -325,9 +266,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundImage$
      */
-
-    public void setBackgroundImage$(ImageCSSImpl[] backgroundImage$)
-    {
+    public void setBackgroundImage$(ImageCSSImpl[] backgroundImage$) {
         this.backgroundImage$ = backgroundImage$;
     }
 
@@ -336,9 +275,7 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public BackgroundAttachments getBackgroundAttachment()
-    {
+    public BackgroundAttachments getBackgroundAttachment() {
         return backgroundAttachment;
     }
 
@@ -347,9 +284,7 @@ public class BackgroundCSSImpl
      *
      * @param backgroundAttachment
      */
-
-    public void setBackgroundAttachment(BackgroundAttachments backgroundAttachment)
-    {
+    public void setBackgroundAttachment(BackgroundAttachments backgroundAttachment) {
         this.backgroundAttachment = backgroundAttachment;
     }
 
@@ -358,11 +293,8 @@ public class BackgroundCSSImpl
      *
      * @return
      */
-
-    public BackgroundImpl getBackground()
-    {
-        if (background == null)
-        {
+    public BackgroundImpl getBackground() {
+        if (background == null) {
             background = new BackgroundImpl();
         }
         return background;
@@ -373,10 +305,7 @@ public class BackgroundCSSImpl
      *
      * @param background
      */
-
-    public void setBackground(BackgroundImpl background)
-    {
+    public void setBackground(BackgroundImpl background) {
         this.background = background;
     }
-
 }

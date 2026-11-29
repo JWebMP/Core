@@ -42,29 +42,24 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @author GedMarc
  */
 public class Cite<J extends Cite<J>>
-		extends Component<IComponentHierarchyBase<?,?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
+        extends Component<IComponentHierarchyBase<?, ?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText {
 
+    /**
+     * The cite tag defines the title of a work (e.g. a book, a song, a movie, a TV show, a painting, a sculpture, etc.).
+     */
+    public Cite() {
+        this(null);
+    }
 
-	/**
-	 * The cite tag defines the title of a work (e.g. a book, a song, a movie, a TV show, a painting, a sculpture, etc.).
-	 */
-	public Cite()
-	{
-		this(null);
-	}
-
-	/**
-	 * The cite tag defines the title of a work (e.g. a book, a song, a movie, a TV show, a painting, a sculpture, etc.).
-	 *
-	 * @param citeText
-	 * 		The reference of the work
-	 */
-	public Cite(String citeText)
-	{
-		super(ComponentTypes.Cite);
-		setText(citeText);
-	}
-
+    /**
+     * The cite tag defines the title of a work (e.g. a book, a song, a movie, a TV show, a painting, a sculpture, etc.).
+     *
+     * @param citeText
+     * 		The reference of the work
+     */
+    public Cite(String citeText) {
+        super(ComponentTypes.Cite);
+        setText(citeText);
+    }
 }

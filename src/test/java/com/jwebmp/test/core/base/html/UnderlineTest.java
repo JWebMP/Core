@@ -22,20 +22,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class UnderlineTest
-{
+public class UnderlineTest {
 
-    public UnderlineTest()
-    {
-    }
+    public UnderlineTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Underline u = new Underline();
         u.setID("id");
         u.setText("underline");
         System.out.println(u.toString(true));
     }
-
 }

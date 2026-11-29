@@ -49,70 +49,62 @@ import jakarta.validation.constraints.NotNull;
  * @author GedMarc
  */
 public class Table<J extends Table<J>>
-		extends Component<TableChildren, TableAttributes, GlobalFeatures, GlobalEvents, J>
-{
+        extends Component<TableChildren, TableAttributes, GlobalFeatures, GlobalEvents, J> {
 
+    /**
+     * Constructs an Empty Table
+     */
+    public Table() {
+        super(ComponentTypes.Table.getComponentTag(), ComponentTypes.Table, false);
+    }
 
-	/**
-	 * Constructs an Empty Table
-	 */
-	public Table()
-	{
-		super(ComponentTypes.Table.getComponentTag(), ComponentTypes.Table, false);
-	}
+    /**
+     * Returns the cell spacing
+     * <p>
+     *
+     * @return
+     */
+    public int getCellSpacing() {
+        return getAttribute(TableAttributes.CellSpacing, 0);
+    }
 
-	/**
-	 * Returns the cell spacing
-	 * <p>
-	 *
-	 * @return
-	 */
-	public int getCellSpacing()
-	{
-		return getAttribute(TableAttributes.CellSpacing, 0);
-	}
+    /**
+     * Sets the cell spacing
+     * <p>
+     *
+     * @param cellSpacing
+     *
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public @org.jspecify.annotations.NonNull J setCellSpacing(int cellSpacing) {
+        addAttribute(TableAttributes.CellSpacing, cellSpacing);
+        return (J) this;
+    }
 
-	/**
-	 * Sets the cell spacing
-	 * <p>
-	 *
-	 * @param cellSpacing
-	 *
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public @org.jspecify.annotations.NonNull J setCellSpacing(int cellSpacing)
-	{
-		addAttribute(TableAttributes.CellSpacing, cellSpacing);
-		return (J) this;
-	}
+    /**
+     * Returns the cell padding
+     * <p>
+     *
+     * @return
+     */
+    public int getCellPadding() {
+        return getAttribute(TableAttributes.CellSpacing, 0);
+    }
 
-	/**
-	 * Returns the cell padding
-	 * <p>
-	 *
-	 * @return
-	 */
-	public int getCellPadding()
-	{
-		return getAttribute(TableAttributes.CellSpacing, 0);
-	}
-
-	/**
-	 * Sets the cell padding
-	 * <p>
-	 *
-	 * @param cellPadding
-	 *
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public @org.jspecify.annotations.NonNull J setCellPadding(int cellPadding)
-	{
-		addAttribute(TableAttributes.CellPadding, cellPadding);
-		return (J) this;
-	}
-
+    /**
+     * Sets the cell padding
+     * <p>
+     *
+     * @param cellPadding
+     *
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public @org.jspecify.annotations.NonNull J setCellPadding(int cellPadding) {
+        addAttribute(TableAttributes.CellPadding, cellPadding);
+        return (J) this;
+    }
 }

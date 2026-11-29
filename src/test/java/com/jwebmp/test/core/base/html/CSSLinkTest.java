@@ -30,29 +30,24 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class CSSLinkTest
-        extends BaseTestClass
-{
+public class CSSLinkTest extends BaseTestClass {
 
     CSSLink instance;
 
-    public CSSLinkTest()
-    {
+    public CSSLinkTest() {
         instance = new CSSLink("");
     }
 
     @Test
-    public void testOutput()
-    {
+    public void testOutput() {
         Page<?> page = getInstance();
-        page.getBody()
-                .add(new Comment("meh"));
-        page.getHead()
-                .add(instance);
+        page.getBody().add(new Comment("meh"));
+        page.getHead().add(instance);
         instance.addAttribute(CSSLinkAttributes.Target, "Target Frame");
         instance.addAttribute(CSSLinkAttributes.HRef, "This is a link to something");
         System.out.println(instance.toString(true));
-        String expResult = "<link href=\"This is a link to something\" rel=\"stylesheet\" target=\"Target Frame\" type=\"text/css\">";
+        String expResult =
+                "<link href=\"This is a link to something\" rel=\"stylesheet\" target=\"Target Frame\" type=\"text/css\">";
         String result = instance.toString(true);
         assertEquals(expResult, result);
 
@@ -63,9 +58,9 @@ public class CSSLinkTest
         /**
          * Test XHTML change to the tag
          */
-        instance.getPage()
-                .setBrowser(Browsers.InternetExplorer6);
-        expResult = "<link href=\"This is a link to something\" rel=\"stylesheet\" target=\"Target Frame\" type=\"text/css\">";
+        instance.getPage().setBrowser(Browsers.InternetExplorer6);
+        expResult =
+                "<link href=\"This is a link to something\" rel=\"stylesheet\" target=\"Target Frame\" type=\"text/css\">";
         instance.setTiny(false);
         result = instance.toString(true);
         System.out.println(instance.toString(true));
@@ -76,5 +71,4 @@ public class CSSLinkTest
         System.out.println(instance.toString(true));
         assertEquals(expResult, result);
     }
-
 }

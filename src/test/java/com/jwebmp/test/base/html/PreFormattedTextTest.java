@@ -24,19 +24,15 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class PreFormattedTextTest
-{
+public class PreFormattedTextTest {
 
-    public PreFormattedTextTest()
-    {
-    }
+    public PreFormattedTextTest() {}
 
     /**
      * Test of setText method, of class PreFormattedText.
      */
     @Test
-    public void testSetText()
-    {
+    public void testSetText() {
         System.out.println("setText");
         String preFormattedText = "";
         PreFormattedText instance = new PreFormattedText("pre");

@@ -25,17 +25,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class CanvasTest
-        extends BaseTestClass
-{
+public class CanvasTest extends BaseTestClass {
 
-    public CanvasTest()
-    {
-    }
+    public CanvasTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         System.out.println("neg");
         Canvas<?> c21 = new Canvas<>();
         System.out.println("asdfg");
@@ -48,5 +43,4 @@ public class CanvasTest
         System.out.println(c.toString(true));
         Assertions.assertEquals("<canvas height=\"200px\" id=\"Canvas\" width=\"200px\"></canvas>", c.toString(true));
     }
-
 }

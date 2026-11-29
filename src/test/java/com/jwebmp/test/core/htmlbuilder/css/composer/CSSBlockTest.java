@@ -30,29 +30,33 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class CSSBlockTest
-{
-    String bla = "#idOfTag {\n" + "	property1:value1;\n" + "	property1:value2;\n" + "	property2:value1;\n" + "	property2:value2;\n" + "}\n" + "\n" + ".className:active {\n" + "	property1:value1;\n" + "	property1:value2;\n" + "	property2:value1;\n" + "	property2:value2;\n" + "}\n" + "\n" + "normal-tag,\n" + "normal-tag:hover {\n" + "	property1:value1;\n" + "	property1:value2;\n" + "	property2:value1;\n" + "	property2:value2;\n" + "}\n" + "property1:value1;property1:value2;property2:value1;property2:value2;";
-    private String idTagPrettyPrint = "#idOfTag\n" + "{\n" + "	property1:value1;\n" + "	property1:value2;\n" + "	property2:value1;\n" + "	property2:value2;\n" + "}";
+public class CSSBlockTest {
+    String bla = "#idOfTag {\n" + "	property1:value1;\n" + "	property1:value2;\n" + "	property2:value1;\n"
+            + "	property2:value2;\n" + "}\n" + "\n" + ".className:active {\n" + "	property1:value1;\n"
+            + "	property1:value2;\n" + "	property2:value1;\n" + "	property2:value2;\n" + "}\n" + "\n" + "normal-tag,\n"
+            + "normal-tag:hover {\n" + "	property1:value1;\n" + "	property1:value2;\n" + "	property2:value1;\n"
+            + "	property2:value2;\n" + "}\n" + "property1:value1;property1:value2;property2:value1;property2:value2;";
+    private String idTagPrettyPrint = "#idOfTag\n" + "{\n" + "	property1:value1;\n" + "	property1:value2;\n"
+            + "	property2:value1;\n" + "	property2:value2;\n" + "}";
     private String idTagTinyPrint = "#idOfTag {property1:value1;property1:value2;property2:value1;property2:value2;}";
-    private String classNamePrettyPrint = ".className:active\n" + "{\n" + "	property1:value1;\n" + "	property1:value2;\n" + "	property2:value1;\n" + "	property2:value2;\n" + "}";
-    private String classNameTinyPrint = ".className:active{property1:value1;property1:value2;property2:value1;property2:value2;}";
-    private String tagBlockPrettyPrint = "#normal-tag-active-ID:active,.normal-tag-link-class:link,normal-tag:hover\n" + "{\n" + "	property1:value1;\n" + "	property1:value2;\n" + "	property2:value1;\n" + "	property2:value2;\n" + "}";
-    private String tagBlockTinyPrint = "#normal-tag-active-ID:active,.normal-tag-link-class:link,normal-tag:hover{property1:value1;property1:value2;property2:value1;property2:value2;}";
+    private String classNamePrettyPrint = ".className:active\n" + "{\n" + "	property1:value1;\n"
+            + "	property1:value2;\n" + "	property2:value1;\n" + "	property2:value2;\n" + "}";
+    private String classNameTinyPrint =
+            ".className:active{property1:value1;property1:value2;property2:value1;property2:value2;}";
+    private String tagBlockPrettyPrint = "#normal-tag-active-ID:active,.normal-tag-link-class:link,normal-tag:hover\n"
+            + "{\n" + "	property1:value1;\n" + "	property1:value2;\n" + "	property2:value1;\n" + "	property2:value2;\n"
+            + "}";
+    private String tagBlockTinyPrint =
+            "#normal-tag-active-ID:active,.normal-tag-link-class:link,normal-tag:hover{property1:value1;property1:value2;property2:value1;property2:value2;}";
     private String inlinePrint = "property1:value1;property1:value2;property2:value1;property2:value2;";
 
-    public CSSBlockTest()
-    {
-    }
+    public CSSBlockTest() {}
 
     @Test
-    public void add()
-    {
-    }
+    public void add() {}
 
     @Test
-    public void testActiveClass()
-    {
+    public void testActiveClass() {
         CSSBlock cssIDComponentBlockActive = new CSSBlock("className");
         cssIDComponentBlockActive.setBlockType(CSSTypes.Active);
         cssIDComponentBlockActive.setBlockIdentifer(CSSBlockIdentifier.Class);
@@ -66,17 +70,14 @@ public class CSSBlockTest
         System.out.println("Starting Tiny HTML Test");
 
         System.out.println(cssIDComponentBlockActive.toString());
-        //System.out.println(classNameTinyPrint);
-        if (!cssIDComponentBlockActive.toString()
-                .equals(classNameTinyPrint))
-        {
+        // System.out.println(classNameTinyPrint);
+        if (!cssIDComponentBlockActive.toString().equals(classNameTinyPrint)) {
             //            fail("The CSS Block  for class [Tiny HTML]");
         }
     }
 
     @Test
-    public void testLinkedBlocks()
-    {
+    public void testLinkedBlocks() {
         CSSBlock cssTagComponent = new CSSBlock("normal-tag");
         CSSBlock cssTagComponent2 = new CSSBlock("normal-tag-active-ID");
         CSSBlock cssTagComponent3 = new CSSBlock("normal-tag-link-class");
@@ -94,24 +95,18 @@ public class CSSBlockTest
         cssTagComponent.addLinkedBlock(cssTagComponent2);
         cssTagComponent.addLinkedBlock(cssTagComponent3);
         System.out.println(cssTagComponent.toString());
-        if (!cssTagComponent.toString()
-                .equals(tagBlockPrettyPrint))
-        {
+        if (!cssTagComponent.toString().equals(tagBlockPrettyPrint)) {
             fail("The Linked blocks is not building properly");
         }
 
         System.out.println(cssTagComponent);
-        if (!cssTagComponent.toString()
-                .equals(tagBlockTinyPrint))
-        {
+        if (!cssTagComponent.toString().equals(tagBlockTinyPrint)) {
             //            fail("The CSS Block for Type ID and Active is not sorting or building properly [Tiny HTML]");
         }
-
     }
 
     @Test
-    public void testInline()
-    {
+    public void testInline() {
         CSSBlock cssInLineComponent = new CSSBlock();
         cssInLineComponent.add(null);
         cssInLineComponent.add(new CSSLine("property2:value2"));
@@ -119,16 +114,13 @@ public class CSSBlockTest
         cssInLineComponent.add(new CSSLine("property1:value1"));
         cssInLineComponent.add(new CSSLine("property1:value2"));
         System.out.println(cssInLineComponent.toString());
-        if (!cssInLineComponent.toString()
-                .equals(inlinePrint))
-        {
+        if (!cssInLineComponent.toString().equals(inlinePrint)) {
             fail("The CSS Block for Inline is not building properly");
         }
     }
 
     @Test
-    public void testDefaultSorting()
-    {
+    public void testDefaultSorting() {
         System.out.println("Starting testing the block builder");
         GregorianCalendar date = new GregorianCalendar();
         CSSBlock cssIDComponentBlock = new CSSBlock("idOfTag");
@@ -138,14 +130,11 @@ public class CSSBlockTest
         cssIDComponentBlock.add(new CSSLine("property1:value1"));
         cssIDComponentBlock.add(new CSSLine("property1:value2"));
         System.out.println("" + cssIDComponentBlock);
-        System.out.println(cssIDComponentBlock.toString()
-                .equals(idTagPrettyPrint));
+        System.out.println(cssIDComponentBlock.toString().equals(idTagPrettyPrint));
         assertEquals(cssIDComponentBlock.toString(), idTagPrettyPrint);
         System.out.println("Starting Tiny HTML Test");
         System.out.println(cssIDComponentBlock);
-        if (!cssIDComponentBlock.toString()
-                .equals(idTagTinyPrint))
-        {
+        if (!cssIDComponentBlock.toString().equals(idTagTinyPrint)) {
             //            fail("The CSS Block for Type ID and Active is not sorting or building properly [Tiny HTML]");
         }
     }

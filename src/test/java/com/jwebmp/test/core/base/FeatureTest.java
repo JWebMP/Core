@@ -23,20 +23,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author ged_m
  */
-public class FeatureTest
-        extends BaseTestClass
-{
+public class FeatureTest extends BaseTestClass {
 
-    public FeatureTest()
-    {
-    }
+    public FeatureTest() {}
 
     @Test
-    public void testFeature()
-    {
+    public void testFeature() {
         ComponentFeatureBase f = getFeature();
-        //f.preConfigure();
+        // f.preConfigure();
         System.out.println(f.toString());
     }
-
 }

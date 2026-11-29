@@ -23,20 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class TableFooterGroupTest
-{
+public class TableFooterGroupTest {
 
-    public TableFooterGroupTest()
-    {
-    }
+    public TableFooterGroupTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         TableFooterGroup tf = new TableFooterGroup();
         tf.setID("id");
         System.out.println(tf.toString(true));
         Assertions.assertEquals("" + "<tfoot id=\"id\"></tfoot>", tf.toString(true));
     }
-
 }

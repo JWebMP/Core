@@ -24,20 +24,15 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class StrongTest
-{
+public class StrongTest {
 
-    public StrongTest()
-    {
-    }
+    public StrongTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Strong s = new Strong("strong");
         s.setID("id");
         System.out.println(s.toString(true));
         assertEquals("" + "<strong id=\"id\">strong</strong>", s.toString(true));
     }
-
 }

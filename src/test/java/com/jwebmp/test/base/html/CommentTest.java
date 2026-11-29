@@ -24,15 +24,11 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class CommentTest
-{
-    public CommentTest()
-    {
-    }
+public class CommentTest {
+    public CommentTest() {}
 
     @Test
-    public void testtoString()
-    {
+    public void testtoString() {
         Comment comment = new Comment("This is the comment");
         String expected = "<!-- This is the comment -->";
         comment.setTiny(false);
@@ -42,8 +38,7 @@ public class CommentTest
     }
 
     @Test
-    public void testTinytoString()
-    {
+    public void testTinytoString() {
         Comment comment = new Comment("This is the comment");
         comment = new Comment("This is not supposed to render");
         String expected = "";

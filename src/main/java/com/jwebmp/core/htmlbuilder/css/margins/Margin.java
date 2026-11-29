@@ -28,67 +28,74 @@ import java.lang.annotation.*;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface Margin
-{
+public @interface Margin {
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MeasurementCSS MarginRight() default @MeasurementCSS;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MeasurementCSS MarginRight() default @MeasurementCSS;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MarginSetting MarginRight$() default MarginSetting.Unset;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MarginSetting MarginRight$() default MarginSetting.Unset;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MeasurementCSS MarginLeft() default @MeasurementCSS;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MeasurementCSS MarginLeft() default @MeasurementCSS;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MarginSetting MarginLeft$() default MarginSetting.Unset;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MarginSetting MarginLeft$() default MarginSetting.Unset;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MeasurementCSS MarginTop() default @MeasurementCSS;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MeasurementCSS MarginTop() default @MeasurementCSS;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MarginSetting MarginTop$() default MarginSetting.Unset;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MarginSetting MarginTop$() default MarginSetting.Unset;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MeasurementCSS MarginBottom() default @MeasurementCSS;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MeasurementCSS MarginBottom() default @MeasurementCSS;
 
-	/**
-	 * The CSS margin properties set the size of the white space OUTSIDE the border.
-	 *
-	 * @return
-	 */
-	MarginSetting MarginBottom$() default MarginSetting.Unset;
+    /**
+     * The CSS margin properties set the size of the white space OUTSIDE the border.
+     *
+     * @return
+     */
+    MarginSetting MarginBottom$() default MarginSetting.Unset;
 }

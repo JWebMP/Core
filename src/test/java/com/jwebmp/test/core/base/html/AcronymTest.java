@@ -25,32 +25,23 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class AcronymTest
-{
+public class AcronymTest {
 
-    public AcronymTest()
-    {
-    }
+    public AcronymTest() {}
 
     @Test
-    public void testDefault()
-    {
+    public void testDefault() {
         Acronym acr = new Acronym("This is my acronym");
-        acr.getPage()
-                .setBrowser(Browsers.InternetExplorer6);
+        acr.getPage().setBrowser(Browsers.InternetExplorer6);
         System.out.println(acr.toString(true));
         assertEquals("<acronym>This is my acronym</acronym>", acr.toString(true));
-
     }
 
     @Test
-    public void testHTML5()
-    {
+    public void testHTML5() {
         Acronym acr = new Acronym("This is my acronym");
-        acr.getPage()
-                .setBrowser(Browsers.InternetExplorer9);
+        acr.getPage().setBrowser(Browsers.InternetExplorer9);
         System.out.println(acr.toString(true));
         assertEquals("<abbr>This is my acronym</abbr>", acr.toString(true));
     }
-
 }

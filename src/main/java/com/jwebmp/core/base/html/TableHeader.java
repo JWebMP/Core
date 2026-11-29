@@ -64,27 +64,23 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Forever
  */
 public class TableHeader<J extends TableHeader<J>>
-		extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements TableChildren, TableRowChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
+        extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements TableChildren, TableRowChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText {
 
+    /**
+     * Constructs an empty Table Header
+     */
+    public TableHeader() {
+        this(null);
+    }
 
-	/**
-	 * Constructs an empty Table Header
-	 */
-	public TableHeader()
-	{
-		this(null);
-	}
-
-	/**
-	 * Constructs a new header with the given text
-	 *
-	 * @param headerText
-	 */
-	public TableHeader(String headerText)
-	{
-		super(ComponentTypes.TableHeader);
-		setText(headerText);
-	}
+    /**
+     * Constructs a new header with the given text
+     *
+     * @param headerText
+     */
+    public TableHeader(String headerText) {
+        super(ComponentTypes.TableHeader);
+        setText(headerText);
+    }
 }

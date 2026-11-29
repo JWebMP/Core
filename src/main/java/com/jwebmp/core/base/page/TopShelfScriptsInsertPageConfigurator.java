@@ -31,35 +31,28 @@ import java.util.Collection;
 import java.util.List;
 
 public class TopShelfScriptsInsertPageConfigurator
-		extends RequirementsPriorityAbstractInsertPageConfigurator<TopShelfScriptsInsertPageConfigurator>
-{
-	public TopShelfScriptsInsertPageConfigurator()
-	{
-		//No config required
-	}
+        extends RequirementsPriorityAbstractInsertPageConfigurator<TopShelfScriptsInsertPageConfigurator> {
+    public TopShelfScriptsInsertPageConfigurator() {
+        // No config required
+    }
 
-	@Override
-	public Integer sortOrder()
-	{
-		return Integer.MAX_VALUE - 9;
-	}
+    @Override
+    public Integer sortOrder() {
+        return Integer.MAX_VALUE - 9;
+    }
 
-	@NotNull
-	@Override
-	public IPage<?> configure(IPage<?> pageIn)
-	{
-		Page page = (Page)pageIn;
-		if (!page.isConfigured() && enabled())
-		{
-			List<IComponentHierarchyBase<?, ?>> reqs = getPriorityRequirements(page, RequirementsPriority.Top_Shelf, new ArrayList<>(), true, true);
-			if (!reqs.isEmpty())
-			{
-				page.getHead()
-				    .add(new Comment<>("Priority [" + RequirementsPriority.Top_Shelf + "] Values"));
-			}
-			reqs.forEach(a-> page.getHead()
-		                     .add((HeadChildren) a));
-		}
-		return page;
-	}
+    @NotNull
+    @Override
+    public IPage<?> configure(IPage<?> pageIn) {
+        Page page = (Page) pageIn;
+        if (!page.isConfigured() && enabled()) {
+            List<IComponentHierarchyBase<?, ?>> reqs =
+                    getPriorityRequirements(page, RequirementsPriority.Top_Shelf, new ArrayList<>(), true, true);
+            if (!reqs.isEmpty()) {
+                page.getHead().add(new Comment<>("Priority [" + RequirementsPriority.Top_Shelf + "] Values"));
+            }
+            reqs.forEach(a -> page.getHead().add((HeadChildren) a));
+        }
+        return page;
+    }
 }

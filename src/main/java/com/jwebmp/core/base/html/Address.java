@@ -59,26 +59,22 @@ import java.io.Serializable;
  * @author MMagon
  */
 public class Address<J extends Address<J>>
-		extends Component<AddressChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements NoNewLineBeforeClosingTag, NoNewLineForRawText, Serializable
-{
-	/**
-	 * Constructs a new instance of address
-	 */
-	public Address()
-	{
-		this(null);
-	}
+        extends Component<AddressChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements NoNewLineBeforeClosingTag, NoNewLineForRawText, Serializable {
+    /**
+     * Constructs a new instance of address
+     */
+    public Address() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new address, usually displayed in italic
-	 *
-	 * @param address
-	 */
-	public Address(String address)
-	{
-		super(ComponentTypes.Address.getComponentTag(), ComponentTypes.Address);
-		setText(address);
-	}
-
+    /**
+     * Constructs a new address, usually displayed in italic
+     *
+     * @param address
+     */
+    public Address(String address) {
+        super(ComponentTypes.Address.getComponentTag(), ComponentTypes.Address);
+        setText(address);
+    }
 }

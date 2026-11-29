@@ -22,18 +22,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class VariableTest
-{
+public class VariableTest {
 
-    public VariableTest()
-    {
-    }
+    public VariableTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         Variable v = new Variable("variable text");
         System.out.println(v.toString(true));
     }
-
 }

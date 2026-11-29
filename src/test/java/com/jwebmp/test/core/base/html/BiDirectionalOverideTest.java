@@ -21,21 +21,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author MMagon
  */
-public class BiDirectionalOverideTest
-{
+public class BiDirectionalOverideTest {
 
-	public BiDirectionalOverideTest()
-	{
-	}
+    public BiDirectionalOverideTest() {}
 
-	@Test
-	public void testGetText()
-	{
-	}
+    @Test
+    public void testGetText() {}
 
-	@Test
-	public void testSetText()
-	{
-	}
-
+    @Test
+    public void testSetText() {}
 }

@@ -23,22 +23,16 @@ import org.junit.jupiter.api.Test;
 /**
  * @author MMagon
  */
-public class BoldTest
-{
+public class BoldTest {
 
-    public BoldTest()
-    {
-    }
+    public BoldTest() {}
 
     @Test
-    public void testBoldRender()
-    {
+    public void testBoldRender() {
         Bold b = new Bold();
         b.setID("ID");
         b.setText("Bold Text");
         System.out.println(b.toString(true));
         Assertions.assertEquals("<b>Bold Text</b>", b.toString(true));
-
     }
-
 }

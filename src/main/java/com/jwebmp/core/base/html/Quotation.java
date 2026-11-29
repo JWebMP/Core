@@ -53,19 +53,16 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @since Mar 1, 2015
  */
 public class Quotation<J extends Quotation<J>>
-		extends Component<GlobalChildren, QuotationAttributes, GlobalFeatures, GlobalEvents, J>
-		implements ParagraphChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText
-{
+        extends Component<GlobalChildren, QuotationAttributes, GlobalFeatures, GlobalEvents, J>
+        implements ParagraphChildren, NoNewLineBeforeClosingTag, NoNewLineForRawText {
 
-
-	/**
-	 * Constructs a new Quotation
-	 *
-	 * @param text
-	 * 		Specifies the quotation text
-	 */
-	public Quotation(String text)
-	{
-		super(ComponentTypes.Quotation);
-	}
+    /**
+     * Constructs a new Quotation
+     *
+     * @param text
+     * 		Specifies the quotation text
+     */
+    public Quotation(String text) {
+        super(ComponentTypes.Quotation);
+    }
 }

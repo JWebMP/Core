@@ -23,20 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class CiteTest
-{
+public class CiteTest {
 
-    public CiteTest()
-    {
-    }
+    public CiteTest() {}
 
     @Test
-    public void testCite()
-    {
+    public void testCite() {
         Cite c = new Cite("Reference");
         c.setID("ID");
         System.out.println(c.toString(true));
         Assertions.assertEquals("<cite id=\"ID\">Reference</cite>", c.toString(true));
     }
-
 }

@@ -25,16 +25,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class SelectTest
-{
+public class SelectTest {
 
-    public SelectTest()
-    {
-    }
+    public SelectTest() {}
 
     @Test
-    public void testOptionGroups()
-    {
+    public void testOptionGroups() {
         Select s = new Select();
         Option o = new Option("Option");
         OptionGroup op = new OptionGroup("Option Group");
@@ -47,11 +43,10 @@ public class SelectTest
         System.out.println(s.toString(true));
 
         Assertions.assertEquals(
-                "<select id=\"id\" name=\"id\">\n" +
-                        "\t<optgroup label=\"Option Group\">\n" +
-                        "\t\t<option id=\"id\" label=\"Option\" value=\"Option\">Option</option>\n" +
-                        "\t</optgroup>\n" +
-                        "</select>",
+                "<select id=\"id\" name=\"id\">\n" + "\t<optgroup label=\"Option Group\">\n"
+                        + "\t\t<option id=\"id\" label=\"Option\" value=\"Option\">Option</option>\n"
+                        + "\t</optgroup>\n"
+                        + "</select>",
                 s.toString(true));
     }
 }

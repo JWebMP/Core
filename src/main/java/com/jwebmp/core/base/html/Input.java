@@ -75,8 +75,7 @@ import java.util.Objects;
  */
 public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, J>>
         extends Component<IComponentHierarchyBase<?, ?>, A, GlobalFeatures, GlobalEvents, J>
-        implements ParagraphChildren, FormChildren, ListItemChildren
-{
+        implements ParagraphChildren, FormChildren, ListItemChildren {
     /**
      * The input type of this input tag
      */
@@ -85,8 +84,7 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     /**
      * Constructs a blank instance of input - generally not recommended.
      */
-    public Input()
-    {
+    public Input() {
         this(null);
     }
 
@@ -96,34 +94,24 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      *
      * @param inputType
      */
-    public Input(InputTypes inputType)
-    {
+    public Input(InputTypes inputType) {
         super(ComponentTypes.Input);
         setRenderIDAttribute(true);
-        if (inputType != null)
-        {
+        if (inputType != null) {
             this.inputType = inputType;
-            addAttribute(GlobalAttributes.Type, getInputType().name()
-                                                              .toLowerCase());
+            addAttribute(GlobalAttributes.Type, getInputType().name().toLowerCase());
             addAttribute(GlobalAttributes.Name, getID());
         }
-        if (!getInlineClosingTag() && getPage().getHtmlVersion()
-                                               .name()
-                                               .startsWith("X") || !"select".equals(getTag()))
-        {
+        if (!getInlineClosingTag() && getPage().getHtmlVersion().name().startsWith("X") || !"select".equals(getTag())) {
             setInlineClosingTag(true);
-
         }
         setClosingTag(false);
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
-            if (getText() != null && !getText().isEmpty())
-            {
+    protected void preConfigure() {
+        if (!isConfigured()) {
+            if (getText() != null && !getText().isEmpty()) {
                 setInlineClosingTag(false);
             }
         }
@@ -136,8 +124,7 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      *
      * @return
      */
-    public final InputTypes getInputType()
-    {
+    public final InputTypes getInputType() {
         return inputType;
     }
 
@@ -149,8 +136,7 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setInputType(InputTypes inputType)
-    {
+    public @org.jspecify.annotations.NonNull J setInputType(InputTypes inputType) {
         this.inputType = inputType;
         addAttribute(GlobalAttributes.Type, inputType.toString());
         return (J) this;
@@ -158,25 +144,22 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
 
     @Override
     @NotNull
-    public @org.jspecify.annotations.NonNull J setID(String id)
-    {
+    public @org.jspecify.annotations.NonNull J setID(String id) {
         setName(id);
         return super.setID(id);
     }
 
     @Override
-    public @org.jspecify.annotations.NonNull J setName(String name)
-    {
+    public @org.jspecify.annotations.NonNull J setName(String name) {
         addAttribute(GlobalAttributes.Name, name);
         addAttribute(GlobalAttributes.ID, name);
-        //addAttribute("#" + name, "ngModel");
+        // addAttribute("#" + name, "ngModel");
         return super.setName(name);
     }
 
     @NotNull
     @Override
-    public String getName()
-    {
+    public String getName() {
         return getAttribute(GlobalAttributes.Name);
     }
 
@@ -186,8 +169,7 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setRequired()
-    {
+    public @org.jspecify.annotations.NonNull J setRequired() {
         addAttribute("required", StaticStrings.STRING_EMPTY);
         return (J) this;
     }
@@ -199,13 +181,11 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setMinimumLength(int minLength)
-    {
+    public @org.jspecify.annotations.NonNull J setMinimumLength(int minLength) {
         addAttribute("data-minlength", Integer.toString(minLength));
         addAttribute("minlength", Integer.toString(minLength));
         return (J) this;
     }
-
 
     /**
      * Sets the minimum length of this input
@@ -214,8 +194,7 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setMinimum(int minimum)
-    {
+    public @org.jspecify.annotations.NonNull J setMinimum(int minimum) {
         addAttribute("data-min", Integer.toString(minimum));
         addAttribute("min", Integer.toString(minimum));
         return (J) this;
@@ -228,13 +207,11 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setMinimum(double minimum)
-    {
+    public @org.jspecify.annotations.NonNull J setMinimum(double minimum) {
         addAttribute("data-min", Double.toString(minimum));
         addAttribute("min", Double.toString(minimum));
         return (J) this;
     }
-
 
     /**
      * Sets the minimum length of this input
@@ -243,14 +220,12 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setMaximumLength(int minLength)
-    {
+    public @org.jspecify.annotations.NonNull J setMaximumLength(int minLength) {
         addAttribute("data-maxlength", Integer.toString(minLength));
         addAttribute("maxlength", Integer.toString(minLength));
         return (J) this;
     }
 
-
     /**
      * Sets the minimum length of this input
      *
@@ -258,14 +233,12 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setMaximum(int max)
-    {
+    public @org.jspecify.annotations.NonNull J setMaximum(int max) {
         addAttribute("data-max", Integer.toString(max));
         addAttribute("max", Integer.toString(max));
         return (J) this;
     }
 
-
     /**
      * Sets the minimum length of this input
      *
@@ -273,8 +246,7 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setMaximum(double max)
-    {
+    public @org.jspecify.annotations.NonNull J setMaximum(double max) {
         addAttribute("data-max", Double.toString(max));
         addAttribute("max", Double.toString(max));
         return (J) this;
@@ -287,8 +259,7 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setPlaceholder(String placeholder)
-    {
+    public @org.jspecify.annotations.NonNull J setPlaceholder(String placeholder) {
         addAttribute("placeholder", placeholder);
         return (J) this;
     }
@@ -300,14 +271,12 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setValue(String value)
-    {
+    public @org.jspecify.annotations.NonNull J setValue(String value) {
         addAttribute("value", value);
         return (J) this;
     }
 
-    public String getValue()
-    {
+    public String getValue() {
         return getAttribute("value");
     }
 
@@ -318,14 +287,10 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setPattern(String pattern, boolean raw)
-    {
-        if (raw)
-        {
+    public @org.jspecify.annotations.NonNull J setPattern(String pattern, boolean raw) {
+        if (raw) {
             addAttribute("pattern", pattern);
-        }
-        else
-        {
+        } else {
             setPattern(pattern);
         }
         return (J) this;
@@ -338,25 +303,20 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setPattern(String angularPatternName)
-    {
+    public @org.jspecify.annotations.NonNull J setPattern(String angularPatternName) {
         addAttribute("pattern", angularPatternName);
         return (J) this;
     }
 
     @Override
-    public boolean equals(Object o)
-    {
-        if (this == o)
-        {
+    public boolean equals(Object o) {
+        if (this == o) {
             return true;
         }
-        if (!(o instanceof Input))
-        {
+        if (!(o instanceof Input)) {
             return false;
         }
-        if (!super.equals(o))
-        {
+        if (!super.equals(o)) {
             return false;
         }
         Input<?, ?> input = (Input<?, ?>) o;
@@ -364,9 +324,7 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return Objects.hash(super.hashCode(), getInputType());
     }
-
 }

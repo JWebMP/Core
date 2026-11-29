@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.dropover;
 
-
 import com.guicedee.client.IGuiceContext;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,36 +37,27 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class DropOverAdapter<J extends DropOverAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class DropOverAdapter<J extends DropOverAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public DropOverAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public DropOverAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.drop, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onDropOver(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             DropOverAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -82,19 +72,15 @@ public abstract class DropOverAdapter<J extends DropOverAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnDropOverService> services = IGuiceContext.instance()
-                                                        .getLoader(IOnDropOverService.class, ServiceLoader.load(IOnDropOverService.class));
+                .getLoader(IOnDropOverService.class, ServiceLoader.load(IOnDropOverService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -104,13 +90,9 @@ public abstract class DropOverAdapter<J extends DropOverAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnDropOverService> services = IGuiceContext
-                .instance()
+    private void onCreate() {
+        Set<IOnDropOverService> services = IGuiceContext.instance()
                 .getLoader(IOnDropOverService.class, ServiceLoader.load(IOnDropOverService.class));
         services.forEach(service -> service.onCreate(this));
     }
-
-
 }

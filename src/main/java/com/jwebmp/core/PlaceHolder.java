@@ -8,16 +8,12 @@ import com.jwebmp.core.base.html.DivSimple;
  * @author GedMarc
  * @since 10 Apr 2017
  */
-public class PlaceHolder<J extends PlaceHolder<J>>
-		extends DivSimple<J>
-{
+public class PlaceHolder<J extends PlaceHolder<J>> extends DivSimple<J> {
 
-
-	/*
-	 * Constructs a new PlaceHolder with the given ID
-	 */
-	public PlaceHolder(String id)
-	{
-		setID(id);
-	}
+    /*
+     * Constructs a new PlaceHolder with the given ID
+     */
+    public PlaceHolder(String id) {
+        setID(id);
+    }
 }

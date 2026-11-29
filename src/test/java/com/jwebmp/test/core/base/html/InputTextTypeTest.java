@@ -25,24 +25,19 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class InputTextTypeTest
-{
+public class InputTextTypeTest {
 
-    public InputTextTypeTest()
-    {
-    }
+    public InputTextTypeTest() {}
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         InputTextType itt = new InputTextType();
         itt.addAttribute(InputTextAttributes.Form, "form");
         System.out.println(itt.toString(true));
     }
 
     @Test
-    public void testCheckBox()
-    {
+    public void testCheckBox() {
         InputCheckBoxType<?> itt = new InputCheckBoxType();
         itt.setText("text");
         System.out.println(itt.toString(true));

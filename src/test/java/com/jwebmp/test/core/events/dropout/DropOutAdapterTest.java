@@ -27,25 +27,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class DropOutAdapterTest
-        extends BaseTestClass
-{
+public class DropOutAdapterTest extends BaseTestClass {
     @Test
-    public void test()
-    {
+    public void test() {
         Div test = new DivSimple<>();
         test.setID("test");
-        DropOutAdapter aa = new DropOutAdapter(test)
-        {
+        DropOutAdapter aa = new DropOutAdapter(test) {
             @Override
-            public void onDropOut(AjaxCall call, AjaxResponse response)
-            {
-
-            }
+            public void onDropOut(AjaxCall call, AjaxResponse response) {}
         };
         test.addEvent(aa.setID("test"));
-        assertTrue(!test.getEvents()
-                .isEmpty());
+        assertTrue(!test.getEvents().isEmpty());
     }
-
 }

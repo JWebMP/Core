@@ -30,113 +30,99 @@ import com.jwebmp.core.htmlbuilder.css.measurement.MeasurementCSSImpl;
  * @since 18 Jan 2016
  */
 @SuppressWarnings("unused")
-public class TextShadowsCSSImpl
-		extends CSSImplementationAdapter<TextShadows, TextShadowsCSSImpl>
-		implements CSSImplementationClass<TextShadows, TextShadowsCSSImpl>
-{
+public class TextShadowsCSSImpl extends CSSImplementationAdapter<TextShadows, TextShadowsCSSImpl>
+        implements CSSImplementationClass<TextShadows, TextShadowsCSSImpl> {
 
+    @CSSDetail(cssName = "h-shadow", cssVersion = CSSVersions.CSS21)
+    private MeasurementCSSImpl hShadow;
 
-	@CSSDetail(cssName = "h-shadow",
-			cssVersion = CSSVersions.CSS21)
-	private MeasurementCSSImpl hShadow;
-	@CSSDetail(cssName = "v-shadow",
-			cssVersion = CSSVersions.CSS21)
-	private MeasurementCSSImpl vShadow;
-	@CSSDetail(cssName = "blur-radius",
-			cssVersion = CSSVersions.CSS21)
-	private MeasurementCSSImpl blurRadius;
-	@CSSDetail(cssName = "color",
-			cssVersion = CSSVersions.CSS21)
-	private ColourCSSImpl color;
+    @CSSDetail(cssName = "v-shadow", cssVersion = CSSVersions.CSS21)
+    private MeasurementCSSImpl vShadow;
 
-	/**
-	 * Constructs a new text shadow instance
-	 */
-	public TextShadowsCSSImpl()
-	{
-		//No configuration needed
-	}
+    @CSSDetail(cssName = "blur-radius", cssVersion = CSSVersions.CSS21)
+    private MeasurementCSSImpl blurRadius;
 
-	/**
-	 * Required. The position of the horizontal shadow. Negative values are allowed
-	 *
-	 * @return
-	 */
-	public MeasurementCSSImpl getHShadow()
-	{
-		return hShadow;
-	}
+    @CSSDetail(cssName = "color", cssVersion = CSSVersions.CSS21)
+    private ColourCSSImpl color;
 
-	/**
-	 * Required. The position of the vertical shadow. Negative values are allowed
-	 *
-	 * @return
-	 */
-	public MeasurementCSSImpl getVShadow()
-	{
-		return vShadow;
-	}
+    /**
+     * Constructs a new text shadow instance
+     */
+    public TextShadowsCSSImpl() {
+        // No configuration needed
+    }
 
-	/**
-	 * Optional. The blur radius. Default value is 0
-	 *
-	 * @return
-	 */
-	public MeasurementCSSImpl getBlurRadius()
-	{
-		return blurRadius;
-	}
+    /**
+     * Required. The position of the horizontal shadow. Negative values are allowed
+     *
+     * @return
+     */
+    public MeasurementCSSImpl getHShadow() {
+        return hShadow;
+    }
 
-	/**
-	 * Sets the blur radius Default is 0
-	 *
-	 * @param blurRadius
-	 */
-	public void setBlurRadius(MeasurementCSSImpl blurRadius)
-	{
-		this.blurRadius = blurRadius;
-	}
+    /**
+     * Required. The position of the vertical shadow. Negative values are allowed
+     *
+     * @return
+     */
+    public MeasurementCSSImpl getVShadow() {
+        return vShadow;
+    }
 
-	/**
-	 * Sets the colour
-	 *
-	 * @return
-	 */
-	public ColourCSSImpl getColour()
-	{
-		return color;
-	}
+    /**
+     * Optional. The blur radius. Default value is 0
+     *
+     * @return
+     */
+    public MeasurementCSSImpl getBlurRadius() {
+        return blurRadius;
+    }
 
-	/**
-	 * Set the colour
-	 *
-	 * @param Color
-	 */
-	public void setColour(ColourCSSImpl Color)
-	{
-		color = Color;
-	}
+    /**
+     * Sets the blur radius Default is 0
+     *
+     * @param blurRadius
+     */
+    public void setBlurRadius(MeasurementCSSImpl blurRadius) {
+        this.blurRadius = blurRadius;
+    }
 
-	/**
-	 * Required. The position of the horizontal shadow. Negative values are allowed
-	 * <p>
-	 *
-	 * @param hShadow
-	 */
-	public void sethShadow(MeasurementCSSImpl hShadow)
-	{
-		this.hShadow = hShadow;
-	}
+    /**
+     * Sets the colour
+     *
+     * @return
+     */
+    public ColourCSSImpl getColour() {
+        return color;
+    }
 
-	/**
-	 * Required. The position of the vertical shadow. Negative values are allowed
-	 * <p>
-	 *
-	 * @param vShadow
-	 */
-	public void setvShadow(MeasurementCSSImpl vShadow)
-	{
-		this.vShadow = vShadow;
-	}
+    /**
+     * Set the colour
+     *
+     * @param Color
+     */
+    public void setColour(ColourCSSImpl Color) {
+        color = Color;
+    }
 
+    /**
+     * Required. The position of the horizontal shadow. Negative values are allowed
+     * <p>
+     *
+     * @param hShadow
+     */
+    public void sethShadow(MeasurementCSSImpl hShadow) {
+        this.hShadow = hShadow;
+    }
+
+    /**
+     * Required. The position of the vertical shadow. Negative values are allowed
+     * <p>
+     *
+     * @param vShadow
+     */
+    public void setvShadow(MeasurementCSSImpl vShadow) {
+        this.vShadow = vShadow;
+    }
 }

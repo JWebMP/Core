@@ -29,40 +29,32 @@ import jakarta.validation.constraints.NotNull;
  *
  * @author GedMarc
  */
-public class InputCheckBoxType<J extends InputCheckBoxType<J>>
-		extends Input<InputCheckBoxTypeAttributes, J>
-		implements InputChoiceType<J>
-{
+public class InputCheckBoxType<J extends InputCheckBoxType<J>> extends Input<InputCheckBoxTypeAttributes, J>
+        implements InputChoiceType<J> {
 
+    /**
+     * Constructs a new check box
+     */
+    public InputCheckBoxType() {
+        super(InputTypes.Checkbox);
+    }
 
-	/**
-	 * Constructs a new check box
-	 */
-	public InputCheckBoxType()
-	{
-		super(InputTypes.Checkbox);
-	}
-
-	/**
-	 * Sets the checkbox accordingly
-	 *
-	 * @param checked
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public @org.jspecify.annotations.NonNull J setChecked(boolean checked)
-	{
-		if (checked)
-		{
-			addAttribute(InputCheckBoxTypeAttributes.Checked.toString(), StaticStrings.STRING_EMPTY);
-		}
-		else
-		{
-			getAttributes().remove(InputCheckBoxTypeAttributes.Checked.toString());
-		}
-		return (J) this;
-	}
+    /**
+     * Sets the checkbox accordingly
+     *
+     * @param checked
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public @org.jspecify.annotations.NonNull J setChecked(boolean checked) {
+        if (checked) {
+            addAttribute(InputCheckBoxTypeAttributes.Checked.toString(), StaticStrings.STRING_EMPTY);
+        } else {
+            getAttributes().remove(InputCheckBoxTypeAttributes.Checked.toString());
+        }
+        return (J) this;
+    }
 }

@@ -35,124 +35,109 @@ import com.guicedee.modules.services.jsonrepresentation.json.StaticStrings;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-public class BorderBottomCSSImpl
-		extends CSSImplementationAdapter<BorderBottomCSS, BorderBottomCSSImpl>
-		implements CSSImplementationClass<BorderBottomCSS, BorderBottomCSSImpl>
-{
+public class BorderBottomCSSImpl extends CSSImplementationAdapter<BorderBottomCSS, BorderBottomCSSImpl>
+        implements CSSImplementationClass<BorderBottomCSS, BorderBottomCSSImpl> {
 
+    @CSSDetail(cssName = "border-bottom-color", cssVersion = CSSVersions.CSS21)
+    private ColourCSSImpl borderBottomColor;
 
-	@CSSDetail(cssName = "border-bottom-color",
-			cssVersion = CSSVersions.CSS21)
-	private ColourCSSImpl borderBottomColor;
-	@CSSDetail(cssName = "border-bottom-color",
-			cssVersion = CSSVersions.CSS21)
-	private ColourNames borderBottomColor$;
-	@CSSDetail(cssName = "border-bottom-style",
-			cssVersion = CSSVersions.CSS21)
-	private BorderStyles borderBottomStyle;
-	@CSSDetail(cssName = "border-bottom-width",
-			cssVersion = CSSVersions.CSS21)
-	private MeasurementCSSImpl borderBottomWidth;
+    @CSSDetail(cssName = "border-bottom-color", cssVersion = CSSVersions.CSS21)
+    private ColourNames borderBottomColor$;
 
-	/**
-	 * Default Border Bottom
-	 */
-	public BorderBottomCSSImpl()
-	{
-		//Nothing Needed
-	}
+    @CSSDetail(cssName = "border-bottom-style", cssVersion = CSSVersions.CSS21)
+    private BorderStyles borderBottomStyle;
 
-	@Override
-	public String toString()
-	{
-		String out = "";
-		out += borderBottomWidth + StaticStrings.STRING_SPACE;
-		out += borderBottomStyle + StaticStrings.STRING_SPACE;
-		out += borderBottomColor + StaticStrings.STRING_SPACE;
-		out += borderBottomColor$ + StaticStrings.STRING_SPACE;
-		out = out.replaceAll("null", "");
-		out = out.trim();
-		return out;
-	}
+    @CSSDetail(cssName = "border-bottom-width", cssVersion = CSSVersions.CSS21)
+    private MeasurementCSSImpl borderBottomWidth;
 
-	/**
-	 * Sets the color of the bottom border
-	 *
-	 * @return
-	 */
-	public ColourCSSImpl getBorderBottomColor()
-	{
-		return borderBottomColor;
-	}
+    /**
+     * Default Border Bottom
+     */
+    public BorderBottomCSSImpl() {
+        // Nothing Needed
+    }
 
-	/**
-	 * Sets the border bottom color
-	 *
-	 * @param borderBottomColor
-	 */
-	public void setBorderBottomColor(ColourCSSImpl borderBottomColor)
-	{
-		this.borderBottomColor = borderBottomColor;
-	}
+    @Override
+    public String toString() {
+        String out = "";
+        out += borderBottomWidth + StaticStrings.STRING_SPACE;
+        out += borderBottomStyle + StaticStrings.STRING_SPACE;
+        out += borderBottomColor + StaticStrings.STRING_SPACE;
+        out += borderBottomColor$ + StaticStrings.STRING_SPACE;
+        out = out.replaceAll("null", "");
+        out = out.trim();
+        return out;
+    }
 
-	/**
-	 * sets the colour of the bottom border
-	 *
-	 * @return
-	 */
-	public ColourNames getBorderBottomColor$()
-	{
-		return borderBottomColor$;
-	}
+    /**
+     * Sets the color of the bottom border
+     *
+     * @return
+     */
+    public ColourCSSImpl getBorderBottomColor() {
+        return borderBottomColor;
+    }
 
-	/**
-	 * Sets the border bottom color
-	 *
-	 * @param borderBottomColor$
-	 */
-	public void setBorderBottomColor$(ColourNames borderBottomColor$)
-	{
-		this.borderBottomColor$ = borderBottomColor$;
-	}
+    /**
+     * Sets the border bottom color
+     *
+     * @param borderBottomColor
+     */
+    public void setBorderBottomColor(ColourCSSImpl borderBottomColor) {
+        this.borderBottomColor = borderBottomColor;
+    }
 
-	/**
-	 * Sets the style of the bottom border
-	 *
-	 * @return
-	 */
-	public BorderStyles getBorderBottomStyle()
-	{
-		return borderBottomStyle;
-	}
+    /**
+     * sets the colour of the bottom border
+     *
+     * @return
+     */
+    public ColourNames getBorderBottomColor$() {
+        return borderBottomColor$;
+    }
 
-	/**
-	 * Sets the style of the bottom border
-	 *
-	 * @param borderBottomStyle
-	 */
-	public void setBorderBottomStyle(BorderStyles borderBottomStyle)
-	{
-		this.borderBottomStyle = borderBottomStyle;
-	}
+    /**
+     * Sets the border bottom color
+     *
+     * @param borderBottomColor$
+     */
+    public void setBorderBottomColor$(ColourNames borderBottomColor$) {
+        this.borderBottomColor$ = borderBottomColor$;
+    }
 
-	/**
-	 * Sets the width of the bottom border
-	 *
-	 * @return
-	 */
-	public MeasurementCSSImpl getBorderBottomWidth()
-	{
-		return borderBottomWidth;
-	}
+    /**
+     * Sets the style of the bottom border
+     *
+     * @return
+     */
+    public BorderStyles getBorderBottomStyle() {
+        return borderBottomStyle;
+    }
 
-	/**
-	 * Sets the width of the bottom border
-	 *
-	 * @param borderBottomWidth
-	 */
-	public void setBorderBottomWidth(MeasurementCSSImpl borderBottomWidth)
-	{
-		this.borderBottomWidth = borderBottomWidth;
-	}
+    /**
+     * Sets the style of the bottom border
+     *
+     * @param borderBottomStyle
+     */
+    public void setBorderBottomStyle(BorderStyles borderBottomStyle) {
+        this.borderBottomStyle = borderBottomStyle;
+    }
 
+    /**
+     * Sets the width of the bottom border
+     *
+     * @return
+     */
+    public MeasurementCSSImpl getBorderBottomWidth() {
+        return borderBottomWidth;
+    }
+
+    /**
+     * Sets the width of the bottom border
+     *
+     * @param borderBottomWidth
+     */
+    public void setBorderBottomWidth(MeasurementCSSImpl borderBottomWidth) {
+        this.borderBottomWidth = borderBottomWidth;
+    }
 }

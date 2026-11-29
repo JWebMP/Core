@@ -45,11 +45,10 @@ import java.util.Map;
  * @author GedMarc
  * @since 2012/10/01
  */
-public class CSSImpl
-        extends CSSImplementationAdapter<CSS, CSSImpl>
-        implements ICSSImpl, com.jwebmp.core.htmlbuilder.css.interfaces.ICSSImpl<com.jwebmp.core.htmlbuilder.css.CSS, com.jwebmp.core.htmlbuilder.css.CSSImpl>
-{
-
+public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
+        implements ICSSImpl,
+                com.jwebmp.core.htmlbuilder.css.interfaces.ICSSImpl<
+                        com.jwebmp.core.htmlbuilder.css.CSS, com.jwebmp.core.htmlbuilder.css.CSSImpl> {
 
     /**
      * The animation CSS
@@ -103,9 +102,8 @@ public class CSSImpl
     /**
      * Construct a new instance
      */
-    public CSSImpl()
-    {
-        //No need to configure anything on startup
+    public CSSImpl() {
+        // No need to configure anything on startup
     }
 
     /**
@@ -114,8 +112,7 @@ public class CSSImpl
      * @return
      */
     @Override
-    public Map<StringBuilder, Object> getMap()
-    {
+    public Map<StringBuilder, Object> getMap() {
         Map<StringBuilder, Object> returnable = new HashMap<>();
         returnable.putAll(getBackground().getMap());
         returnable.putAll(getDimensions().getMap());
@@ -138,10 +135,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull BackgroundCSSImpl getBackground()
-    {
-        if (background == null)
-        {
+    public @NotNull BackgroundCSSImpl getBackground() {
+        if (background == null) {
             background = new BackgroundCSSImpl();
         }
         return background;
@@ -153,8 +148,7 @@ public class CSSImpl
      * @param background
      */
     @Override
-    public void setBackground(BackgroundCSSImpl background)
-    {
+    public void setBackground(BackgroundCSSImpl background) {
         this.background = background;
     }
 
@@ -164,10 +158,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull HeightWidthCSSImpl getDimensions()
-    {
-        if (dimensions == null)
-        {
+    public @NotNull HeightWidthCSSImpl getDimensions() {
+        if (dimensions == null) {
             dimensions = new HeightWidthCSSImpl();
         }
         return dimensions;
@@ -179,10 +171,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull MarginsCSSImpl getMargins()
-    {
-        if (margins == null)
-        {
+    public @NotNull MarginsCSSImpl getMargins() {
+        if (margins == null) {
             margins = new MarginsCSSImpl();
         }
         return margins;
@@ -194,10 +184,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull DisplayCSSImpl getDisplay()
-    {
-        if (display == null)
-        {
+    public @NotNull DisplayCSSImpl getDisplay() {
+        if (display == null) {
             display = new DisplayCSSImpl();
         }
         return display;
@@ -209,10 +197,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull PaddingCSSImpl getPadding()
-    {
-        if (padding == null)
-        {
+    public @NotNull PaddingCSSImpl getPadding() {
+        if (padding == null) {
             padding = new PaddingCSSImpl();
         }
         return padding;
@@ -224,10 +210,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull TextCSSImpl getText()
-    {
-        if (text == null)
-        {
+    public @NotNull TextCSSImpl getText() {
+        if (text == null) {
             text = new TextCSSImpl();
         }
         return text;
@@ -239,10 +223,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull BorderCSSImpl getBorder()
-    {
-        if (border == null)
-        {
+    public @NotNull BorderCSSImpl getBorder() {
+        if (border == null) {
             border = new BorderCSSImpl();
         }
         return border;
@@ -252,10 +234,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull FontsCSSImpl getFont()
-    {
-        if (font == null)
-        {
+    public @NotNull FontsCSSImpl getFont() {
+        if (font == null) {
             font = new FontsCSSImpl();
         }
         return font;
@@ -267,10 +247,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull ListCSSImpl getList()
-    {
-        if (list == null)
-        {
+    public @NotNull ListCSSImpl getList() {
+        if (list == null) {
             list = new ListCSSImpl();
         }
         return list;
@@ -282,10 +260,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull OutlineCSSImpl getOutline()
-    {
-        if (outline == null)
-        {
+    public @NotNull OutlineCSSImpl getOutline() {
+        if (outline == null) {
             outline = new OutlineCSSImpl();
         }
         return outline;
@@ -297,10 +273,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull TableCSSImpl getTable()
-    {
-        if (table == null)
-        {
+    public @NotNull TableCSSImpl getTable() {
+        if (table == null) {
             table = new TableCSSImpl();
         }
         return table;
@@ -312,10 +286,8 @@ public class CSSImpl
      * @return
      */
     @Override
-    public @NotNull AnimateCSSImpl getAnimatable()
-    {
-        if (animatable == null)
-        {
+    public @NotNull AnimateCSSImpl getAnimatable() {
+        if (animatable == null) {
             animatable = new AnimateCSSImpl();
         }
         return animatable;
@@ -327,8 +299,7 @@ public class CSSImpl
      * @param animatable
      */
     @Override
-    public void setAnimatable(AnimateCSSImpl animatable)
-    {
+    public void setAnimatable(AnimateCSSImpl animatable) {
         this.animatable = animatable;
     }
 
@@ -338,8 +309,7 @@ public class CSSImpl
      * @param table
      */
     @Override
-    public void setTable(TableCSSImpl table)
-    {
+    public void setTable(TableCSSImpl table) {
         this.table = table;
     }
 
@@ -349,8 +319,7 @@ public class CSSImpl
      * @param outline
      */
     @Override
-    public void setOutline(OutlineCSSImpl outline)
-    {
+    public void setOutline(OutlineCSSImpl outline) {
         this.outline = outline;
     }
 
@@ -360,8 +329,7 @@ public class CSSImpl
      * @param list
      */
     @Override
-    public void setList(ListCSSImpl list)
-    {
+    public void setList(ListCSSImpl list) {
         this.list = list;
     }
 
@@ -371,8 +339,7 @@ public class CSSImpl
      * @param font
      */
     @Override
-    public void setFont(FontsCSSImpl font)
-    {
+    public void setFont(FontsCSSImpl font) {
         this.font = font;
     }
 
@@ -382,8 +349,7 @@ public class CSSImpl
      * @param border
      */
     @Override
-    public void setBorder(BorderCSSImpl border)
-    {
+    public void setBorder(BorderCSSImpl border) {
         this.border = border;
     }
 
@@ -393,8 +359,7 @@ public class CSSImpl
      * @param text
      */
     @Override
-    public void setText(TextCSSImpl text)
-    {
+    public void setText(TextCSSImpl text) {
         this.text = text;
     }
 
@@ -404,8 +369,7 @@ public class CSSImpl
      * @param padding
      */
     @Override
-    public void setPadding(PaddingCSSImpl padding)
-    {
+    public void setPadding(PaddingCSSImpl padding) {
         this.padding = padding;
     }
 
@@ -415,8 +379,7 @@ public class CSSImpl
      * @param display
      */
     @Override
-    public void setDisplay(DisplayCSSImpl display)
-    {
+    public void setDisplay(DisplayCSSImpl display) {
         this.display = display;
     }
 
@@ -426,8 +389,7 @@ public class CSSImpl
      * @param margins
      */
     @Override
-    public void setMargins(MarginsCSSImpl margins)
-    {
+    public void setMargins(MarginsCSSImpl margins) {
         this.margins = margins;
     }
 
@@ -437,8 +399,7 @@ public class CSSImpl
      * @param dimensions
      */
     @Override
-    public void setDimensions(HeightWidthCSSImpl dimensions)
-    {
+    public void setDimensions(HeightWidthCSSImpl dimensions) {
         this.dimensions = dimensions;
     }
 }

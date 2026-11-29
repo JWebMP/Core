@@ -37,32 +37,39 @@ import java.lang.annotation.*;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-@Target({ElementType.FIELD, ElementType.TYPE, ElementType.LOCAL_VARIABLE, ElementType.PACKAGE, ElementType.METHOD, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
+@Target({
+    ElementType.FIELD,
+    ElementType.TYPE,
+    ElementType.LOCAL_VARIABLE,
+    ElementType.PACKAGE,
+    ElementType.METHOD,
+    ElementType.TYPE_PARAMETER,
+    ElementType.TYPE_USE
+})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @CSSAnnotationType
 @Documented
-public @interface ListCSS
-{
+public @interface ListCSS {
 
-	/**
-	 * Specifies an image as the list-item marker
-	 *
-	 * @return
-	 */
-	ImageCSS ListStyleImage() default @ImageCSS;
+    /**
+     * Specifies an image as the list-item marker
+     *
+     * @return
+     */
+    ImageCSS ListStyleImage() default @ImageCSS;
 
-	/**
-	 * Specifies if the list-item markers should appear inside or outside the content flow
-	 *
-	 * @return
-	 */
-	ListStylePosition ListStylePosition() default ListStylePosition.Unset;
+    /**
+     * Specifies if the list-item markers should appear inside or outside the content flow
+     *
+     * @return
+     */
+    ListStylePosition ListStylePosition() default ListStylePosition.Unset;
 
-	/**
-	 * Specifies the type of list-item marker
-	 *
-	 * @return
-	 */
-	ListStyleType ListStyleType() default ListStyleType.Unset;
+    /**
+     * Specifies the type of list-item marker
+     *
+     * @return
+     */
+    ListStyleType ListStyleType() default ListStyleType.Unset;
 }

@@ -24,26 +24,21 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
  * @param <J>
  * @author GedMarc
  */
-public class InputColourType<J extends InputColourType<J>>
-		extends Input<InputButtonTypeAttributes, J>
-{
-	/**
-	 * Constructs a new instance of a button type
-	 */
-	public InputColourType()
-	{
-		this(null);
-	}
-	
-	/**
-	 * Constructs a new button with the given text
-	 *
-	 * @param text
-	 */
-	public InputColourType(String text)
-	{
-		super(InputTypes.Color);
-		addAttribute(InputButtonTypeAttributes.Value, text);
-	}
-	
+public class InputColourType<J extends InputColourType<J>> extends Input<InputButtonTypeAttributes, J> {
+    /**
+     * Constructs a new instance of a button type
+     */
+    public InputColourType() {
+        this(null);
+    }
+
+    /**
+     * Constructs a new button with the given text
+     *
+     * @param text
+     */
+    public InputColourType(String text) {
+        super(InputTypes.Color);
+        addAttribute(InputButtonTypeAttributes.Value, text);
+    }
 }

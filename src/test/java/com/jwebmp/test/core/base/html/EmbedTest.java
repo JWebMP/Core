@@ -23,20 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class EmbedTest
-{
+public class EmbedTest {
 
-    public EmbedTest()
-    {
-    }
+    public EmbedTest() {}
 
     @Test
-    public void testEmbed()
-    {
+    public void testEmbed() {
         Embed e = new Embed("Source", "Media Type");
         e.setID("id");
         System.out.println(e.toString(true));
         Assertions.assertEquals("<embed id=\"id\" src=\"Source\" type=\"Media Type\">", e.toString(true));
     }
-
 }

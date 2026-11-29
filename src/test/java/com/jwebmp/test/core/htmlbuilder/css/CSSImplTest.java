@@ -43,431 +43,385 @@ import org.junit.jupiter.api.Test;
  *
  * @author ged_m
  */
-public class CSSImplTest
-{
+public class CSSImplTest {
 
-	public CSSImplTest()
-	{
-	}
+    public CSSImplTest() {}
 
-	@Test
-	public void testJson()
-	{
-		com.jwebmp.core.htmlbuilder.css.CSSImpl css = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		css.getBackground()
-		   .setBackgroundColor$(ColourNames.Aqua);
-		System.out.println(css);
-		Assertions.assertEquals("{\"background\":{\"backgroundColor$\":\"Aqua\"}}", css.toString());
-	}
+    @Test
+    public void testJson() {
+        com.jwebmp.core.htmlbuilder.css.CSSImpl css = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        css.getBackground().setBackgroundColor$(ColourNames.Aqua);
+        System.out.println(css);
+        Assertions.assertEquals("{\"background\":{\"backgroundColor$\":\"Aqua\"}}", css.toString());
+    }
 
-	@Test
-	public void testBackground()
-	{
-		Page<?> p = new Page();
-		p.setTiny(true);
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getBackground()
-		   .setBackgroundColor$(ColourNames.DarkGoldenRod);
-		System.out.println("CSS Map : " + imp.getMap());
+    @Test
+    public void testBackground() {
+        Page<?> p = new Page();
+        p.setTiny(true);
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getBackground().setBackgroundColor$(ColourNames.DarkGoldenRod);
+        System.out.println("CSS Map : " + imp.getMap());
 
-		imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getBackground()
-		   .setBackgroundColor$(ColourNames.DarkGoldenRod);
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"background\":{\"backgroundColor$\":\"DarkGoldenRod\"}}", imp.toString());
-	}
+        imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getBackground().setBackgroundColor$(ColourNames.DarkGoldenRod);
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"background\":{\"backgroundColor$\":\"DarkGoldenRod\"}}", imp.toString());
+    }
 
-	/**
-	 * Test of getBorder method, of class CSSImpl.
-	 */
-	@Test
-	public void testGetBorder()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getBorder()
-		   .setBorderBottomColor$(ColourNames.PowderBlue);
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"border\":{\"borderBottomColor$\":\"PowderBlue\"}}", imp.toString());
-	}
+    /**
+     * Test of getBorder method, of class CSSImpl.
+     */
+    @Test
+    public void testGetBorder() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getBorder().setBorderBottomColor$(ColourNames.PowderBlue);
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"border\":{\"borderBottomColor$\":\"PowderBlue\"}}", imp.toString());
+    }
 
-	/**
-	 * Test of getColour method, of class CSSImpl.
-	 */
-	@Test
-	public void testGetColour()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getBackground()
-		   .setBackgroundColor(new ColourCSSImpl("asdf"));
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"background\":{\"backgroundColor\":\"asdf\"}}", imp.toString());
-	}
+    /**
+     * Test of getColour method, of class CSSImpl.
+     */
+    @Test
+    public void testGetColour() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getBackground().setBackgroundColor(new ColourCSSImpl("asdf"));
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"background\":{\"backgroundColor\":\"asdf\"}}", imp.toString());
+    }
 
-	/**
-	 * Test of getDisplay method, of class CSSImpl.
-	 */
-	@Test
-	public void testGetDisplay()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getDisplay()
-		   .setDisplay(Displays.Inline);
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"display\":{\"display\":\"Inline\"}}", imp.toString());
-	}
+    /**
+     * Test of getDisplay method, of class CSSImpl.
+     */
+    @Test
+    public void testGetDisplay() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getDisplay().setDisplay(Displays.Inline);
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"display\":{\"display\":\"Inline\"}}", imp.toString());
+    }
 
-	/**
-	 * Test of getFont method, of class CSSImpl.
-	 */
-	@Test
-	public void testGetFont()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getFont()
-		   .setFontStyle(FontStyles.Normal);
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"font\":{\"fontStyle\":\"Normal\"}}", imp.toString());
-	}
+    /**
+     * Test of getFont method, of class CSSImpl.
+     */
+    @Test
+    public void testGetFont() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getFont().setFontStyle(FontStyles.Normal);
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"font\":{\"fontStyle\":\"Normal\"}}", imp.toString());
+    }
 
-	/**
-	 * Test of getDimensions method, of class CSSImpl.
-	 */
-	@Test
-	public void testGetDimensions()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getDimensions()
-		   .setHeight(300);
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"dimensions\":{\"height\":'300px'}}", imp.toString());
-	}
+    /**
+     * Test of getDimensions method, of class CSSImpl.
+     */
+    @Test
+    public void testGetDimensions() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getDimensions().setHeight(300);
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"dimensions\":{\"height\":'300px'}}", imp.toString());
+    }
 
-	/**
-	 * Test of getList method, of class CSSImpl.
-	 */
-	@Test
-	public void testGetList()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getList()
-		   .setListStyleType(ListStyleType.circle);
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"list\":{\"listStyleType\":\"circle\"}}", imp.toString());
-	}
+    /**
+     * Test of getList method, of class CSSImpl.
+     */
+    @Test
+    public void testGetList() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getList().setListStyleType(ListStyleType.circle);
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"list\":{\"listStyleType\":\"circle\"}}", imp.toString());
+    }
 
-	/**
-	 * Test of getMargins method, of class CSSImpl.
-	 */
-	@Test
-	public void testGetMargins()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getMargins()
-		   .setMarginBottom(new MeasurementCSSImpl(0));
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"margins\":{\"marginBottom\":'0px'}}", imp.toString());
-	}
+    /**
+     * Test of getMargins method, of class CSSImpl.
+     */
+    @Test
+    public void testGetMargins() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getMargins().setMarginBottom(new MeasurementCSSImpl(0));
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"margins\":{\"marginBottom\":'0px'}}", imp.toString());
+    }
 
-	/**
-	 * Test of getOutline method, of class CSSImpl.
-	 */
-	@Test
-	public void testGetOutline()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getOutline()
-		   .setOutlineColor$(ColourNames.AliceBlue);
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"outline\":{\"outlineColor$\":\"AliceBlue\"}}", imp.toString());
-	}
+    /**
+     * Test of getOutline method, of class CSSImpl.
+     */
+    @Test
+    public void testGetOutline() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getOutline().setOutlineColor$(ColourNames.AliceBlue);
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"outline\":{\"outlineColor$\":\"AliceBlue\"}}", imp.toString());
+    }
 
-	/**
-	 * Test of getPadding method, of class CSSImpl.
-	 */
-	@Test
-	public void testGetPadding()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getPadding()
-		   .setPaddingBottom$(PaddingSetting.Auto);
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"padding\":{\"paddingBottom$\":\"Auto\"}}", imp.toString());
-	}
+    /**
+     * Test of getPadding method, of class CSSImpl.
+     */
+    @Test
+    public void testGetPadding() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getPadding().setPaddingBottom$(PaddingSetting.Auto);
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"padding\":{\"paddingBottom$\":\"Auto\"}}", imp.toString());
+    }
 
-	/**
-	 * Test of getTable method, of class CSSImpl.
-	 */
-	@Test
-	public void testGetTable()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getTable()
-		   .setBorderCollapse(TableBorderCollapse.Separate);
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"table\":{\"borderCollapse\":\"Separate\"}}", imp.toString());
-	}
+    /**
+     * Test of getTable method, of class CSSImpl.
+     */
+    @Test
+    public void testGetTable() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getTable().setBorderCollapse(TableBorderCollapse.Separate);
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"table\":{\"borderCollapse\":\"Separate\"}}", imp.toString());
+    }
 
-	/**
-	 * Test of getText method, of class CSSImpl.
-	 */
-	@Test
-	public void testGetText()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getText()
-		   .setTextAlign(TextAlignments.Center);
-		System.out.println(imp.toString());
-		Assertions.assertEquals("{\"text\":{\"textAlign\":\"Center\"}}", imp.toString());
-	}
+    /**
+     * Test of getText method, of class CSSImpl.
+     */
+    @Test
+    public void testGetText() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getText().setTextAlign(TextAlignments.Center);
+        System.out.println(imp.toString());
+        Assertions.assertEquals("{\"text\":{\"textAlign\":\"Center\"}}", imp.toString());
+    }
 
-	/**
-	 * Test of setBackground method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetBackground()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getBackground()
-		   .setBackgroundColor$(ColourNames.DarkGoldenRod);
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+    /**
+     * Test of setBackground method, of class CSSImpl.
+     */
+    @Test
+    public void testSetBackground() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getBackground().setBackgroundColor$(ColourNames.DarkGoldenRod);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{background-color:darkgoldenrod;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{background-color:darkgoldenrod;}", block.toString());
+    }
 
-	/**
-	 * Test of setBorder method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetBorder()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getBackground()
-		   .setBackgroundColor$(ColourNames.DarkGoldenRod);
-		imp.getBackground()
-		   .setBackgroundClip(BackgroundClip.border_box);
-		imp.getBorder()
-		   .setBorderBottomStyle(BorderStyles.Double);
+    /**
+     * Test of setBorder method, of class CSSImpl.
+     */
+    @Test
+    public void testSetBorder() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getBackground().setBackgroundColor$(ColourNames.DarkGoldenRod);
+        imp.getBackground().setBackgroundClip(BackgroundClip.border_box);
+        imp.getBorder().setBorderBottomStyle(BorderStyles.Double);
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{background-clip:border-box;background-color:darkgoldenrod;border-bottom-style:double;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals(
+                "#id{background-clip:border-box;background-color:darkgoldenrod;border-bottom-style:double;}",
+                block.toString());
+    }
 
-	/**
-	 * Test of setColour method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetColour()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getText()
-		   .setColor(new ColourCSSImpl("asd"));
+    /**
+     * Test of setColour method, of class CSSImpl.
+     */
+    @Test
+    public void testSetColour() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getText().setColor(new ColourCSSImpl("asd"));
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{color:asd;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{color:asd;}", block.toString());
+    }
 
-	/**
-	 * Test of setDisplay method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetDisplay()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getDisplay()
-		   .setDisplay(Displays.Inline);
+    /**
+     * Test of setDisplay method, of class CSSImpl.
+     */
+    @Test
+    public void testSetDisplay() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getDisplay().setDisplay(Displays.Inline);
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{display:inline;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{display:inline;}", block.toString());
+    }
 
-	/**
-	 * Test of setFonts method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetFonts()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getFont()
-		   .setFontStyle(FontStyles.Normal);
+    /**
+     * Test of setFonts method, of class CSSImpl.
+     */
+    @Test
+    public void testSetFonts() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getFont().setFontStyle(FontStyles.Normal);
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{font-style:normal;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{font-style:normal;}", block.toString());
+    }
 
-	/**
-	 * Test of setDimensions method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetDimensions()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getDimensions()
-		   .setHeight(500);
+    /**
+     * Test of setDimensions method, of class CSSImpl.
+     */
+    @Test
+    public void testSetDimensions() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getDimensions().setHeight(500);
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{height:500px;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{height:500px;}", block.toString());
+    }
 
-	/**
-	 * Test of setList method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetList()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getList()
-		   .setListStylePosition(ListStylePosition.Inherit);
+    /**
+     * Test of setList method, of class CSSImpl.
+     */
+    @Test
+    public void testSetList() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getList().setListStylePosition(ListStylePosition.Inherit);
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{list-style-position:inherit;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{list-style-position:inherit;}", block.toString());
+    }
 
-	/**
-	 * Test of setMargins method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetMargins()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getMargins()
-		   .setMarginBottom(new MeasurementCSSImpl(500));
+    /**
+     * Test of setMargins method, of class CSSImpl.
+     */
+    @Test
+    public void testSetMargins() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getMargins().setMarginBottom(new MeasurementCSSImpl(500));
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{margin-bottom:500px;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{margin-bottom:500px;}", block.toString());
+    }
 
-	/**
-	 * Test of setOutline method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetOutline()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getOutline()
-		   .setOutlineStyle(BorderStyles.Dotted);
+    /**
+     * Test of setOutline method, of class CSSImpl.
+     */
+    @Test
+    public void testSetOutline() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getOutline().setOutlineStyle(BorderStyles.Dotted);
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{outline-style:dotted;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{outline-style:dotted;}", block.toString());
+    }
 
-	/**
-	 * Test of setPadding method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetPadding()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getPadding()
-		   .setPaddingLeft$(PaddingSetting.Inherit);
+    /**
+     * Test of setPadding method, of class CSSImpl.
+     */
+    @Test
+    public void testSetPadding() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getPadding().setPaddingLeft$(PaddingSetting.Inherit);
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{padding-left:inherit;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{padding-left:inherit;}", block.toString());
+    }
 
-	/**
-	 * Test of setTables method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetTables()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getTable()
-		   .setTableCaptionSide(TableCaptionSides.Bottom);
+    /**
+     * Test of setTables method, of class CSSImpl.
+     */
+    @Test
+    public void testSetTables() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getTable().setTableCaptionSide(TableCaptionSides.Bottom);
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{table-caption-side:bottom;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{table-caption-side:bottom;}", block.toString());
+    }
 
-	/**
-	 * Test of setText method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetText()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
-		imp.getText()
-		   .setColor(new ColourCSSImpl("colour"));
+    /**
+     * Test of setText method, of class CSSImpl.
+     */
+    @Test
+    public void testSetText() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new com.jwebmp.core.htmlbuilder.css.CSSImpl();
+        imp.getText().setColor(new ColourCSSImpl("colour"));
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory =
+                new com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{color:colour;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{color:colour;}", block.toString());
+    }
 
-	/**
-	 * Test of setText method, of class CSSImpl.
-	 */
-	@Test
-	public void testSetBackgroundDeep()
-	{
-		Page<?> p = new Page();
-		com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new CSSImpl();
-		imp.getBackground()
-		   .getBackground()
-		   .setBackgroundColor$(ColourNames.Aquamarine);
-		imp.getText()
-		   .setColor(new ColourCSSImpl("colour"));
+    /**
+     * Test of setText method, of class CSSImpl.
+     */
+    @Test
+    public void testSetBackgroundDeep() {
+        Page<?> p = new Page();
+        com.jwebmp.core.htmlbuilder.css.CSSImpl imp = new CSSImpl();
+        imp.getBackground().getBackground().setBackgroundColor$(ColourNames.Aquamarine);
+        imp.getText().setColor(new ColourCSSImpl("colour"));
 
-		com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new CSSPropertiesFactory();
-		CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
+        com.jwebmp.core.htmlbuilder.css.CSSPropertiesFactory factory = new CSSPropertiesFactory();
+        CSSBlock block = factory.getCSSBlock("id", CSSTypes.None, imp.getMap(), CSSBlockIdentifier.Id);
 
-		System.out.println(block.toString());
-		Assertions.assertEquals("#id{background:aquamarine;color:colour;}", block.toString());
-	}
+        System.out.println(block.toString());
+        Assertions.assertEquals("#id{background:aquamarine;color:colour;}", block.toString());
+    }
 }

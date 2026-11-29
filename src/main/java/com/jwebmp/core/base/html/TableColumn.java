@@ -52,13 +52,11 @@ import java.util.logging.Level;
 @Log
 public class TableColumn<J extends TableColumn<J>>
         extends Component<IComponentHierarchyBase<?, ?>, TableColumnAttributes, GlobalFeatures, GlobalEvents, J>
-        implements TableColumnGroupChildren
-{
+        implements TableColumnGroupChildren {
     /**
      * Constructs a new table column
      */
-    public TableColumn()
-    {
+    public TableColumn() {
         super(ComponentTypes.TableColumn);
     }
 
@@ -70,22 +68,17 @@ public class TableColumn<J extends TableColumn<J>>
      * In XHTML the base tag must be properly closed.
      */
     @Override
-    protected void preConfigure()
-    {
+    protected void preConfigure() {
         super.preConfigure();
-        try
-        {
-            if (getPage().getHtmlVersion()
-                         .name()
-                         .startsWith("X"))
-            {
+        try {
+            if (getPage().getHtmlVersion().name().startsWith("X")) {
                 setInlineClosingTag(true);
             }
-        }
-        catch (Exception e)
-        {
-            TableColumn.log.log(Level.FINE, "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.", e);
+        } catch (Exception e) {
+            TableColumn.log.log(
+                    Level.FINE,
+                    "Unable to determine whether XHTML or HTML. Will still render correctly, just not W3 Compliant.",
+                    e);
         }
     }
-
 }

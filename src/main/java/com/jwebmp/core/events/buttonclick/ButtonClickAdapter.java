@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.buttonclick;
 
-
 import com.guicedee.client.IGuiceContext;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -36,17 +35,14 @@ import java.util.Set;
  * @author GedMarc
  */
 @Log
-public abstract class ButtonClickAdapter<J extends ButtonClickAdapter<J>>
-        extends Event<GlobalFeatures, J>
+public abstract class ButtonClickAdapter<J extends ButtonClickAdapter<J>> extends Event<GlobalFeatures, J> {
 
-{
     /**
      * This event is triggered when a button is clicked.
      *
      * @param component The component this click is going to be acting on
      */
-    public ButtonClickAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public ButtonClickAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.buttonClickEvent, component);
     }
 
@@ -58,14 +54,11 @@ public abstract class ButtonClickAdapter<J extends ButtonClickAdapter<J>>
      * @return
      */
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> ajaxObject, AjaxResponse<?> ajaxReceiver)
-    {
+    public Uni<Void> fireEvent(AjaxCall<?> ajaxObject, AjaxResponse<?> ajaxReceiver) {
         onButtonClick(ajaxObject, ajaxReceiver);
         onCall();
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
-
 
     /**
      * Triggers on Activation
@@ -79,21 +72,16 @@ public abstract class ButtonClickAdapter<J extends ButtonClickAdapter<J>>
     /**
      * Method onCall ...
      */
-    @SuppressWarnings({"rawtypes",
-            "unchecked"})
-    private void onCall()
-    {
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private void onCall() {
         Set<IOnButtonClickService> services = IGuiceContext.instance()
-                                                           .getLoader(IOnButtonClickService.class, ServiceLoader.load(IOnButtonClickService.class));
+                .getLoader(IOnButtonClickService.class, ServiceLoader.load(IOnButtonClickService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -103,11 +91,9 @@ public abstract class ButtonClickAdapter<J extends ButtonClickAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
+    private void onCreate() {
         @SuppressWarnings("rawtypes")
-        Set<IOnButtonClickService> services = IGuiceContext
-                .instance()
+        Set<IOnButtonClickService> services = IGuiceContext.instance()
                 .getLoader(IOnButtonClickService.class, ServiceLoader.load(IOnButtonClickService.class));
         services.forEach(service -> service.onCreate(this));
     }

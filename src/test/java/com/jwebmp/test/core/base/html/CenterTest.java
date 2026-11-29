@@ -23,19 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class CenterTest
-{
+public class CenterTest {
 
-    public CenterTest()
-    {
-    }
+    public CenterTest() {}
 
     /**
      * Test of getCenterInstance method, of class Center.
      */
     @Test
-    public void testGetCenter()
-    {
+    public void testGetCenter() {
         Center c = Center.getCenterInstance();
         System.out.println(c.toString(true));
         Assertions.assertEquals("<center></center>", c.toString(true));

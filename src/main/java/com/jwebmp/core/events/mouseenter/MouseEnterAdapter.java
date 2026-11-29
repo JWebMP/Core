@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.mouseenter;
 
-
 import com.guicedee.client.*;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -38,27 +37,21 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class MouseEnterAdapter<J extends MouseEnterAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
+public abstract class MouseEnterAdapter<J extends MouseEnterAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public MouseEnterAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public MouseEnterAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.mouseEnter, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
         return onMouseEnter(call, response).invoke(_ -> onCall());
-
     }
 
     /**
@@ -73,19 +66,15 @@ public abstract class MouseEnterAdapter<J extends MouseEnterAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnMouseEnterService> services = IGuiceContext.instance()
-                                                          .getLoader(IOnMouseEnterService.class, ServiceLoader.load(IOnMouseEnterService.class));
+                .getLoader(IOnMouseEnterService.class, ServiceLoader.load(IOnMouseEnterService.class));
         services.forEach(service -> service.onCall(this));
     }
 
-
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -95,10 +84,8 @@ public abstract class MouseEnterAdapter<J extends MouseEnterAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
-        Set<IOnMouseEnterService> services = IGuiceContext
-                .instance()
+    private void onCreate() {
+        Set<IOnMouseEnterService> services = IGuiceContext.instance()
                 .getLoader(IOnMouseEnterService.class, ServiceLoader.load(IOnMouseEnterService.class));
         services.forEach(service -> service.onCreate(this));
     }

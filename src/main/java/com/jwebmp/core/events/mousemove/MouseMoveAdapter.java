@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.events.mousemove;
 
-
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
 import com.jwebmp.core.base.ajax.AjaxResponse;
@@ -37,37 +36,27 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class MouseMoveAdapter<J extends MouseMoveAdapter<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>
-{
-
+public abstract class MouseMoveAdapter<J extends MouseMoveAdapter<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J> {
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public MouseMoveAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component)
-    {
+    public MouseMoveAdapter(com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.mouseMove, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onMouseMove(call, response);
             onCall();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             MouseMoveAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
@@ -82,18 +71,15 @@ public abstract class MouseMoveAdapter<J extends MouseMoveAdapter<J>>
     /**
      * Method onCall ...
      */
-    private void onCall()
-    {
+    private void onCall() {
         Set<IOnMouseMoveService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                             .getLoader(IOnMouseMoveService.class, ServiceLoader.load(IOnMouseMoveService.class));
+                .getLoader(IOnMouseMoveService.class, ServiceLoader.load(IOnMouseMoveService.class));
         services.forEach(service -> service.onCall(this));
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             onCreate();
         }
         super.preConfigure();
@@ -103,10 +89,9 @@ public abstract class MouseMoveAdapter<J extends MouseMoveAdapter<J>>
      * Occurs when the event is called
      */
     @SuppressWarnings("unchecked")
-    private void onCreate()
-    {
+    private void onCreate() {
         Set<IOnMouseMoveService> services = com.guicedee.client.IGuiceContext.instance()
-                                                                             .getLoader(IOnMouseMoveService.class, ServiceLoader.load(IOnMouseMoveService.class));
+                .getLoader(IOnMouseMoveService.class, ServiceLoader.load(IOnMouseMoveService.class));
         services.forEach(service -> service.onCreate(this));
     }
 }

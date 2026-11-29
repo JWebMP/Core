@@ -42,67 +42,55 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
  * @param <J>
  * @author GedMarc
  */
-public class FieldSet<J extends FieldSet<J>>
-		extends Component<FieldSetChildren, NoAttributes, NoFeatures, NoEvents, J>
-		implements FormChildren
-{
-	/**
-	 * The legend if any is applied
-	 */
-	private Legend<?> legend;
-	
-	/**
-	 * Constructs a new instance of Field Set
-	 */
-	public FieldSet()
-	{
-		super(ComponentTypes.FieldSet);
-	}
-	
-	/**
-	 * Returns the legends text
-	 *
-	 * @return
-	 */
-	public String getLegendText()
-	{
-		return legend.getText(0)
-		             .toString();
-	}
-	
-	/**
-	 * Sets the legend
-	 *
-	 * @param legendText
-	 */
-	public void setLegendText(String legendText)
-	{
-		if (legend == null)
-		{
-			legend = new Legend<>();
-			legend.setText(legendText);
-			asHierarchyBase().add(legend);
-		}
-		else
-		{
-			legend.setText(legendText);
-		}
-	}
-	
-	public Legend<?> getLegend()
-	{
-		return legend;
-	}
-	
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
-	
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+public class FieldSet<J extends FieldSet<J>> extends Component<FieldSetChildren, NoAttributes, NoFeatures, NoEvents, J>
+        implements FormChildren {
+    /**
+     * The legend if any is applied
+     */
+    private Legend<?> legend;
+
+    /**
+     * Constructs a new instance of Field Set
+     */
+    public FieldSet() {
+        super(ComponentTypes.FieldSet);
+    }
+
+    /**
+     * Returns the legends text
+     *
+     * @return
+     */
+    public String getLegendText() {
+        return legend.getText(0).toString();
+    }
+
+    /**
+     * Sets the legend
+     *
+     * @param legendText
+     */
+    public void setLegendText(String legendText) {
+        if (legend == null) {
+            legend = new Legend<>();
+            legend.setText(legendText);
+            asHierarchyBase().add(legend);
+        } else {
+            legend.setText(legendText);
+        }
+    }
+
+    public Legend<?> getLegend() {
+        return legend;
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 }
