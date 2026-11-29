@@ -8,8 +8,8 @@ System_Boundary(app, "Host Application") {
   System_Core(core, "JWebMP Core Library", "Object-oriented HTML/CSS/JS rendering; Guice-integrated; Vert.x-aware")
 }
 System_Ext(browser, "Browser / Client", "Receives rendered HTML/JS/CSS")
-System_Ext(guicedee, "GuicedEE Platform", "Dependency injection + service registry")
-System_Ext(vertx, "Vert.x Web", "Evented runtime used for reactive endpoints/bridges (via GuicedEE Vert.x)")
+System_Ext(guicedee, "Guiced Platform", "Dependency injection + service registry")
+System_Ext(vertx, "Vert.x Web", "Evented runtime used for reactive endpoints/bridges (via Guiced Vert.x)")
 System_Ext(mvn, "Maven Central / Internal Repos", "Artifact distribution")
 System_Ext(jackson, "Jackson Runtime", "JSON serialization/deserialization for events/options")
 

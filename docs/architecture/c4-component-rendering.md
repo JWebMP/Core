@@ -10,7 +10,7 @@ Container_Boundary(core, "JWebMP Core Library") {
   Component(eventAdapters, "Event Adapters & Services", "com.jwebmp.core.events.*", "Adapter classes and service interfaces (`IOn*`, `IEventConfigurator`)")
   Component(serviceRegistry, "Service Registry Integration", "com.jwebmp.core.implementations.*", "Guice modules (`JWebMPServicesBindings`), scan inclusions, pre-startup Jackson registration")
 }
-Component_Ext(guice, "GuicedEE Modules", "", "Provides lifecycle + scanning hooks")
+Component_Ext(guice, "Guiced Modules", "", "Provides lifecycle + scanning hooks")
 Component_Ext(vertx, "Vert.x Web", "", "Reactive web/event APIs")
 Component_Ext(appCode, "Host Application Code", "", "Builds pages/components using the model")
 Component_Ext(jackson, "Jackson Runtime", "", "Uses `JWebMPJacksonModule` for event deserialization")

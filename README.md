@@ -22,7 +22,7 @@ Pages can optionally be annotated with `@PageConfiguration` and served directly 
 
 Provides `Page`, the full HTML element library (`Div`, `Span`, `Table`, `Form`, …), a typed CSS builder, 50+ server-driven event adapters, page configurators that inject scripts/styles before render, and a Jackson-serialized AJAX pipeline for live DOM updates. Extension is SPI-driven via `ServiceLoader`.
 
-Built on [JWebMP Client](../client) · [GuicedEE](https://github.com/GuicedEE) · [Vert.x 5](https://vertx.io/) · JPMS module `com.jwebmp.core` · Java 25+
+Built on [JWebMP Client](../client) · [Guiced](https://github.com/GuicedEE) · [Vert.x 5](https://vertx.io/) · JPMS module `com.jwebmp.core` · Java 25+
 
 ## 📦 Installation
 
@@ -78,7 +78,7 @@ String html = page.toString(true);  // full HTML + queued CSS/JS
 String json = page.toString();      // JSON representation of the component tree
 ```
 
-### Optionally serve it with GuicedEE + Vert.x
+### Optionally serve it with Guiced + Vert.x
 
 Annotate with `@PageConfiguration` to host the page on the Vert.x HTTP server — this is **optional** and only needed when you want server-side rendering via Vert.x:
 
@@ -102,7 +102,7 @@ module my.app {
 }
 ```
 
-Boot GuicedEE — the page is now live:
+Boot Guiced — the page is now live:
 
 ```java
 IGuiceContext.instance().inject();

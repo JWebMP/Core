@@ -2,7 +2,7 @@
 
 ```mermaid
 sequenceDiagram
-  participant App as Host App (GuicedEE)
+  participant App as Host App (Guiced)
   participant Component as JWebMP Component Tree
   participant Loader as Guice/ServiceLoader
   participant PageCfg as Page Configurators
