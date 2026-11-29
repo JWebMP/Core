@@ -8,7 +8,7 @@ flowchart TD
   Components -->|Inject scripts/styles| PageCfg[IPageConfigurator providers<br/>(ServiceLoader via Guice)]
   Components --> Renderer[Renderer/HTML Builder + CSS Builders]
   Renderer -->|HTML/CSS/JS| Browser
-  Browser -->|AJAX/Vert.x call| Endpoint[Host Endpoint (GuicedEE/Vert.x bridge)]
+  Browser -->|AJAX/Vert.x call| Endpoint[Host Endpoint (Guiced/Vert.x bridge)]
   Endpoint --> EventSvc[Event Adapter Service<br/>(IOn* service interfaces)]
   EventSvc --> Components
   Components -->|Updated markup (full/delta)| Browser

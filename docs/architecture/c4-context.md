@@ -3,7 +3,7 @@
 ```mermaid
 C4Context
 title JWebMP Core — Context
-Person(dev, "Java Developer", "Builds server-side UI using JWebMP Core with GuicedEE/Vert.x")
+Person(dev, "Java Developer", "Builds server-side UI using JWebMP Core with Guiced/Vert.x")
 System_Boundary(app, "Host Application") {
   System_Core(core, "JWebMP Core Library", "Object-oriented HTML/CSS/JS rendering; Guice-integrated; Vert.x-aware")
 }

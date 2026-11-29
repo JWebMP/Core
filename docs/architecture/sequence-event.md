@@ -10,7 +10,7 @@ sequenceDiagram
   participant Component as Component Tree
 
   Browser->>Vertx: Trigger client event (click/change/etc.)
-  Vertx->>App: Route to server endpoint (GuicedEE/Vert.x bridge)
+  Vertx->>App: Route to server endpoint (Guiced/Vert.x bridge)
   App->>Jackson: Deserialize payload (IEvent/IEventTypes)
   App->>EventSvc: Resolve matching adapter/service interface (JPMS `uses`)
   EventSvc->>Component: Apply state updates or callbacks
