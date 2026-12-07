@@ -646,7 +646,7 @@ public class ComponentHTMLAttributeBase<
     /**
      * Shortcut to adding a style attribute
      *
-     * @param style the style string to add
+     * @param style the style declarations to add. Declarations without a property or value are ignored.
      * @return This object
      */
     @SuppressWarnings("unchecked")
@@ -661,8 +661,8 @@ public class ComponentHTMLAttributeBase<
         }
         String[] styles = style.split(";");
         for (String eachStyle : styles) {
-            String[] propAndValue = eachStyle.split(":");
-            if (!Strings.isNullOrEmpty(propAndValue[0]) && !Strings.isNullOrEmpty(propAndValue[1])) {
+            String[] propAndValue = eachStyle.split(":", 2);
+            if (propAndValue.length == 2 && !propAndValue[0].isEmpty() && !propAndValue[1].isEmpty()) {
                 getStyles().put(propAndValue[0], propAndValue[1]);
             }
         }

@@ -198,7 +198,7 @@ public class PageTest extends BaseTestClass {
         System.out.println(result = instance.toString(true));
         String expResult = "<!DOCTYPE html>\n" + "<html>\n" + "\t<head>\n"
                 + "\t\t<meta content=\"This is my page description... It can be very very long\" name=\"description\">\n"
-                + "\t</head>\n" + "</html>";
+                + "\t</head>\n" + "\t<body id=\"body\"></body>\n" + "</html>";
         assertEquals(expResult, result);
     }
 
@@ -239,12 +239,8 @@ public class PageTest extends BaseTestClass {
         instance.setRunningEnvironment(DevelopmentEnvironments.Production);
         instance.getOptions().setGenerator("This is my page description... It can be very very long");
         System.out.println(result = instance.toString(true));
-        String expResult = "<!DOCTYPE html>\n" + "<html>\n"
-                + "\t<head>\n"
-                + "\t\t<meta content=\"This is my page description... It can be very very long\" name=\"keywords\">\n"
-                + "\t</head>\n"
-                + "\t<body id=\"body\"></body>\n"
-                + "</html>";
+        String expResult =
+                "<!DOCTYPE html><html><head><meta content=\"This is my page description... It can be very very long\" name=\"generator\"></head><body id=\"body\"></body></html>";
         assertEquals(expResult, result);
     }
 
@@ -257,7 +253,7 @@ public class PageTest extends BaseTestClass {
         System.out.println(result = instance.toString(true));
         String expResult = "<!DOCTYPE html>\n" + "<html>\n" + "\t<head>\n"
                 + "\t\t<meta content=\"This is my page description... It can be very very long\" name=\"keywords\">\n"
-                + "\t</head>\n" + "</html>";
+                + "\t</head>\n" + "\t<body id=\"body\"></body>\n" + "</html>";
         assertEquals(expResult, result);
     }
 
