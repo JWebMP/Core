@@ -130,10 +130,9 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Gets the ID of this component
-     * <p>
+     * Returns the stored ID, generating and storing one when it is null.
      *
-     * @return The ID of this component
+     * @return the component ID
      */
     @Override
     @NotNull
@@ -156,12 +155,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Returns the ID with the # in the front of it
-     * <p>
-     *
-     * @param jQueryHolder Anything
-     *                     <p>
-     * @return An ID starting with #
+     * @param jQueryHolder unused selector overload argument
+     * @return the currently stored ID prefixed with {@code #}, including {@code #null} when the stored ID is null
      */
     @Override
     @NotNull
@@ -170,10 +165,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Returns the component rendering for JQuery string Requires the rendering for component is set
-     * <p>
-     *
-     * @return $(' # x ').
+     * @return a jQuery selector expression for the component ID, ending with a dot for chaining
      */
     @Override
     @NotNull
@@ -182,10 +174,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Returns the new line character according to Running Environment
-     * <p>
-     *
-     * @return A new line if is in development mode
+     * @return the rendering newline, or the empty string when compact rendering is enabled
      */
     @Override
     @NotNull
@@ -198,9 +187,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Returns a map of user defined properties for this component
-     *
-     * @return
+     * @return the live map of user-defined properties, initialized to an empty mutable map when unset
      */
     @Override
     @NotNull
@@ -212,11 +199,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * returns a new StringSuilder of the raw text with the specific tab counts
-     * <p>
-     *
-     * @param tabCounts <p>
-     * @return
+     * @param tabCounts unused indentation argument in this implementation
+     * @return a new builder containing the raw text, or an empty builder when unset
      */
     @Override
     @NotNull
@@ -245,9 +229,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * If this component is already configured
-     *
-     * @return
+     * @return whether the component has been marked configured
      */
     @Override
     public boolean isConfigured() {
@@ -255,9 +237,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * If this component is already configured
-     *
-     * @param configured
+     * @param configured whether to mark the component configured
+     * @return this component
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -268,10 +249,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Specifies whether or not to render this component in a Production/QA fashion
-     * <p>
-     *
-     * @return If this component will render in production mode
+     * @return whether compact HTML rendering is enabled
      */
     @Override
     public boolean isTiny() {
@@ -279,10 +257,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * If this component will render as tiny HTML. Global override value
-     * <p>
-     *
-     * @param tiny Set if this component must render as tiny HTML. Does not affect CSS or JavaScript rendering
+     * @param tiny whether to emit compact HTML
+     * @return this component
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -293,10 +269,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Returns if this component is needing refresh on next Ajax call
-     * <p>
-     *
-     * @return true if going to be touched
+     * @return whether the component is marked for an AJAX refresh
      */
     @Override
     public boolean isTouched() {
@@ -304,11 +277,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Mark this component as needing refresh to the Ajax Controller
-     * <p>
-     *
-     * @param touched Whether or not to update on next ajax call
-     * @return
+     * @param touched whether to mark the component for an AJAX refresh
+     * @return this component
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -330,9 +300,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Sets this components user defined properties
-     *
-     * @param properties
+     * @param properties the map to store by reference, or {@code null} to reset it
+     * @return this component
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -343,10 +312,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Sets this components Raw Text
-     * <p>
-     *
-     * @param text The text to display as Raw Text
+     * @param text the raw text to render before child components, or {@code null} to clear it
+     * @return this component
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -357,10 +324,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Sets the ID of this component
-     * <p>
-     *
-     * @param id The ID
+     * @param id the component ID, or {@code null} to regenerate it on the next call to {@link #getID()}
+     * @return this component
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -432,19 +397,16 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Returns the actual text object for analysis
-     *
-     * @return
+     * @return the stored raw text, or {@code null} if unset
      */
     public String getText() {
         return text;
     }
 
     /**
-     * Sets this components Raw Text
-     * <p>
-     *
-     * @param text The text to display as Raw Text
+     * @param text the builder whose current string content is copied
+     * @return this component
+     * @throws NullPointerException if text is null
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -455,10 +417,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Gets this components enumeration
-     * <p>
-     *
-     * @return The Component Enumeration of this component
+     * @return the component type used by the framework
      */
     @NotNull
     @Override
@@ -467,11 +426,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Sets this components enumeration. Currently little more than an easy to compare Enum
-     * <p>
-     *
-     * @param componentType The component to mimic
-     * @return
+     * @param componentType the framework component type to record
+     * @return this component
      */
     @SuppressWarnings("unchecked")
     @NotNull
@@ -481,19 +437,15 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * If this component has been initialized
-     *
-     * @return
+     * @return whether the component's initialization flag has been set, false by default
      */
     public boolean isInitialized() {
         return initialized;
     }
 
     /**
-     * If this component has been initialized
-     *
-     * @param initialized
-     * @return
+     * @param initialized the value of the initialization flag checked before running initialization
+     * @return this component
      */
     @SuppressWarnings("unchecked")
     @NotNull
@@ -524,10 +476,9 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Returns a specific property in toString form
-     *
-     * @param propertyName
-     * @return
+     * @param propertyName the key of a non-null property
+     * @return the result of converting the property value to a string
+     * @throws NullPointerException if there is no non-null value for the key
      */
     @NotNull
     public String getProperty(String propertyName) {
@@ -535,9 +486,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * Returns the classes canonical name used for ID's in events
-     *
-     * @return
+     * @return a class identifier for events, with package separators normally replaced by underscores
      */
     @NotNull
     public String getClassCanonicalName() {
@@ -561,9 +510,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * If the render process was started by this
-     *
-     * @return startOfRender
+     * @return whether the renderer has marked this component as a rendering entry point
      */
     @Override
     public boolean isStartOfRender() {
@@ -571,10 +518,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * If this component started the render process
-     *
-     * @param startOfRender
-     * @return
+     * @param startOfRender whether to mark this component as a rendering entry point
+     * @return this component
      */
     @Override
     public @org.jspecify.annotations.NonNull J setStartOfRender(boolean startOfRender) {

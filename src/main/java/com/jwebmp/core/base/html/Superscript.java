@@ -27,27 +27,11 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;sup&gt; tag defines superscript text.<p>
- * <p>
- * Superscript text appears half a character above the normal line, and is sometimes rendered in a smaller font.<p>
- * <p>
- * Superscript text can be used for footnotes, like WWW[1]
- * <p>
- * .<P>
- * <p>
- * Tip: Use the &lt;sub&gt; tag to define subscript text.<P>
- * Browser Support<p>
- * <p>
- * Element &lt;sup&gt; Yes Yes Yes Yes Yes<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<P>
- * <p>
- * NONE.<p>
+ * Renders an HTML {@code sup} element. Identifies a typographical superscript that carries meaning, such as an
+ * exponent.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-sup-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
  * @since forever

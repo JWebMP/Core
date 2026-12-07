@@ -25,23 +25,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;embed&gt; tag defines a container for an external application or interactive content (a plug-in). Browser Support Element &lt;embed&gt; Yes Yes Yes Yes Yes
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * The &lt;embed&gt; tag is new in HTML5.
- * <p>
- * Note: Many web browsers have supported the &lt;embed&gt; tag for a long time.
- * <p>
- * However, the &lt;embed&gt; tag has not been a part of the HTML 4 specification.
- * <p>
- * The &lt;embed&gt; tag is new in HTML5, and will validate in an HTML5 page. However, if you use it in an HTML 4 page, the page will not validate.
- * <p>
+ * Renders an HTML {@code embed} element. References external embedded content using attributes such as {@code
+ * src} and {@code type}.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-embed-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @since 2014/12/21
  */

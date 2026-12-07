@@ -28,23 +28,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;dd&gt; tag is used to describe a term/name in a description list.
- * <p>
- * The &lt;dd&gt; tag is used in conjunction with dl (defines a description list) and dt (defines terms/names).
- * <p>
- * Inside a &lt;dd&gt; tag you can put paragraphs, line breaks, images, links, lists, etc. Browser Support Element &lt;dd&gt; Yes Yes Yes Yes Yes
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * In HTML 4.01, the &lt;dd&gt; tag was used to describe an item in a definition list.
- * <p>
- * In HTML5, the &lt;dd&gt; tag is used to describe a term/name in a description list.
- * <p>
+ * Renders an HTML {@code dd} element. Supplies a description or value for one or more preceding terms in a
+ * description list.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-dd-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class DataDescription<J extends DataDescription<J>>

@@ -35,34 +35,12 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * The Header CSSLink Component
- * <p>
+ * Renders an HTML {@code link} element. References an external resource, typically a stylesheet. Use {@code
+ * href}, {@code rel} and optional {@code media}.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/semantics.html#the-link-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author MMagon
- * <p>
- * <p>
- * <p>
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * When used for style sheets, the link tag is supported in all major browsers.<p>
- * No real support for anything else. Definition and Usage<p>
- * <p>
- * The link tag defines the relationship between a document and an external<p>
- * resource.<p>
- * <p>
- * The link tag is most used to link to style sheets.<p>
- * <p>
- * Note: The link element is an empty element, it contains attributes only.<p>
- * <p>
- * Note: This element goes only in the head section, but it can appear any<p>
- * number of times. Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * Some HTML 4.01 attributes are not supported in HTML5.<p>
- * <p>
- * The "sizes" attribute is new in HTML5.<p>
  * @version 1.0
  * @since 2013/11/12
  */

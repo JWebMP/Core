@@ -26,30 +26,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Browser Support
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari
- * <p>
- * The code tag is supported in all major browsers. Definition and Usage
- * <p>
- * The code tag is a phrase tag. It defines a piece of computer code.
- * <p>
- * Tip: This tag is not deprecated, but it is possible to achieve richer effect with CSS.
- * <p>
- * <p>
- * Allowed Children :
- * <p>
- * All phrase tags: Tag Description<p>
- * &lt;em&gt; Renders as emphasized text<p>
- * &lt;strong&gt; Defines important text<p>
- * &lt;code&gt; Defines a piece of computer code<p>
- * &lt;samp&gt; Defines sample output from a computer program<p>
- * &lt;kbd&gt; Defines keyboard input<p>
- * &lt;var&gt; Defines a variable<p>
- * <p>
- * 1
+ * Renders an HTML {@code code} element. Identifies a fragment of computer code. Escape source text before
+ * including it as markup.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-code-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
  * @since Forever

@@ -26,19 +26,9 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;cite&gt; tag defines the title of a work (e.g. a book, a song, a movie, a TV show, a painting, a sculpture, etc.).
- * <p>
- * Note: A person's name is not the title of a work. Browser Support Element &lt;cite&gt; Yes Yes Yes Yes Yes
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * In HTML5, the &lt;cite&gt; tag defines the title of a work.
- * <p>
- * In HTML 4.01, the &lt;cite&gt; tag defines a citation.
- * <p>
+ * Renders an HTML {@code cite} element. Identifies the title of a referenced work.
  *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-cite-element">HTML Living Standard</a>
  * @author GedMarc
  */
 public class Cite<J extends Cite<J>>

@@ -26,26 +26,10 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * The area tag is supported in all major browsers. Definition and Usage<p>
- * <p>
- * The area tag defines an area inside an image-map (an image-map is an image with clickable areas)
- * .<p>
- * <p>
- * The area element is always nested inside a map tag.<p>
- * <p>
- * Note: The usemap attribute in the img tag is associated with the map element's name attribute, and creates a relationship between the image and the map. Differences Between HTML
- * 4.01 and HTML5<p>
- * <p>
- * HTML5 has some new attributes, and some HTML 4.01 attributes are no longer supported. Differences Between HTML and XHTML<p>
- * <p>
- * In HTML the area tag has no end tag.<p>
- * <p>
- * In XHTML the area tag must be properly closed.<p>
+ * Renders an HTML {@code area} element. Defines a region inside an image map. Use {@code shape} and {@code
+ * coords} for its geometry, and {@code href} and {@code alt} for a linked region.
  *
+ * @see <a href="https://html.spec.whatwg.org/multipage/image-maps.html#the-area-element">HTML Living Standard</a>
  * @author MMagon
  * @version 1.0
  * @since 2013/11/22

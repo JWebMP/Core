@@ -28,25 +28,13 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;summary&gt; tag defines a visible heading for the &lt;details&gt; element. The heading can be clicked to view/hide the details.<p>
- * Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element.<p>
- * Element
- * <p>
- * &lt;summary&gt; 12.0 Not supported Not supported 6.0 15.0
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The &lt;summary&gt; tag is new in HTML5.<p>
+ * Renders an HTML {@code summary} element. Supplies the caption or interactive heading of an enclosing details
+ * element.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/interactive-elements.html#the-summary-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class Summary<J extends Summary<J>> extends Component<NoChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>

@@ -29,39 +29,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 import java.io.Serializable;
 
 /**
- * Definition and Usage
- * <p>
- * <p>
- * The article tag specifies independent, self-contained content.<p>
- * <p>
- * An article should make sense on its own and it should be possible to distribute it independently from the rest of the site.<p>
- * <p>
- * Potential sources for the article element:
- * <p>
- * <p>
- * Forum post Blog post News story Comment<p>
- * <p>
- * Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element.
- * <p>
- * Element<p>
- * article 6.0 9.0 4.0 5.0 11.1
- * <p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The article tag is new in HTML5. Global Attributes<p>
- * <p>
- * The article tag also supports the Global Attributes in HTML. Event Attributes<p>
- * <p>
- * The article tag also supports the Event Attributes in HTML.<p>
- * <p>
+ * Renders an HTML {@code article} element. Contains a composition that can stand on its own, such as a post or
+ * article.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/sections.html#the-article-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author MMagon
- * 		<p>
  * @version 1.0
  * @since 2014/10/26
  */

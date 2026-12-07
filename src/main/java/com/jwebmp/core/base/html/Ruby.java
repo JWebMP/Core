@@ -24,33 +24,12 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;ruby&gt; tag specifies a ruby annotation.<p>
- * <p>
- * Ruby annotations are used for East Asian typography, to show the pronunciation of East Asian characters.<p>
- * <p>
- * Use the &lt;ruby&gt; tag together with the &lt;rt&gt; and/or the &lt;rp&gt; tags: The &lt;ruby&gt; element consists of one or more characters that needs an
- * explanation/pronunciation, and an<p>
- * &lt;rt&gt; element that gives that information, and an optional &lt;rp&gt; element that defines what to show for browsers that not support ruby annotations. Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element.<p>
- * <p>
- * Element<p>
- * <p>
- * &lt;ruby&gt; 5.0 5.5 Not supported 5.0 15.0
- * <p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The &lt;ruby&gt; tag is new in HTML5.<p>
- * <p>
+ * Renders an HTML {@code ruby} element. Groups text and its pronunciation or other short annotations.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-ruby-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class Ruby<J extends Ruby<J>> extends Component<RubyChildren, NoAttributes, GlobalFeatures, GlobalEvents, J> {

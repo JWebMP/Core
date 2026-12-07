@@ -25,30 +25,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;blockquote&gt; tag specifies a section that is quoted from another source.
- * <p>
- * Browsers usually indent &lt;blockquote&gt; elements. Browser Support Element &lt;blockquote&gt; Yes Yes Yes Yes Yes
- * <p>
- * Tips and Notes
- * <p>
- * Tip: Use &lt;q&gt; for inline (short) quotations. Differences Between HTML 4.01 and HTML5
- * <p>
- * In HTML 4.01, the &lt;blockquote&gt; tag defines a long quotation.
- * <p>
- * In HTML5, the &lt;blockquote&gt; tag specifies a section that is quoted from another source. Differences Between HTML and XHTML
- * <p>
- * Note: To validate a &lt;blockquote&gt; element as XHTML, it must contain only other block-level elements, like this:
- * <p>
- * &lt;blockquote&gt;
- * <p>
- * Here is a long quotation here is a long quotation.
- * <p>
- * &lt;/blockquote&gt;
- * <p>
+ * Renders an HTML {@code blockquote} element. Contains an extended quotation. A {@code cite} URL can identify
+ * the source.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-blockquote-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class BlockQuote<J extends BlockQuote<J>>

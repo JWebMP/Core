@@ -26,39 +26,13 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * <p>
- * The &lt;u&gt; tag represents some text that should be stylistically different from normal text, such as misspelled words or proper nouns in Chinese.
- * <p>
- * Browser Support
- * <p>
- * Element
- * <p>
- * &lt;u&gt; Yes Yes Yes Yes Yes
- * <p>
- * Tips and Notes
- * <p>
- * <p>
- * Tip: Avoid using the &lt;u&gt; element where it could be confused for a hyperlink.
- * <p>
- * <p>
- * Note: The HTML 5 specification reminds developers that other elements are almost always more appropriate than &lt;u&gt;.
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * <p>
- * The &lt;u&gt; element was deprecated in HTML 4.01. (the &lt;u&gt; element was used to define underlined text).
- * <p>
- * <p>
- * The &lt;u&gt; element is redefined in HTML5, to represent text that should be stylistically different from normal text, such as misspelled words or proper nouns in Chinese.
- * <p>
+ * Renders an HTML {@code u} element. Marks an annotation that is conveyed visually, such as a marked
+ * misspelling.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-u-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class Underline<J extends Underline<J>>

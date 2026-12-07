@@ -25,17 +25,12 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;samp&gt; tag is a phrase tag. It defines sample output from a computer program.<p>
- * <p>
- * Tip: This tag is not deprecated, but it is possible to achieve richer effect with CSS.<p>
+ * Renders an HTML {@code samp} element. Marks sample output from a program or computing system.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-samp-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class SampleCode<J extends SampleCode<J>>

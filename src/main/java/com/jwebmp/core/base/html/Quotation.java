@@ -28,28 +28,12 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;q&gt; tag defines a short quotation.<p>
- * <p>
- * Browsers normally insert quotation marks around the quotation.<p>
- * <p>
- * Browser Support<p>
- * &lt;q&gt; Yes Yes Yes Yes Yes<p>
- * <p>
- * Tips and Notes<p>
- * <p>
- * Tip: Use blockquote to mark up a section that is quoted from another source.<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * NONE.
+ * Renders an HTML {@code q} element. Marks an inline quotation. A {@code cite} URL can identify its source.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-q-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class Quotation<J extends Quotation<J>>

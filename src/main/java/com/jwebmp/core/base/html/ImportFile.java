@@ -32,10 +32,11 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 
 /**
- * Allows the importing of a file into a template
+ * Renders the registered template fragment directly into the component output. The stream constructor loads the
+ * template under the supplied name and closes the stream.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/syntax.html#writing">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @since 06 Feb 2017
  */

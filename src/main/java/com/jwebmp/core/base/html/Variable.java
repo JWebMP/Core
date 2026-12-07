@@ -27,17 +27,12 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &gt;strong&lt; tag is a phrase tag. It defines important text.
- * <p>
- * Tip: This tag is not deprecated, but it is possible to achieve richer effect with CSS
+ * Renders an HTML {@code var} element. Marks a variable, parameter, or placeholder in a technical expression.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-var-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class Variable<J extends Variable<J>>

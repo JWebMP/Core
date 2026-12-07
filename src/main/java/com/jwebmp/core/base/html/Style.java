@@ -28,28 +28,12 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * The Style Tag
- * <p>
- * <p>
- * Browser Support<p>
- * <p>
- * Internet Explorer FireFox Opera Google Chrome Safari<p>
- * <p>
- * The style tag is supported in all major browsers. Definition and Usage<p>
- * <p>
- * The style tag is used to define style information for an HTML document.<p>
- * <p>
- * Inside the style element you specify how HTML elements should render in a<p>
- * browser.<p>
- * <p>
- * Each HTML document can contain multiple style tags.<p>
- * <p>
- * <p>
+ * Renders an HTML {@code style} element. Contains CSS for the document. The optional {@code media} attribute
+ * limits when the rules apply.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/semantics.html#the-style-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author MMagon
- * <p>
- * <p>
  * @version 1.0
  * @since 2013/11/12
  */

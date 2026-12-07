@@ -27,17 +27,12 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &gt;strong&lt; tag is a phrase tag. It defines important text.<p>
- * <p>
- * Tip: This tag is not deprecated, but it is possible to achieve richer effect with CSS<p>
+ * Renders an HTML {@code strong} element. Marks text with importance, seriousness, or urgency.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-strong-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class Strong<J extends Strong<J>>

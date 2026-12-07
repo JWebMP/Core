@@ -28,25 +28,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;del&gt; tag defines text that has been deleted from a document. Browser Support Element &lt;del&gt; Yes Yes Yes Yes Yes
- * <p>
- * Tips and Notes
- * <p>
- * Tip: Also look at the &lt;ins&gt; tag to markup inserted text.
- * <p>
- * Tip: Use &lt;del&gt; and &lt;ins&gt; to markup updates and modifications in a document.
- * <p>
- * Browsers will normally strike a line through deleted text and underline inserted text.
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * NONE.
- * <p>
+ * Renders an HTML {@code del} element. Marks a deletion. Optional {@code cite} and {@code datetime} attributes
+ * describe the change.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/edits.html#the-del-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @since 2014/12/21
  */

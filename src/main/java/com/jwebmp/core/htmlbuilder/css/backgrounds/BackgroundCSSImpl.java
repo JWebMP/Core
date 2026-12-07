@@ -73,225 +73,184 @@ public class BackgroundCSSImpl extends CSSImplementationAdapter<BackgroundCSS, B
     private BackgroundImpl background;
 
     /**
-     * Specifies the background color of an element
-     *
-     * @return
+     * @return the configured custom color for {@code background-color}, or {@code null} when unset
      */
     public ColourCSSImpl getBackgroundColor() {
         return backgroundColor;
     }
 
     /**
-     * Sets the background colour
-     *
-     * @param backgroundColor
+     * @param backgroundColor the custom color for {@code background-color}, or {@code null} to clear this value
      */
     public void setBackgroundColor(ColourCSSImpl backgroundColor) {
         this.backgroundColor = backgroundColor;
     }
 
     /**
-     * Specifies the background color of an element
-     *
-     * @return
+     * @return the configured named color for {@code background-color}, or {@code null} when unset
      */
     public ColourNames getBackgroundColor$() {
         return backgroundColor$;
     }
 
     /**
-     * Sets the background colour
-     *
-     * @param backgroundColor$
+     * @param backgroundColor$ the named color for {@code background-color}, or {@code null} to clear this value
      */
     public void setBackgroundColor$(ColourNames backgroundColor$) {
         this.backgroundColor$ = backgroundColor$;
     }
 
     /**
-     * Specifies one or more background images for an element
-     *
-     * @return
+     * @return the configured single image for {@code background-image}, or {@code null} when unset
      */
     public ImageCSSImpl getBackgroundImage() {
         return backgroundImage;
     }
 
     /**
-     * Sets the background image
-     *
-     * @param backgroundImage
+     * @param backgroundImage the single image for {@code background-image}, or {@code null} to clear this value
      */
     public void setBackgroundImage(ImageCSSImpl backgroundImage) {
         this.backgroundImage = backgroundImage;
     }
 
     /**
-     * Specifies the position of a background image
-     *
-     * @return
+     * @return the configured keyword for {@code background-position}, or {@code null} when unset
      */
     public BackgroundPositions getBackgroundPosition() {
         return backgroundPosition;
     }
 
     /**
-     * Gets the background position
-     *
-     * @param backgroundPosition
+     * @param backgroundPosition the keyword for {@code background-position}, or {@code null} to clear this value
      */
     public void setBackgroundPosition(BackgroundPositions backgroundPosition) {
         this.backgroundPosition = backgroundPosition;
     }
 
     /**
-     * Sets how a background image will be repeated
-     *
-     * @return
+     * @return the configured tiling mode for {@code background-repeat}, or {@code null} when unset
      */
     public Repeats getBackgroundRepeat() {
         return backgroundRepeat;
     }
 
     /**
-     * Sets the background repeat
-     *
-     * @param backgroundRepeat
+     * @param backgroundRepeat the tiling mode for {@code background-repeat}, or {@code null} to clear this value
      */
     public void setBackgroundRepeat(Repeats backgroundRepeat) {
         this.backgroundRepeat = backgroundRepeat;
     }
 
     /**
-     * Specifies the blending mode of each background layer (color/image)
-     *
-     * @return
+     * @return the configured layer blending mode for {@code background-blend-mode}, or {@code null} when unset
      */
     public BackgroundBlendMode getBackgroundBlendMode() {
         return backgroundBlendMode;
     }
 
     /**
-     * Sets the background blend mode
-     *
-     * @param backgroundBlendMode
+     * @param backgroundBlendMode the layer blending mode for {@code background-blend-mode}, or {@code null} to
+     *     clear this value
      */
     public void setBackgroundBlendMode(BackgroundBlendMode backgroundBlendMode) {
         this.backgroundBlendMode = backgroundBlendMode;
     }
 
     /**
-     * Specifies the painting area of the background
-     *
-     * @return
+     * @return the configured painting area for {@code background-clip}, or {@code null} when unset
      */
     public BackgroundClip getBackgroundClip() {
         return backgroundClip;
     }
 
     /**
-     * Sets the background clip
-     *
-     * @param backgroundClip
+     * @param backgroundClip the painting area for {@code background-clip}, or {@code null} to clear this value
      */
     public void setBackgroundClip(BackgroundClip backgroundClip) {
         this.backgroundClip = backgroundClip;
     }
 
     /**
-     * Specifies where the background image(s) is/are positioned
-     *
-     * @return
+     * @return the configured positioning area for {@code background-origin}, or {@code null} when unset
      */
     public BackgroundOrigins getBackgroundOrigin() {
         return backgroundOrigin;
     }
 
     /**
-     * Sets the background origin
-     *
-     * @param backgroundOrigin
+     * @param backgroundOrigin the positioning area for {@code background-origin}, or {@code null} to clear this
+     *     value
      */
     public void setBackgroundOrigin(BackgroundOrigins backgroundOrigin) {
         this.backgroundOrigin = backgroundOrigin;
     }
 
     /**
-     * Specifies the size of the background image(s)
-     *
-     * @return
+     * @return the configured array of measurements for {@code background-size}, or {@code null} when unset
      */
     public MeasurementCSSImpl[] getBackgroundSize() {
         return backgroundSize;
     }
 
     /**
-     * Sets the background size
+     * Stores the supplied array by reference.
      *
-     * @param backgroundSize
+     * @param backgroundSize the array of measurements for {@code background-size}, or {@code null} to clear this
+     *     value
      */
     public void setBackgroundSize(MeasurementCSSImpl[] backgroundSize) {
         this.backgroundSize = backgroundSize;
     }
 
     /**
-     * Specifies the size of the background image(s)
-     *
-     * @return
+     * @return the configured keyword for {@code background-size}, or {@code null} when unset
      */
     public BackgroundSizes getBackgroundSize$() {
         return backgroundSize$;
     }
 
     /**
-     * Sets the background size
-     *
-     * @param backgroundSize$
+     * @param backgroundSize$ the keyword for {@code background-size}, or {@code null} to clear this value
      */
     public void setBackgroundSize$(BackgroundSizes backgroundSize$) {
         this.backgroundSize$ = backgroundSize$;
     }
 
     /**
-     * Specifies one or more background images for an element
-     *
-     * @return
+     * @return the configured array of images for {@code background-image}, or {@code null} when unset
      */
     public ImageCSSImpl[] getBackgroundImage$() {
         return backgroundImage$;
     }
 
     /**
-     * Sets the background images
+     * Stores the supplied array by reference.
      *
-     * @param backgroundImage$
+     * @param backgroundImage$ the array of images for {@code background-image}, or {@code null} to clear this
+     *     value
      */
     public void setBackgroundImage$(ImageCSSImpl[] backgroundImage$) {
         this.backgroundImage$ = backgroundImage$;
     }
 
     /**
-     * Sets whether a background image is fixed or scrolls with the rest of the page
-     *
-     * @return
+     * @return the configured scrolling mode for {@code background-attachment}, or {@code null} when unset
      */
     public BackgroundAttachments getBackgroundAttachment() {
         return backgroundAttachment;
     }
 
     /**
-     * Sets the background attachment
-     *
-     * @param backgroundAttachment
+     * @param backgroundAttachment the scrolling mode for {@code background-attachment}, or {@code null} to clear
+     *     this value
      */
     public void setBackgroundAttachment(BackgroundAttachments backgroundAttachment) {
         this.backgroundAttachment = backgroundAttachment;
     }
 
     /**
-     * The background
-     *
-     * @return
+     * @return the live configuration for the {@code background} shorthand, initialized on first access
      */
     public BackgroundImpl getBackground() {
         if (background == null) {
@@ -301,9 +260,7 @@ public class BackgroundCSSImpl extends CSSImplementationAdapter<BackgroundCSS, B
     }
 
     /**
-     * Sets the background
-     *
-     * @param background
+     * @param background the shorthand configuration to store by reference, or {@code null} to reset it
      */
     public void setBackground(BackgroundImpl background) {
         this.background = background;

@@ -26,36 +26,11 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * <p>
- * The audio tag defines sound, such as music or other audio streams.<p>
- * <p>
- * Currently, there are 3 supported file formats for the audio element: MP3,
- * <p>
- * Wav, and Ogg: Browser MP3 Wav Ogg Internet Explorer YES NO NO Chrome YES YES<p>
- * YES Firefox NO Update: Firefox 21 running on<p>
- * Windows 7, Windows 8, Windows Vista, and Android now supports MP3 YES YES<p>
- * Safari YES YES NO Opera NO YES YES MIME Types for Audio Formats Format<p>
- * MIME-type MP3 audio/mpeg Ogg audio/ogg Wav audio/wav<p>
- * <p>
- * Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully<p>
- * supports the element. Element<p>
- * audio 4.0 9.0 3.5 4.0 10.5
- * <p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The audio tag is new in HTML5. Tips and Notes<p>
- * <p>
- * Tip: Any text inside the between audio&lt; and &gt;/audio&lt; will be<p>
- * displayed in browsers that do not support the &gt;audio&lt; tag.<p>
- * <p>
+ * Renders an HTML {@code audio} element. Embeds sound. Configure a {@code src} URL or source children, and
+ * enable browser controls with {@code controls}.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/media.html#the-audio-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author MMagon
  * @version 1.0
  * @since 2014/10/26

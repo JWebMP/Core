@@ -107,9 +107,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Returns all the maps of the underlying objects
-     *
-     * @return
+     * @return a new map of declarations collected from the current property groups
      */
     @Override
     public Map<StringBuilder, Object> getMap() {
@@ -130,9 +128,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Gets the background css
-     *
-     * @return
+     * @return the live configuration for CSS background layers and color, created when unset
      */
     @Override
     public @NotNull BackgroundCSSImpl getBackground() {
@@ -143,9 +139,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets the background object
+     * Stores the configuration for CSS background layers and color by reference.
      *
-     * @param background
+     * @param background the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setBackground(BackgroundCSSImpl background) {
@@ -153,9 +149,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Returns dimension settings for the object
-     *
-     * @return
+     * @return the live configuration for width, height and sizing limits, created when unset
      */
     @Override
     public @NotNull HeightWidthCSSImpl getDimensions() {
@@ -166,9 +160,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Returns the margins
-     *
-     * @return
+     * @return the live configuration for box margins, created when unset
      */
     @Override
     public @NotNull MarginsCSSImpl getMargins() {
@@ -179,9 +171,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Returns the display
-     *
-     * @return
+     * @return the live configuration for layout and display properties, created when unset
      */
     @Override
     public @NotNull DisplayCSSImpl getDisplay() {
@@ -192,9 +182,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Returns the padding
-     *
-     * @return
+     * @return the live configuration for box padding, created when unset
      */
     @Override
     public @NotNull PaddingCSSImpl getPadding() {
@@ -205,9 +193,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Returns the text
-     *
-     * @return
+     * @return the live configuration for text styling properties, created when unset
      */
     @Override
     public @NotNull TextCSSImpl getText() {
@@ -218,9 +204,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Gets the border
-     *
-     * @return
+     * @return the live configuration for box border properties, created when unset
      */
     @Override
     public @NotNull BorderCSSImpl getBorder() {
@@ -231,7 +215,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * @return
+     * @return the live configuration for font properties, created when unset
      */
     @Override
     public @NotNull FontsCSSImpl getFont() {
@@ -242,9 +226,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Returns the list
-     *
-     * @return
+     * @return the live configuration for list marker properties, created when unset
      */
     @Override
     public @NotNull ListCSSImpl getList() {
@@ -255,9 +237,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Returns the outline
-     *
-     * @return
+     * @return the live configuration for outline properties, created when unset
      */
     @Override
     public @NotNull OutlineCSSImpl getOutline() {
@@ -268,9 +248,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Returns the table
-     *
-     * @return
+     * @return the live configuration for table layout and border-spacing properties, created when unset
      */
     @Override
     public @NotNull TableCSSImpl getTable() {
@@ -281,9 +259,7 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Returns the animatable object
-     *
-     * @return
+     * @return the live configuration for CSS animation properties, created when unset
      */
     @Override
     public @NotNull AnimateCSSImpl getAnimatable() {
@@ -294,9 +270,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets animatable object
+     * Stores the configuration for CSS animation properties by reference.
      *
-     * @param animatable
+     * @param animatable the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setAnimatable(AnimateCSSImpl animatable) {
@@ -304,9 +280,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets the table object
+     * Stores the configuration for table layout and border-spacing properties by reference.
      *
-     * @param table
+     * @param table the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setTable(TableCSSImpl table) {
@@ -314,9 +290,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets the outline object
+     * Stores the configuration for outline properties by reference.
      *
-     * @param outline
+     * @param outline the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setOutline(OutlineCSSImpl outline) {
@@ -324,9 +300,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets the list object
+     * Stores the configuration for list marker properties by reference.
      *
-     * @param list
+     * @param list the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setList(ListCSSImpl list) {
@@ -334,9 +310,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets the font object
+     * Stores the configuration for font properties by reference.
      *
-     * @param font
+     * @param font the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setFont(FontsCSSImpl font) {
@@ -344,9 +320,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets the border object
+     * Stores the configuration for box border properties by reference.
      *
-     * @param border
+     * @param border the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setBorder(BorderCSSImpl border) {
@@ -354,9 +330,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets the text object
+     * Stores the configuration for text styling properties by reference.
      *
-     * @param text
+     * @param text the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setText(TextCSSImpl text) {
@@ -364,9 +340,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets the padding object
+     * Stores the configuration for box padding by reference.
      *
-     * @param padding
+     * @param padding the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setPadding(PaddingCSSImpl padding) {
@@ -374,9 +350,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets the display object
+     * Stores the configuration for layout and display properties by reference.
      *
-     * @param display
+     * @param display the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setDisplay(DisplayCSSImpl display) {
@@ -384,9 +360,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets the margins object
+     * Stores the configuration for box margins by reference.
      *
-     * @param margins
+     * @param margins the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setMargins(MarginsCSSImpl margins) {
@@ -394,9 +370,9 @@ public class CSSImpl extends CSSImplementationAdapter<CSS, CSSImpl>
     }
 
     /**
-     * Sets the dimensions object
+     * Stores the configuration for width, height and sizing limits by reference.
      *
-     * @param dimensions
+     * @param dimensions the replacement configuration, or {@code null} to reset it
      */
     @Override
     public void setDimensions(HeightWidthCSSImpl dimensions) {

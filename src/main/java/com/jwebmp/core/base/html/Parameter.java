@@ -30,28 +30,13 @@ import lombok.extern.java.Log;
 import java.util.logging.Level;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &gt;param&lt; tag is used to define parameters for plugins embedded with an &gt;object&lt; element.<p>
- * <p>
- * Tip: HTML 5 also includes two new elements for playing audio or video: The &gt;audio&lt; and &gt;video&lt; tags. Browser Support<p>
- * <p>
- * The &gt;param&lt; tag is supported in all major browsers. However, the file format defined in &gt;object&lt; may not be supported in all browsers. Element &gt;param&lt; Yes Yes
- * Yes Yes Yes<p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The "type" and "valuetype" attributes are not supported in HTML5. Differences Between HTML and XHTML<p>
- * <p>
- * In HTML the &gt;param&lt; tag has no end tag.<p>
- * <p>
- * In XHTML the &gt;param&lt; tag must be properly closed, like this &gt;param /&lt;
- * .<p>
- * <p>
+ * Renders the obsolete HTML {@code param} element for legacy markup. Represents obsolete named parameter markup
+ * for an embedded object.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * <p>
  * @since Mar 1, 2015
  */
 @Log

@@ -29,22 +29,10 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;em&gt; tag is a phrase tag. It renders as emphasized text.
- * <p>
- * Tip: This tag is not deprecated, but it is possible to achieve richer effect with CSS.
- * <p>
- * <p>
- * Browser Support Element &lt;em&gt; Yes Yes Yes Yes Yes
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * NONE.
- * <p>
+ * Renders an HTML {@code em} element. Marks stress emphasis. Nesting can increase the level of emphasis.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-em-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class Emphasized<J extends Emphasized<J>>

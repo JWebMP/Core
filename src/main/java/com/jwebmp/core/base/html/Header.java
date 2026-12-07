@@ -26,30 +26,11 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;header&gt; element represents a container for introductory content or a set of navigational links.<p>
- * <p>
- * A &lt;header&gt; element typically contains:
- * <p>
- * <p>
- * one or more heading elements (h1 - h6 and hgroup) logo or icon authorship information<p>
- * <p>
- * You can have several &lt;header&gt; elements in one document.<p>
- * <p>
- * Note: A &lt;header&gt; tag cannot be placed within a footer, address or another &lt;header&gt; element. Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element. Element<p>
- * &lt;header&gt; 6.0 9.0 4.0 5.0 11.1
- * <p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The &lt;header&gt; tag is new in HTML5.<p>
- * <p>
+ * Renders an HTML {@code header} element. Represents introductory or navigational material for a section or for
+ * the page.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/sections.html#the-header-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @since 2014/12/21
  */

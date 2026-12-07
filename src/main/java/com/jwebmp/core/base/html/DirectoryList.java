@@ -24,20 +24,11 @@ import com.jwebmp.core.base.html.interfaces.events.NoEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The dir tag is not supported in HTML5. Use CSS instead.
- * <p>
- * The dir tag is used to list directory titles. Browser Support Element dir Yes Yes Yes Yes Yes
- * <p>
- * Tips and Notes
- * <p>
- * Tip: Use CSS to style lists! In our CSS tutorial you can find more details about styling lists. Differences Between HTML 4.01 and HTML5
- * <p>
- * The dir tag is not supported in HTML5.
- * <p>
+ * Renders the obsolete HTML {@code dir} element for legacy markup. Represents a legacy directory listing. Use an
+ * unordered list for newly authored content.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class DirectoryList<J extends DirectoryList<J>>

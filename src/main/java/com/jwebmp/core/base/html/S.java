@@ -26,31 +26,12 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;s&gt; tag specifies text that is no longer correct, accurate or relevant.<p>
- * <p>
- * The &lt;s&gt; tag should not be used to define replaced or deleted text, use the &lt;del&gt; tag to define replaced or deleted text.<p>
- * <p>
- * Browser Support<p>
- * <p>
- * Element<p>
- * <p>
- * &lt;s&gt; Yes Yes Yes Yes Yes<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * <p>
- * The &lt;s&gt; element was deprecated in HTML 4.01, and was used to define strikethrough text.<p>
- * <p>
- * The &lt;s&gt; element is redefined in HTML5, and is now used to define text that is no longer correct.<p>
- * <p>
+ * Renders an HTML {@code s} element. Marks content that is no longer accurate or relevant.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-s-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class S<J extends S<J>> extends Component<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>

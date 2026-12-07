@@ -28,28 +28,13 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &gt;span&lt; tag is used to group inline-elements in a document.<p>
- * <p>
- * The &gt;span&lt; tag provides no visual change by itself.<p>
- * <p>
- * The &gt;span&lt; tag provides a way to add a hook to a part of a text or a part of a document.<p>
- * Browser Support<p>
- * Element
- * <p>
- * &gt;span&lt; Yes Yes Yes Yes Yes<p>
- * Tips and Notes<p>
- * <p>
- * Tip: When a text is hooked in a &gt;span&lt; element, you can style it with CSS, or manipulate it with JavaScript.<p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * NONE.<p>
- * <p>
+ * Renders an HTML {@code span} element. Provides an inline grouping without additional semantics. Use global
+ * attributes such as {@code class} or {@code lang} as needed.
  *
- * @param <C> The children allowed
- * @param <A> The attributes allowed
- * @param <J> The component itself for cloning
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-span-element">HTML Living Standard</a>
+ * @param <C> the supported child component type
+ * @param <A> the supported attribute type
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @since forever
  */

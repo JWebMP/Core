@@ -24,20 +24,10 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;figcaption&gt; tag defines a caption for a figure element.
- * <p>
- * The &lt;figcaption&gt; element can be placed as the first or last child of the figure element. Browser Support
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element. Element &lt;figcaption&gt; 6.0 9.0 4.0 5.0 11.1
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * The &lt;figcaption&gt; tag is new in HTML5.
- * <p>
+ * Renders an HTML {@code figcaption} element. Supplies the caption or legend of its enclosing figure.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-figcaption-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class FigureCaption<J extends FigureCaption<J>>

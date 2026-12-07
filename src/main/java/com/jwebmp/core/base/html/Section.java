@@ -24,24 +24,12 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;section&gt; tag defines sections in a document, such as chapters, headers, footers, or any other sections of the document. Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element.<p>
- * Element &lt;section&gt; 6.0 9.0 4.0 5.0 11.1
- * <p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The &lt;section&gt; tag is new in HTML5.<p>
- * <p>
+ * Renders an HTML {@code section} element. Groups a thematic section of the document, typically with a heading.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/sections.html#the-section-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class Section<J extends Section<J>>

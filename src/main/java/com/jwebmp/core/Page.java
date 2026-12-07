@@ -239,10 +239,7 @@ public class Page<J extends Page<J>> extends Html<PageChildren, J> implements IP
     }
 
     /**
-     * Returns all the dynamic options for a page
-     *
-     * @return The options with the page
-     * @see com.jwebmp.core.base.ComponentFeatureBase#getOptions()
+     * @return the page options, initialized with default options for this page when unset
      */
     @Override
     @NotNull
@@ -301,18 +298,14 @@ public class Page<J extends Page<J>> extends Html<PageChildren, J> implements IP
     }
 
     /**
-     * Whether or not the page is initialized
-     *
-     * @return If initialized or not
+     * @return whether the page has been marked initialized, false by default
      */
     public boolean isPageInitialized() {
         return pageInitialized;
     }
 
     /**
-     * Sets if the page is initialized
-     *
-     * @param pageInitialized If this page is initialized
+     * @param pageInitialized the page initialization flag
      */
     public void setPageInitialized(boolean pageInitialized) {
         this.pageInitialized = pageInitialized;
@@ -367,9 +360,7 @@ public class Page<J extends Page<J>> extends Html<PageChildren, J> implements IP
     }
 
     /**
-     * Returns a readable user agent, or null if just a basic render
-     *
-     * @return The user agent, or an empty identifiable
+     * @return the user-agent information supplied by the active Guice binding
      */
     @NotNull
     public ReadableUserAgent getUserAgent() {
@@ -523,6 +514,12 @@ public class Page<J extends Page<J>> extends Html<PageChildren, J> implements IP
         }
     }
 
+    /**
+     * Looks up the injected policy. When the policy cannot be provisioned in the current scope, returns the stored
+     *     fallback policy and creates one if needed.
+     *
+     * @return the resolved content security policy
+     */
     public ContentSecurityPolicy getContentSecurityPolicy() {
         try {
             contentSecurityPolicy = IGuiceContext.get(ContentSecurityPolicy.class);
@@ -555,11 +552,19 @@ public class Page<J extends Page<J>> extends Html<PageChildren, J> implements IP
         }
     }
 
+    /**
+     * @param options the replacement options, or {@code null} to reset them
+     * @return this page
+     */
     public @org.jspecify.annotations.NonNull J setOptions(PageOptions<?> options) {
         this.options = options;
         return (J) this;
     }
 
+    /**
+     * @param contentSecurityPolicy the policy to store for fallback use, or {@code null} to clear it
+     * @return this page
+     */
     public @org.jspecify.annotations.NonNull J setContentSecurityPolicy(ContentSecurityPolicy contentSecurityPolicy) {
         this.contentSecurityPolicy = contentSecurityPolicy;
         return (J) this;

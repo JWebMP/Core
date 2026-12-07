@@ -32,26 +32,11 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 import org.apache.commons.text.StringEscapeUtils;
 
 /**
- * Implements the PreFormattedText tag<p>
- * <p>
- * Definition and Usage<p>
- * <p>
- * The<p>
- * &gt;pre&lt; tag defines preformatted text.<p>
- * <p>
- * Text in a &gt;pre&lt; element is displayed in a fixed-width font (usually Courier), and it preserves both spaces and line breaks.<p>
- * Browser Support<p>
- * Element<p>
- * &gt;pre&lt; Yes Yes Yes Yes Yes<p>
- * Tips and Notes<p>
- * <p>
- * Tip: Use the &gt;pre&lt; element when displaying text with unusual formatting, or some sort of computer code.<p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The "width" attribute is not supported in HTML5.<p>
+ * Renders an HTML {@code pre} element. Preserves whitespace used to structure the text, such as indentation in
+ * source code.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-pre-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author mmagon
  * @version 1.0
  * @since 2014/06/12

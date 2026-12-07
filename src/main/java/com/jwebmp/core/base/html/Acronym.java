@@ -34,26 +34,11 @@ import java.io.Serializable;
 import java.util.logging.Level;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;acronym&gt; tag is not supported in HTML5. Use the &lt;abbr&gt; tag instead.<p>
- * <p>
- * The &lt;acronym&gt; tag defines an acronym.<p>
- * <p>
- * An acronym can be spoken as if it were a word, example NATO, NASA, ASAP, GUI.<p>
- * <p>
- * By marking up acronyms you can give useful information to browsers, spell checkers, translation systems and search-engine indexers. Browser Support Element<p>
- * &lt;acronym&gt; All Browsers<p>
- * <p>
- * Tips and Notes<p>
- * <p>
- * Tip: The title attribute can be used to show the full version of the acronym when you mouse over it. Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The &lt;acronym&gt; tag is not supported in HTML5.<p>
- * <p>
- * The &lt;acronym&gt; tag is not supported in HTML5. Use the &lt;abbr&gt; tag instead.<p>
+ * Renders the obsolete HTML {@code acronym} element for legacy markup. Use an abbreviation element for newly
+ * authored content.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author MMagon
  * @version 1.0
  * @since 2014 09 22

@@ -25,30 +25,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;canvas&gt; tag is used to draw graphics, on the fly, via scripting (usually JavaScript).
- * <p>
- * The &lt;canvas&gt; tag is only a container for graphics, you must use a script to actually draw the graphics. Browser Support
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element.
- * <p>
- * <p>
- * Element &lt;canvas&gt; 4.0 9.0 2.0 3.1 9.0
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * The &lt;canvas&gt; tag is new in HTML5. Tips and Notes
- * <p>
- * Note: Any text inside the &lt;canvas&gt; element will be displayed in browsers that does not support &lt;canvas&gt;.
- * <p>
- * Tip: Learn more about the &lt;canvas&gt; element in our HTML Canvas Tutorial.
- * <p>
- * Tip: For a complete reference of all the properties and methods that can be used with the canvas object, go to our HTML Canvas Reference.
- * <p>
+ * Renders an HTML {@code canvas} element. Provides a bitmap drawing surface. Use {@code width} and {@code
+ * height} to set the bitmap dimensions.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/canvas.html#the-canvas-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
  * @since forever, was created for the jwimagemap

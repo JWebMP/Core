@@ -28,24 +28,11 @@ import lombok.extern.java.Log;
 import java.util.logging.Level;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;col&gt; tag specifies column properties for each column within a colgroup element.<p>
- * <p>
- * The &lt;col&gt; tag is useful for applying styles to entire columns, instead of repeating the styles for each cell, for each row.<p>
- * <p>
- * Browser Support Element &lt;col&gt; Yes Yes Yes Yes Yes<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * Most of the attributes in HTML 4.01 are not supported in HTML5. Differences Between HTML and XHTML<p>
- * <p>
- * In HTML the &lt;col&gt; tag has no end tag.<p>
- * <p>
- * In XHTML, the &lt;col&gt; tag must be properly closed.<p>
- * <p>
+ * Renders an HTML {@code col} element. Represents one or more columns inside a column group. The {@code span}
+ * attribute specifies how many columns it covers.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/tables.html#the-col-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @since 2014/12/20
  */

@@ -26,34 +26,12 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;abbr&gt; tag indicates an abbreviation or an acronym, like "WWW" or "NATO".
- * <p>
- * By marking up abbreviations you can give useful information to browsers, spell checkers, translation systems and search-engine indexers. Browser Support Element &lt;abbr&gt; Yes
- * Yes Yes Yes Yes
- * <p>
- * Tips and Notes
- * <p>
- * Tip: The global title attribute can be used in the &gt;abbr&lt; tag to show the full version of the abbreviation/acronym when you mouse over the &lt;abbr&gt; element.
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * NONE. Global Attributes
- * <p>
- * The &lt;abbr&gt; tag also supports the Global Attributes in HTML. Event Attributes
- * <p>
- * The &lt;abbr&gt; tag also supports the Event Attributes in HTML.
- * <p>
- * Default CSS Settings
- * <p>
- * None.
- * <p>
+ * Renders an HTML {@code abbr} element. Marks an abbreviation. If present, the {@code title} attribute gives its
+ * expansion.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-abbr-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author MMagon
- * 		<p>
  * @since Forever
  */
 public class Abbreviation<J extends Abbreviation<J>>

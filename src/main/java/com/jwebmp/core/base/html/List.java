@@ -26,32 +26,14 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Defines the List HTML Tag<p>
- * <p>
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * The ol tag is supported in all major browsers. Definition and Usage<p>
- * <p>
- * The ol tag defines an ordered list. An ordered list can be numerical or alphabetical.<p>
- * <p>
- * Use the li tag to define list items. Tips and Notes<p>
- * <p>
- * Tip: For unordered list, use the ul tag.<p>
- * <p>
- * Tip: Use CSS to style lists. Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The "start" and "type" attributes were deprecated in HTML 4.01, but IS supported in HTML5.<p>
- * <p>
- * The "reversed" attribute is new in HTML5.<p>
- * <p>
- * The "compact" attribute is not supported in HTML5.<p>
- * <p>
+ * Renders an ordered {@code ol} or unordered {@code ul} list. The constructor selects the tag and items render
+ * as {@code li}.
  *
- * @param <A>
- * @param <E>
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-ol-element">HTML Living Standard</a>
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-ul-element">HTML unordered list</a>
+ * @param <A> the supported attribute type
+ * @param <E> the supported event type
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class List<

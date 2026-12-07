@@ -28,32 +28,13 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;source&gt; tag is used to specify multiple media resources for media elements, such as &lt;video&gt; and &lt;audio&gt;
- * <p>
- * .<p>
- * <p>
- * The &lt;source&gt; tag allows you to specify alternative video/audio files which the browser may choose from, based on its media type or codec support.<p>
- * <p>
- * Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element.<p>
- * <p>
- * Element
- * <p>
- * &lt;source&gt; 4.0 9.0 3.5 4.0 10.5
- * <p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The &lt;source&gt; tag is new in HTML5.<p>
+ * Renders an HTML {@code source} element. Provides an alternative resource inside picture, audio, or video. The
+ * containing element determines whether {@code src} or {@code srcset} applies.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class Source<J extends Source<J>> extends Component<NoChildren, SourceAttributes, NoFeatures, NoEvents, J>

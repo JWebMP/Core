@@ -31,30 +31,12 @@ import com.jwebmp.core.services.IPage;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * Browser Support<p>
- * <p>
- * Internet Explorer FireFox Opera Google Chrome Safari<p>
- * <p>
- * The body tag is supported in all major browsers.<p>
- * <p>
- * Definition and Usage<p>
- * <p>
- * The body tag defines the document's body.<p>
- * <p>
- * The body element contains all the contents of an HTML document, such as text,
- * <p>
- * hyperlinks, images, tables, lists, etc.<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * All layout attributes is removed from HTML5.<p>
- * <p>
- * All layout attributes is deprecated in HTML 4.01
- * .<p>
- * <p>
+ * Renders an HTML {@code body} element. Contains the document content. JWebMP also uses the body to collect
+ * resources and event scripts.
  *
- * @param <F> Features Base
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/sections.html#the-body-element">HTML Living Standard</a>
+ * @param <F> the supported feature type
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
  * @since 2013/11/20
