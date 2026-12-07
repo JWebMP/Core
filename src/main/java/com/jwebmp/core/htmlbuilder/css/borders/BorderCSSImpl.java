@@ -25,10 +25,6 @@ import com.jwebmp.core.htmlbuilder.css.colours.ColourNames;
 import com.jwebmp.core.htmlbuilder.css.enumarations.BorderStyles;
 import com.jwebmp.core.htmlbuilder.css.measurement.MeasurementCSSImpl;
 
-import lombok.Getter;
-import lombok.Setter;
-import lombok.experimental.Accessors;
-
 /**
  * CSS getBorder Properties
  * <p>
@@ -38,155 +34,68 @@ import lombok.experimental.Accessors;
  * @author GedMarc
  * @since 18 Jan 2016
  */
-@Getter
-@Setter
-@Accessors(chain = false, fluent = false)
 public class BorderCSSImpl extends CSSImplementationAdapter<BorderCSS, BorderCSSImpl>
         implements CSSImplementationClass<BorderCSS, BorderCSSImpl> {
 
-    /**
-     * @return the configured custom color for {@code border-bottom-color}, or {@code null} when unset
-     * @param borderBottomColor the custom color for {@code border-bottom-color}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-bottom-color", cssVersion = CSSVersions.CSS21)
     private ColourCSSImpl borderBottomColor;
 
-    /**
-     * @return the configured named color for {@code border-bottom-color}, or {@code null} when unset
-     * @param borderBottomColor$ the named color for {@code border-bottom-color}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-bottom-color", cssVersion = CSSVersions.CSS21)
     private ColourNames borderBottomColor$;
 
-    /**
-     * @return the configured line style for {@code border-bottom-style}, or {@code null} when unset
-     * @param borderBottomStyle the line style for {@code border-bottom-style}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-bottom-style", cssVersion = CSSVersions.CSS21)
     private BorderStyles borderBottomStyle;
 
-    /**
-     * @return the configured measurement for {@code border-bottom-width}, or {@code null} when unset
-     * @param borderBottomWidth the measurement for {@code border-bottom-width}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-bottom-width", cssVersion = CSSVersions.CSS21)
     private MeasurementCSSImpl borderBottomWidth;
 
-    /**
-     * @return the configured custom color for {@code border-left-color}, or {@code null} when unset
-     * @param borderLeftColor the custom color for {@code border-left-color}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-left-color", cssVersion = CSSVersions.CSS21)
     private ColourCSSImpl borderLeftColor;
 
-    /**
-     * @return the configured named color for {@code border-left-color}, or {@code null} when unset
-     * @param borderLeftColor$ the named color for {@code border-left-color}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-left-color", cssVersion = CSSVersions.CSS21)
     private ColourNames borderLeftColor$;
 
-    /**
-     * @return the configured line style for {@code border-left-style}, or {@code null} when unset
-     * @param borderLeftStyle the line style for {@code border-left-style}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-left-Style", cssVersion = CSSVersions.CSS21)
     private BorderStyles borderLeftStyle;
 
-    /**
-     * @return the configured measurement for {@code border-left-width}, or {@code null} when unset
-     * @param borderLeftWidth the measurement for {@code border-left-width}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-left-width", cssVersion = CSSVersions.CSS21)
     private MeasurementCSSImpl borderLeftWidth;
 
-    /**
-     * @return the configured custom color for {@code border-right-color}, or {@code null} when unset
-     * @param borderRightColor the custom color for {@code border-right-color}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-right-color", cssVersion = CSSVersions.CSS21)
     private ColourCSSImpl borderRightColor;
 
-    /**
-     * @return the configured named color for {@code border-right-color}, or {@code null} when unset
-     * @param borderRightColor$ the named color for {@code border-right-color}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-right-color", cssVersion = CSSVersions.CSS21)
     private ColourNames borderRightColor$;
 
-    /**
-     * @return the configured line style for {@code border-right-style}, or {@code null} when unset
-     * @param borderRightStyle the line style for {@code border-right-style}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-right-style", cssVersion = CSSVersions.CSS21)
     private BorderStyles borderRightStyle;
 
-    /**
-     * @return the configured measurement for {@code border-right-width}, or {@code null} when unset
-     * @param borderRightWidth the measurement for {@code border-right-width}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-right-width", cssVersion = CSSVersions.CSS21)
     private MeasurementCSSImpl borderRightWidth;
 
-    /**
-     * @return the configured custom color for {@code border-top-color}, or {@code null} when unset
-     * @param borderTopColor the custom color for {@code border-top-color}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-top-color", cssVersion = CSSVersions.CSS21)
     private ColourCSSImpl borderTopColor;
 
-    /**
-     * @return the configured named color for {@code border-top-color}, or {@code null} when unset
-     * @param borderTopColor$ the named color for {@code border-top-color}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-top-color", cssVersion = CSSVersions.CSS21)
     private ColourNames borderTopColor$;
 
-    /**
-     * @return the configured line style for {@code border-top-style}, or {@code null} when unset
-     * @param borderTopStyle the line style for {@code border-top-style}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-top-style", cssVersion = CSSVersions.CSS21)
     private BorderStyles borderTopStyle;
 
-    /**
-     * @return the configured measurement for {@code border-top-width}, or {@code null} when unset
-     * @param borderTopWidth the measurement for {@code border-top-width}, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-top-width", cssVersion = CSSVersions.CSS21)
     private MeasurementCSSImpl borderTopWidth;
 
-    /**
-     * @return the configured {@code border} shorthand, or {@code null} when unset
-     * @param border the {@code border} shorthand, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border", cssVersion = CSSVersions.CSS21)
     private BorderImpl border;
 
-    /**
-     * @return the configured {@code border-bottom} shorthand, or {@code null} when unset
-     * @param borderBottom the {@code border-bottom} shorthand, or {@code null} to clear this value
-     */
     private BorderBottomCSSImpl borderBottom;
 
-    /**
-     * @return the configured {@code border-left} shorthand, or {@code null} when unset
-     * @param borderLeft the {@code border-left} shorthand, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-left", cssVersion = CSSVersions.CSS21)
     private BorderBottomCSSImpl borderLeft;
 
-    /**
-     * @return the configured {@code border-right} shorthand, or {@code null} when unset
-     * @param borderRight the {@code border-right} shorthand, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-right", cssVersion = CSSVersions.CSS21)
     private BorderBottomCSSImpl borderRight;
 
-    /**
-     * @return the configured {@code border-top} shorthand, or {@code null} when unset
-     * @param borderTop the {@code border-top} shorthand, or {@code null} to clear this value
-     */
     @CSSDetail(cssName = "border-top", cssVersion = CSSVersions.CSS21)
     private BorderBottomCSSImpl borderTop;
 
@@ -197,4 +106,300 @@ public class BorderCSSImpl extends CSSImplementationAdapter<BorderCSS, BorderCSS
         // Nothing needed to be done
     }
 
+    /**
+     * @return the configured custom color for {@code border-bottom-color}, or {@code null} when unset
+     */
+    public ColourCSSImpl getBorderBottomColor() {
+        return borderBottomColor;
+    }
+
+    /**
+     * @param borderBottomColor the custom color for {@code border-bottom-color}, or {@code null} to clear this
+     *     value
+     */
+    public void setBorderBottomColor(ColourCSSImpl borderBottomColor) {
+        this.borderBottomColor = borderBottomColor;
+    }
+
+    /**
+     * @return the configured custom color for {@code border-left-color}, or {@code null} when unset
+     */
+    public ColourCSSImpl getBorderLeftColor() {
+        return borderLeftColor;
+    }
+
+    /**
+     * @param borderLeftColor the custom color for {@code border-left-color}, or {@code null} to clear this value
+     */
+    public void setBorderLeftColor(ColourCSSImpl borderLeftColor) {
+        this.borderLeftColor = borderLeftColor;
+    }
+
+    /**
+     * @return the configured custom color for {@code border-right-color}, or {@code null} when unset
+     */
+    public ColourCSSImpl getBorderRightColor() {
+        return borderRightColor;
+    }
+
+    /**
+     * @param borderRightColor the custom color for {@code border-right-color}, or {@code null} to clear this value
+     */
+    public void setBorderRightColor(ColourCSSImpl borderRightColor) {
+        this.borderRightColor = borderRightColor;
+    }
+
+    /**
+     * @return the configured custom color for {@code border-top-color}, or {@code null} when unset
+     */
+    public ColourCSSImpl getBorderTopColor() {
+        return borderTopColor;
+    }
+
+    /**
+     * @param borderTopColor the custom color for {@code border-top-color}, or {@code null} to clear this value
+     */
+    public void setBorderTopColor(ColourCSSImpl borderTopColor) {
+        this.borderTopColor = borderTopColor;
+    }
+
+    /**
+     * @return the configured named color for {@code border-bottom-color}, or {@code null} when unset
+     */
+    public ColourNames getBorderBottomColor$() {
+        return borderBottomColor$;
+    }
+
+    /**
+     * @param borderBottomColor$ the named color for {@code border-bottom-color}, or {@code null} to clear this
+     *     value
+     */
+    public void setBorderBottomColor$(ColourNames borderBottomColor$) {
+        this.borderBottomColor$ = borderBottomColor$;
+    }
+
+    /**
+     * @return the configured named color for {@code border-left-color}, or {@code null} when unset
+     */
+    public ColourNames getBorderLeftColor$() {
+        return borderLeftColor$;
+    }
+
+    /**
+     * @param borderLeftColor$ the named color for {@code border-left-color}, or {@code null} to clear this value
+     */
+    public void setBorderLeftColor$(ColourNames borderLeftColor$) {
+        this.borderLeftColor$ = borderLeftColor$;
+    }
+
+    /**
+     * @return the configured named color for {@code border-right-color}, or {@code null} when unset
+     */
+    public ColourNames getBorderRightColor$() {
+        return borderRightColor$;
+    }
+
+    /**
+     * @param borderRightColor$ the named color for {@code border-right-color}, or {@code null} to clear this value
+     */
+    public void setBorderRightColor$(ColourNames borderRightColor$) {
+        this.borderRightColor$ = borderRightColor$;
+    }
+
+    /**
+     * @return the configured named color for {@code border-top-color}, or {@code null} when unset
+     */
+    public ColourNames getBorderTopColor$() {
+        return borderTopColor$;
+    }
+
+    /**
+     * @param borderTopColor$ the named color for {@code border-top-color}, or {@code null} to clear this value
+     */
+    public void setBorderTopColor$(ColourNames borderTopColor$) {
+        this.borderTopColor$ = borderTopColor$;
+    }
+
+    /**
+     * @return the configured line style for {@code border-bottom-style}, or {@code null} when unset
+     */
+    public BorderStyles getBorderBottomStyle() {
+        return borderBottomStyle;
+    }
+
+    /**
+     * @param borderBottomStyle the line style for {@code border-bottom-style}, or {@code null} to clear this value
+     */
+    public void setBorderBottomStyle(BorderStyles borderBottomStyle) {
+        this.borderBottomStyle = borderBottomStyle;
+    }
+
+    /**
+     * @return the configured line style for {@code border-left-style}, or {@code null} when unset
+     */
+    public BorderStyles getBorderLeftStyle() {
+        return borderLeftStyle;
+    }
+
+    /**
+     * @param borderLeftStyle the line style for {@code border-left-style}, or {@code null} to clear this value
+     */
+    public void setBorderLeftStyle(BorderStyles borderLeftStyle) {
+        this.borderLeftStyle = borderLeftStyle;
+    }
+
+    /**
+     * @return the configured line style for {@code border-right-style}, or {@code null} when unset
+     */
+    public BorderStyles getBorderRightStyle() {
+        return borderRightStyle;
+    }
+
+    /**
+     * @param borderRightStyle the line style for {@code border-right-style}, or {@code null} to clear this value
+     */
+    public void setBorderRightStyle(BorderStyles borderRightStyle) {
+        this.borderRightStyle = borderRightStyle;
+    }
+
+    /**
+     * @return the configured line style for {@code border-top-style}, or {@code null} when unset
+     */
+    public BorderStyles getBorderTopStyle() {
+        return borderTopStyle;
+    }
+
+    /**
+     * @param borderTopStyle the line style for {@code border-top-style}, or {@code null} to clear this value
+     */
+    public void setBorderTopStyle(BorderStyles borderTopStyle) {
+        this.borderTopStyle = borderTopStyle;
+    }
+
+    /**
+     * @return the configured measurement for {@code border-bottom-width}, or {@code null} when unset
+     */
+    public MeasurementCSSImpl getBorderBottomWidth() {
+        return borderBottomWidth;
+    }
+
+    /**
+     * @param borderBottomWidth the measurement for {@code border-bottom-width}, or {@code null} to clear this
+     *     value
+     */
+    public void setBorderBottomWidth(MeasurementCSSImpl borderBottomWidth) {
+        this.borderBottomWidth = borderBottomWidth;
+    }
+
+    /**
+     * @return the configured measurement for {@code border-left-width}, or {@code null} when unset
+     */
+    public MeasurementCSSImpl getBorderLeftWidth() {
+        return borderLeftWidth;
+    }
+
+    /**
+     * @param borderLeftWidth the measurement for {@code border-left-width}, or {@code null} to clear this value
+     */
+    public void setBorderLeftWidth(MeasurementCSSImpl borderLeftWidth) {
+        this.borderLeftWidth = borderLeftWidth;
+    }
+
+    /**
+     * @return the configured measurement for {@code border-right-width}, or {@code null} when unset
+     */
+    public MeasurementCSSImpl getBorderRightWidth() {
+        return borderRightWidth;
+    }
+
+    /**
+     * @param borderRightWidth the measurement for {@code border-right-width}, or {@code null} to clear this value
+     */
+    public void setBorderRightWidth(MeasurementCSSImpl borderRightWidth) {
+        this.borderRightWidth = borderRightWidth;
+    }
+
+    /**
+     * @return the configured measurement for {@code border-top-width}, or {@code null} when unset
+     */
+    public MeasurementCSSImpl getBorderTopWidth() {
+        return borderTopWidth;
+    }
+
+    /**
+     * @param borderTopWidth the measurement for {@code border-top-width}, or {@code null} to clear this value
+     */
+    public void setBorderTopWidth(MeasurementCSSImpl borderTopWidth) {
+        this.borderTopWidth = borderTopWidth;
+    }
+
+    /**
+     * @return the configured {@code border} shorthand, or {@code null} when unset
+     */
+    public BorderImpl getBorder() {
+        return border;
+    }
+
+    /**
+     * @param border the {@code border} shorthand, or {@code null} to clear this value
+     */
+    public void setBorder(BorderImpl border) {
+        this.border = border;
+    }
+
+    /**
+     * @return the configured {@code border-bottom} shorthand, or {@code null} when unset
+     */
+    public BorderBottomCSSImpl getBorderBottom() {
+        return borderBottom;
+    }
+
+    /**
+     * @param borderBottom the {@code border-bottom} shorthand, or {@code null} to clear this value
+     */
+    public void setBorderBottom(BorderBottomCSSImpl borderBottom) {
+        this.borderBottom = borderBottom;
+    }
+
+    /**
+     * @return the configured {@code border-left} shorthand, or {@code null} when unset
+     */
+    public BorderBottomCSSImpl getBorderLeft() {
+        return borderLeft;
+    }
+
+    /**
+     * @param borderLeft the {@code border-left} shorthand, or {@code null} to clear this value
+     */
+    public void setBorderLeft(BorderBottomCSSImpl borderLeft) {
+        this.borderLeft = borderLeft;
+    }
+
+    /**
+     * @return the configured {@code border-right} shorthand, or {@code null} when unset
+     */
+    public BorderBottomCSSImpl getBorderRight() {
+        return borderRight;
+    }
+
+    /**
+     * @param borderRight the {@code border-right} shorthand, or {@code null} to clear this value
+     */
+    public void setBorderRight(BorderBottomCSSImpl borderRight) {
+        this.borderRight = borderRight;
+    }
+
+    /**
+     * @return the configured {@code border-top} shorthand, or {@code null} when unset
+     */
+    public BorderBottomCSSImpl getBorderTop() {
+        return borderTop;
+    }
+
+    /**
+     * @param borderTop the {@code border-top} shorthand, or {@code null} to clear this value
+     */
+    public void setBorderTop(BorderBottomCSSImpl borderTop) {
+        this.borderTop = borderTop;
+    }
 }
