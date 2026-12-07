@@ -21,8 +21,10 @@ import com.jwebmp.core.base.html.attributes.InputButtonTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=time}. Accepts a time of day. Use a time string for the initial value.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#time-state-(type=time)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputTimeType<J extends InputTimeType<J>> extends Input<InputButtonTypeAttributes, J> {

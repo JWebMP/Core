@@ -21,8 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputButtonTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=date}. Accepts a calendar date. Use a date string for the initial
+ * value.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#date-state-(type=date)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputDateType<J extends InputDateType<J>> extends Input<InputButtonTypeAttributes, J> {

@@ -21,8 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputButtonTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=number}. Accepts numeric input. Use min, max and step for the
+ * permissible range and increments.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#number-state-(type=number)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputNumberType<J extends InputNumberType<J>> extends Input<InputButtonTypeAttributes, J> {

@@ -21,8 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputFileTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=file}. Lets the user select files. Use accept and multiple to control
+ * the file selection.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#file-upload-state-(type=file)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputFileType<J extends InputFileType<J>> extends Input<InputFileTypeAttributes, J> {

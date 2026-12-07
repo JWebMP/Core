@@ -24,36 +24,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * The iframe tag is supported in all major browsers.<p>
- * <p>
- * Definition and Usage<p>
- * <p>
- * The iframe tag specifies an inline frame.<p>
- * <p>
- * An inline frame is used to embed another document within the current HTML document.<p>
- * <p>
- * Tips and Notes<p>
- * <p>
- * Tip: To deal with browsers that do not support iframe, add a text between the opening iframe tag and the closing /iframe tag.<p>
- * <p>
- * Tip: Use CSS to style the iframe (even to include scrollbars)
- * .<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * HTML5 has added some new attributes, and several HTML 4.01 attributes are removed from HTML5.<p>
- * <p>
- * Differences Between HTML and XHTML<p>
- * <p>
- * In XHTML, the name attribute is deprecated, and will be removed. Use the id attribute instead.<p>
- * <p>
+ * Renders an HTML {@code iframe} that embeds a document. Use {@code src} for the document URL, {@code name}
+ * for link targets, and {@code width} and {@code height} for its dimensions.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element">HTML Living Standard</a>
  * @author GedMarc
  */
 public class IFrame<J extends IFrame<J>>
@@ -62,7 +37,7 @@ public class IFrame<J extends IFrame<J>>
      * Constructs a new IFrame
      */
     public IFrame() {
-        // Default Constructor
+        super(ComponentTypes.IFrame);
     }
 
     /**
@@ -88,92 +63,68 @@ public class IFrame<J extends IFrame<J>>
     }
 
     /**
-     * Returns this IFrames URL
-     * <p>
-     *
-     * @return String that is this frame URL
+     * @return the HTML {@code src} value, or the empty string when unset
      */
     public String getURL() {
         return getAttribute(IFrameAttributes.Src);
     }
 
     /**
-     * Sets this Frames URL
-     * <p>
-     *
-     * @param URL
-     * 		The URL to use for this frame
+     * @param URL the frame's document URL to render as {@code src}
+     * @see <a href="https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-src">HTML iframe src attribute</a>
      */
     public void setURL(String URL) {
         addAttribute(IFrameAttributes.Src, URL);
     }
 
     /**
-     * Get this frames name
-     * <p>
-     *
-     * @return The name of this frame
+     * @return the browsing context name, or the empty string when unset
      */
     public String getFrameName() {
         return getAttribute(IFrameAttributes.Name);
     }
 
     /**
-     * Sets this frames name
-     * <p>
-     *
-     * @param frameName
-     * 		The new name of the IFrame
+     * @param frameName the browsing context name that links and forms can target
      */
     public void setFrameName(String frameName) {
         addAttribute(IFrameAttributes.Name, frameName);
     }
 
     /**
-     * Returns the Width in Pixels
-     * <p>
-     *
-     * @return
+     * @return the configured HTML width in CSS pixels
+     * @throws NumberFormatException if the width is unset or cannot be parsed as an integer
      */
     public int getWidthInPixels() {
         return Integer.parseInt(getAttribute(IFrameAttributes.Width));
     }
 
     /**
-     * Sets the width in pixels
-     * <p>
-     *
-     * @param widthInPixels
+     * @param widthInPixels the nonnegative HTML width in CSS pixels
      */
     public void setWidthInPixels(int widthInPixels) {
         addAttribute(IFrameAttributes.Width, widthInPixels);
     }
 
     /**
-     * Returns the Height in Pixels
-     * <p>
-     *
-     * @return The height in Pixels
+     * @return the configured HTML height in CSS pixels
+     * @throws NumberFormatException if the height is unset or cannot be parsed as an integer
      */
     public int getHeightInPixles() {
         return Integer.parseInt(getAttribute(IFrameAttributes.Height));
     }
 
     /**
-     * Sets this IFrames Height
-     * <p>
-     *
-     * @param heightInPixles
-     * 		The height of the frame
+     * @param heightInPixles the nonnegative HTML height in CSS pixels
      */
     public void setHeightInPixles(int heightInPixles) {
         addAttribute(IFrameAttributes.Height, heightInPixles);
     }
 
     /**
-     * Sets the raw text to display when the browser doesn't support iframe's
+     * Sets the raw text inside the iframe element for legacy markup.
      *
-     * @param text
+     * @param text the content to place between the iframe tags
      */
     public void setUnsupportedText(String text) {
         setText(text);

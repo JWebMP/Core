@@ -24,31 +24,12 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &gt;progress&lt; tag represents the progress of a task. Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element. Element &gt;progress&lt; 8.0 10.0 16.0 6.0 11.0 Differences Between HTML 4.01 and
- * HTML5<p>
- * <p>
- * The &gt;progress&lt; tag is new in HTML5.<p>
- * <p>
- * Tips and Notes<p>
- * <p>
- * Tip: Use the progress tag in conjunction with JavaScript to display the progress of a task.<p>
- * <p>
- * Note: The progress tag is not suitable for representing a gauge (e.g. disk space usage or relevance of a query result)
- * .<p>
- * <p>
- * To represent a gauge, use the meter tag instead.<p>
- * <p>
+ * Renders an HTML {@code progress} for task completion. The {@code value} and {@code max} attributes
+ * express determinate progress.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-progress-element">HTML Living Standard</a>
  * @author GedMarc
- * @version 1.0
- * 		<p>
- * @since Mar 1, 2015
  */
 public class ProgressBar<J extends ProgressBar<J>>
         extends Component<IComponentHierarchyBase<?, ?>, ProgressBarAttributes, GlobalFeatures, GlobalEvents, J> {

@@ -64,6 +64,18 @@ implementation("com.jwebmp:jwebmp-core:2.0.2")
 
 ## 🚀 Quick Start
 
+### Configure form controls
+
+```java
+var input = new InputTextType<>().setID("customer-name").setRequired();
+var label = new Label<>("Customer name", input);
+var notes = new InputTextAreaType<>().setName("notes").setValue("Delivery notes");
+```
+
+The label uses the input's ID as its HTML `for` value. Assign IDs before associating labels. The textarea stores its initial value as element text. Escape external plain text with `EscapeChars.forHTML` before supplying it as component text.
+
+Published `void` setters such as `Label.setForInputComponent` support existing compiled callers. Fluent setters such as `setID` and `setValue` return the configured component.
+
 ### Build a page in pure Java
 
 No server needed — just create components and render:

@@ -21,8 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputHiddenTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=hidden}. Supplies a named value for form submission without a visible
+ * control.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#hidden-state-(type=hidden)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputHiddenType<J extends InputHiddenType<J>> extends Input<InputHiddenTypeAttributes, J> {

@@ -21,8 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputSubmitTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=submit}. Submits the associated form. The value supplies its button
+ * caption.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#submit-button-state-(type=submit)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputSubmitType<J extends InputSubmitType<J>> extends Input<InputSubmitTypeAttributes, J> {

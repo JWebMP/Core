@@ -23,7 +23,11 @@ import com.jwebmp.core.base.html.interfaces.children.FormChildren;
 import com.jwebmp.core.base.html.interfaces.children.generics.ParagraphChildren;
 
 /**
- * @param <J>
+ * Renders an HTML {@code textarea} through the input component API. Its initial value is the text content.
+ * Use {@code rows} and {@code cols} to suggest the size.
+ *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-textarea-element">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputTextAreaType<J extends InputTextAreaType<J>> extends Input<InputTextAttributes, J>
@@ -34,14 +38,27 @@ public class InputTextAreaType<J extends InputTextAreaType<J>> extends Input<Inp
     public InputTextAreaType() {
         super(InputTypes.TextArea);
         setTag("textarea");
+        removeAttribute("type");
         setInlineClosingTag(false);
         setClosingTag(true);
     }
 
+    /**
+     * Sets the initial value through the element's text content.
+     *
+     * @param value the textarea content, with external plain text escaped for HTML, or {@code null} to clear it
+     * @return this control
+     */
     @Override
     public @org.jspecify.annotations.NonNull J setValue(String value) {
-        setText(value);
-        //noinspection unchecked
-        return (J) this;
+        return setText(value);
+    }
+
+    /**
+     * @return the configured textarea content, or the empty string when unset
+     */
+    @Override
+    public String getValue() {
+        return java.util.Objects.toString(getText(), "");
     }
 }

@@ -25,8 +25,11 @@ import com.guicedee.modules.services.jsonrepresentation.json.StaticStrings;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=checkbox}. Offers an independent on/off choice. The checked attribute
+ * supplies its initial state.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#checkbox-state-(type=checkbox)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputCheckBoxType<J extends InputCheckBoxType<J>> extends Input<InputCheckBoxTypeAttributes, J>

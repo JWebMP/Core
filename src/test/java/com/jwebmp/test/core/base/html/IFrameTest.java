@@ -9,6 +9,16 @@ import org.junit.jupiter.api.Test;
  * @author MMagon
  */
 public class IFrameTest extends BaseTestClass {
+    @Test
+    void noArgFrameRendersAnIframe() {
+        IFrame<?> frame = new IFrame<>();
+        frame.setURL("/embedded");
+        String html = frame.toString(true);
+        Assertions.assertTrue(html.startsWith("<iframe "), html);
+        Assertions.assertTrue(html.contains("src=\"/embedded\""), html);
+        Assertions.assertTrue(html.endsWith("</iframe>"), html);
+    }
+
 
     @Test
     public void testIFrame() {

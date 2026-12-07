@@ -28,27 +28,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;caption&gt; tag defines a table caption.
- * <p>
- * The &lt;caption&gt; tag must be inserted immediately after the table tag.
- * <p>
- * Note: You can specify only one caption per table.
- * <p>
- * Tip: By default, a table caption will be center-aligned above a table. However, the CSS properties text-align and caption-side can be used to align and place the caption.
- * Browser Support Element
- * &lt;caption&gt; Yes Yes Yes Yes Yes
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * The align attribute is removed from HTML5.
- * <p>
+ * Renders an HTML {@code caption} naming the table. Place it before the table's row and column groups.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/tables.html#the-caption-element">HTML Living Standard</a>
  * @author GedMarc
- * @since forever
  */
 public class TableCaption<J extends TableCaption<J>>
         extends Component<NoChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>

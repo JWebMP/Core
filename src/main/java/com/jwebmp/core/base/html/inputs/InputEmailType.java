@@ -21,8 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputButtonTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=email}. Accepts an email address. The browser applies email address
+ * validation.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#e-mail-state-(type=email)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputEmailType<J extends InputEmailType<J>> extends Input<InputButtonTypeAttributes, J> {

@@ -26,20 +26,12 @@ import com.jwebmp.core.base.html.interfaces.events.NoEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The fieldset tag is used to group related elements in a form.
- * <p>
- * The fieldset tag draws a box around the related elements. Browser Support Element fieldset Yes Yes Yes Yes Yes
- * <p>
- * Tips and Notes
- * <p>
- * Tip: The legend tag defines a caption for the fieldset element. Differences Between HTML 4.01 and HTML5
- * <p>
- * HTML5 has added new attributes for fieldset.
- * <p>
+ * Renders an HTML {@code fieldset} that groups form controls. A {@link Legend} child may supply the group's
+ * caption. The HTML {@code disabled} attribute disables controls in the group, except those in its first
+ * legend.
  *
- * @param <J>
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-fieldset-element">HTML Living Standard</a>
  * @author GedMarc
  */
 public class FieldSet<J extends FieldSet<J>> extends Component<FieldSetChildren, NoAttributes, NoFeatures, NoEvents, J>

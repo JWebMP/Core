@@ -24,25 +24,11 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Component denoting TR of HTML<p>
- * Definition and Usage<p>
- * <p>
- * The &lt;tr&gt; tag defines a row in an HTML table.<p>
- * <p>
- * A &lt;tr&gt; element contains one or more &lt;th&gt; or &lt;td&gt; elements.<p>
- * Browser Support<p>
- * Element
- * <p>
- * &lt;tr&gt; Yes Yes Yes Yes Yes<p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * All the layout attributes are removed in HTML5.<p>
+ * Renders an HTML {@code tr} containing header or data cells. Use it in a table or its row groups.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/tables.html#the-tr-element">HTML Living Standard</a>
  * @author GedMarc
- * @version 1.0
- * @since 2012/10/01
  */
 public class TableRow<J extends TableRow<J>>
         extends Component<TableRowChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>

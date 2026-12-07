@@ -17,6 +17,7 @@
 package com.jwebmp.test.core.base.html;
 
 import com.jwebmp.core.base.html.TextArea;
+import com.jwebmp.core.base.html.inputs.InputTextAreaType;
 import com.jwebmp.test.BaseTestClass;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -27,6 +28,19 @@ import org.junit.jupiter.api.Test;
 public class TextAreaTest extends BaseTestClass {
 
     public TextAreaTest() {}
+
+    @Test
+    void inputTextAreaValueReadsAndRendersItsText() {
+        InputTextAreaType<?> input = new InputTextAreaType<>();
+        Assertions.assertEquals("", input.getValue());
+        Assertions.assertSame(input, input.setValue("A note"));
+        Assertions.assertEquals("A note", input.getValue());
+        String html = input.toString(true);
+        Assertions.assertTrue(html.contains("A note"), html);
+        Assertions.assertFalse(html.contains(" type="), html);
+        Assertions.assertSame(input, input.setValue(null));
+        Assertions.assertEquals("", input.getValue());
+    }
 
     @Test
     public void testSomeMethod() {

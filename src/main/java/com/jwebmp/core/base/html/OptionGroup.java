@@ -26,21 +26,12 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The optgroup is used to group related options in a drop-down list.<p>
- * <p>
- * If you have a long list of options, groups of related options are easier to handle for a user. Browser Support Element<p>
- * optgroup Yes Yes Yes Yes Yes Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * NONE.<p>
+ * Renders an HTML {@code optgroup} that groups options in a select control. Use the {@code label} attribute
+ * to name the group.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-optgroup-element">HTML Living Standard</a>
  * @author GedMarc
- * @version 1.0
- * 		<p>
- * @since Feb 9, 2015
  */
 public class OptionGroup<J extends OptionGroup<J>>
         extends Component<SelectChildren, OptionGroupAttributes, GlobalFeatures, GlobalEvents, J>
