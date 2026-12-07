@@ -42,11 +42,12 @@ public class InputRadioType<J extends InputRadioType<J>> extends Input<InputRadi
     }
 
     /**
-     * Sets the checkbox accordingly
+     * Sets the initial checked state by adding or removing the {@code checked} attribute.
      *
-     * @param checked
-     *
-     * @return
+     * @param checked {@code true} to add the attribute or {@code false} to remove it
+     * @return this radio input
+     * @see <a href="https://html.spec.whatwg.org/multipage/input.html#attr-input-checked">HTML checked
+     *     attribute</a>
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -60,6 +61,14 @@ public class InputRadioType<J extends InputRadioType<J>> extends Input<InputRadi
         return (J) this;
     }
 
+    /**
+     * Sets the {@code name} attribute used by the browser to group radio buttons.
+     *
+     * @param groupName the shared name of buttons in this group
+     * @return this radio input
+     * @see <a href="https://html.spec.whatwg.org/multipage/input.html#radio-button-group">HTML radio button
+     *     group</a>
+     */
     @SuppressWarnings("unchecked")
     @NotNull
     public @org.jspecify.annotations.NonNull J setGroup(String groupName) {

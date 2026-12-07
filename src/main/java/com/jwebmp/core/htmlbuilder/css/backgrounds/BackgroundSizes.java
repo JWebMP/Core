@@ -79,21 +79,41 @@ public enum BackgroundSizes implements CSSEnumeration<BackgroundSizes> {
         return name().toLowerCase();
     }
 
+    /**
+     * Returns the JavaScript style expression stored for this CSS enumeration.
+     *
+     * @return {@code style.backgroundSize}
+     */
     @Override
     public String getJavascriptSyntax() {
         return "style.backgroundSize";
     }
 
+    /**
+     * Returns the CSS version assigned to this enumeration by JWebMP.
+     *
+     * @return {@link CSSVersions#CSS3}
+     */
     @Override
     public CSSVersions getCSSVersion() {
         return CSSVersions.CSS3;
     }
 
+    /**
+     * Returns the value exposed by the CSS enumeration.
+     *
+     * @return the enum constant name with its original case
+     */
     @Override
     public String getValue() {
         return name();
     }
 
+    /**
+     * Returns the sentinel used to omit a declaration for this enumeration.
+     *
+     * @return {@link #Unset}
+     */
     @Override
     public BackgroundSizes getDefault() {
         return Unset;

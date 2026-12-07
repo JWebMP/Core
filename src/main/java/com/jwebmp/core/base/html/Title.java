@@ -62,9 +62,9 @@ public class Title<J extends Title<J>>
     }
 
     /**
-     * Returns the current set title
+     * Returns the document title stored as text in this element.
      *
-     * @return
+     * @return the current title text
      */
     public String getTitle() {
         return getText(0).toString();

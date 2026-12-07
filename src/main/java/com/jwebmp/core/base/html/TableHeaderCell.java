@@ -84,8 +84,12 @@ public class TableHeaderCell<J extends TableHeaderCell<J>>
     }
 
     /**
-     * @param columnSpan
-     * 		Sets this table cells column span
+     * Sets the {@code colspan} attribute on this table header cell. The supplied integer is rendered directly.
+     *
+     * @param columnSpan the number of columns spanned (1 through 1000)
+     * @return this header cell
+     * @see <a href="https://html.spec.whatwg.org/multipage/tables.html#attr-tdth-colspan">HTML colspan
+     *     attribute</a>
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setColumnSpan(int columnSpan) {
@@ -103,10 +107,13 @@ public class TableHeaderCell<J extends TableHeaderCell<J>>
     }
 
     /**
-     * Sets this objects row span
+     * Sets the {@code rowspan} attribute on this table header cell. The supplied integer is rendered directly.
      *
-     * @param rowSpan
-     * 		Integer that is row span
+     * @param rowSpan the number of rows spanned (0 through 65534, where 0 spans the remaining rows in the row
+     *     group)
+     * @return this header cell
+     * @see <a href="https://html.spec.whatwg.org/multipage/tables.html#attr-tdth-rowspan">HTML rowspan
+     *     attribute</a>
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setRowSpan(int rowSpan) {

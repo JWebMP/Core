@@ -28,16 +28,34 @@ public class ColourRGBImpl implements ColourRGB {
         return blue;
     }
 
+    /**
+     * Assigns the red component without normalizing it.
+     *
+     * @param red the color component, normally from 0 through 255
+     * @return this RGB color
+     */
     public ColourRGBImpl setRed(int red) {
         this.red = red;
         return this;
     }
 
+    /**
+     * Assigns the green component without normalizing it.
+     *
+     * @param green the color component, normally from 0 through 255
+     * @return this RGB color
+     */
     public ColourRGBImpl setGreen(int green) {
         this.green = green;
         return this;
     }
 
+    /**
+     * Assigns the blue component without normalizing it.
+     *
+     * @param blue the color component, normally from 0 through 255
+     * @return this RGB color
+     */
     public ColourRGBImpl setBlue(int blue) {
         this.blue = blue;
         return this;

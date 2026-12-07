@@ -134,9 +134,9 @@ public class ComponentDataBindingBase<
     }
 
     /**
-     * Returns the angular objects mapped to this component
+     * Returns the registry used to expose named objects as JSON. The first call creates an empty registry.
      *
-     * @return
+     * @return the live insertion-ordered map of names to values
      */
     @Override
     @NotNull

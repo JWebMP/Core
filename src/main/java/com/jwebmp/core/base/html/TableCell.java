@@ -81,7 +81,12 @@ public class TableCell<J extends TableCell<J>>
     }
 
     /**
-     * @param columnSpan Sets this table cells column span
+     * Sets the {@code colspan} attribute on this table data cell. The supplied integer is rendered directly.
+     *
+     * @param columnSpan the number of columns spanned (1 through 1000)
+     * @return this data cell
+     * @see <a href="https://html.spec.whatwg.org/multipage/tables.html#attr-tdth-colspan">HTML colspan
+     *     attribute</a>
      */
     @NotNull
     @SuppressWarnings("unchecked")
@@ -100,9 +105,13 @@ public class TableCell<J extends TableCell<J>>
     }
 
     /**
-     * Sets this objects row span
+     * Sets the {@code rowspan} attribute on this table data cell. The supplied integer is rendered directly.
      *
-     * @param rowSpan Integer that is row span
+     * @param rowSpan the number of rows spanned (0 through 65534, where 0 spans the remaining rows in the row
+     *     group)
+     * @return this data cell
+     * @see <a href="https://html.spec.whatwg.org/multipage/tables.html#attr-tdth-rowspan">HTML rowspan
+     *     attribute</a>
      */
     @NotNull
     @SuppressWarnings("unchecked")

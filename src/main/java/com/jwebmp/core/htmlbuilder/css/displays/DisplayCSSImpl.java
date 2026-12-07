@@ -74,230 +74,161 @@ public class DisplayCSSImpl extends CSSImplementationAdapter<DisplayCSS, Display
     }
 
     /**
-     * Sets the display Format The display Property
-     * <p>
-     * The display property specifies if/how an element is displayed.
-     * <p>
-     * Every HTML element has a default display value depending on what type of element it is. The default display value for most elements is block or inline. Block-level Elements
-     * <p>
-     * A block-level element always starts on a new line and takes up the full width available (stretches out to the left and right as far as it can). The &lt;div&gt; element is a
-     * block-level element.
-     * <p>
-     * Examples of block-level elements:
-     * <p>
-     * &lt;div&gt; &lt;h1&gt; - &lt;h6&gt;
-     * <p>
-     * &lt;form&gt; &lt;header&gt; &lt;footer&gt; &lt;section&gt;
-     * <p>
-     * Inline Elements
-     * <p>
-     * An inline element does not start on a new line and only takes up as much width as necessary.
-     * <p>
-     * This is an inline &lt;span&gt; element inside a paragraph.
-     * <p>
-     * Examples of inline elements:
-     * <p>
-     * &lt;span&gt; &lt;a&gt; &lt;img&gt;
-     *
-     * @return
+     * @return the configured layout mode for {@code display}, or {@code null} when unset
      */
     public Displays getDisplay() {
         return display;
     }
 
     /**
-     * Sets the display
-     *
-     * @param display
+     * @param display the layout mode for {@code display} to store, or {@code null} to clear it
      */
     public void setDisplay(Displays display) {
         this.display = display;
     }
 
     /**
-     * Sets the mouse cursor
-     *
-     * @return
+     * @return the configured pointer appearance for {@code cursor}, or {@code null} when unset
      */
     public Cursors getCursor() {
         return oursor;
     }
 
     /**
-     * Sets the overflow
-     *
-     * @return
+     * @return the configured overflow policy for both axes, or {@code null} when unset
      */
     public Overflows getOverflow() {
         return overflow;
     }
 
     /**
-     * Sets the overflow
-     *
-     * @param overflow
+     * @param overflow the overflow policy for both axes to store, or {@code null} to clear it
      */
     public void setOverflow(Overflows overflow) {
         this.overflow = overflow;
     }
 
     /**
-     * Sets the Horizontal getOverflow
-     *
-     * @return
+     * @return the configured horizontal overflow policy, or {@code null} when unset
      */
     public Overflows getOverflowX() {
         return overflowX;
     }
 
     /**
-     * Sets the overflow x
-     *
-     * @param overflowX
+     * @param overflowX the horizontal overflow policy to store, or {@code null} to clear it
      */
     public void setOverflowX(Overflows overflowX) {
         this.overflowX = overflowX;
     }
 
     /**
-     * Sets the vertical overflow
-     *
-     * @return
+     * @return the configured vertical overflow policy, or {@code null} when unset
      */
     public Overflows getOverflowY() {
         return overflowY;
     }
 
     /**
-     * Sets the overflow y
-     *
-     * @param overflowY
+     * @param overflowY the vertical overflow policy to store, or {@code null} to clear it
      */
     public void setOverflowY(Overflows overflowY) {
         this.overflowY = overflowY;
     }
 
     /**
-     * Sets the display position
-     *
-     * @return
+     * @return the configured positioning scheme for {@code position}, or {@code null} when unset
      */
     public Positions getPosition() {
         return position;
     }
 
     /**
-     * Sets the position
-     *
-     * @param position
+     * @param position the positioning scheme for {@code position} to store, or {@code null} to clear it
      */
     public void setPosition(Positions position) {
         this.position = position;
     }
 
     /**
-     * Sets the component floating
-     *
-     * @return
+     * @return the configured placement for {@code float}, or {@code null} when unset
      */
     public Floats getFloat() {
         return floatProperty;
     }
 
     /**
-     * Sets the float
-     *
-     * @param floatProperty
+     * @param floatProperty the placement for {@code float} to store, or {@code null} to clear it
      */
     public void setFloat(Floats floatProperty) {
         this.floatProperty = floatProperty;
     }
 
     /**
-     * Sets the Z-Index
-     *
-     * @return
+     * @return the configured stacking value stored for {@code z-index}, or {@code null} when unset
      */
     public MeasurementCSSImpl getZIndex() {
         return zIndex;
     }
 
     /**
-     * Sets the bottom margin edge for a positioned box
-     *
-     * @return
+     * @return the configured inset measurement for {@code bottom}, or {@code null} when unset
      */
     public MeasurementCSSImpl getBottom() {
         return bottom;
     }
 
     /**
-     * Sets the bottom
-     *
-     * @param bottom
+     * @param bottom the inset measurement for {@code bottom} to store, or {@code null} to clear it
      */
     public void setBottom(MeasurementCSSImpl bottom) {
         this.bottom = bottom;
     }
 
     /**
-     * Sets the bottom margin edge for a positioned box
-     *
-     * @return
+     * @return the configured inset measurement for {@code left}, or {@code null} when unset
      */
     public MeasurementCSSImpl getLeft() {
         return left;
     }
 
     /**
-     * Sets the left
-     *
-     * @param left
+     * @param left the inset measurement for {@code left} to store, or {@code null} to clear it
      */
     public void setLeft(MeasurementCSSImpl left) {
         this.left = left;
     }
 
     /**
-     * Sets the bottom margin edge for a positioned box
-     *
-     * @return
+     * @return the configured inset measurement for {@code right}, or {@code null} when unset
      */
     public MeasurementCSSImpl getRight() {
         return right;
     }
 
     /**
-     * Sets the right
-     *
-     * @param right
+     * @param right the inset measurement for {@code right} to store, or {@code null} to clear it
      */
     public void setRight(MeasurementCSSImpl right) {
         this.right = right;
     }
 
     /**
-     * Sets the bottom margin edge for a positioned box
-     *
-     * @return
+     * @return the configured inset measurement for {@code top}, or {@code null} when unset
      */
     public MeasurementCSSImpl getTop() {
         return top;
     }
 
     /**
-     * Sets the top
-     *
-     * @param top
+     * @param top the inset measurement for {@code top} to store, or {@code null} to clear it
      */
     public void setTop(MeasurementCSSImpl top) {
         this.top = top;
     }
 
     /**
-     * Sets the cursor
-     *
-     * @param oursor
+     * @param oursor the pointer appearance for {@code cursor} to store, or {@code null} to clear it
      */
     public void setCursor(Cursors oursor) {
         this.oursor = oursor;

@@ -174,9 +174,9 @@ public class Meta extends ComponentHierarchyBase<NoChildren, MetaAttributes, NoF
         }
 
         /**
-         * Returns this tags data name field
+         * Returns the configured name for this metadata field.
          *
-         * @return
+         * @return the stored name used in the meta element
          */
         public String getDataNameField() {
             return dataNameField;
@@ -192,6 +192,12 @@ public class Meta extends ComponentHierarchyBase<NoChildren, MetaAttributes, NoF
         }
     }
 
+    /**
+     * Returns the priority used to order this element within the page metadata.
+     *
+     * @return 0 for charset, 3 for viewport, {@code Integer.MAX_VALUE - 2} for content security policy, or the
+     *     inherited order for other metadata
+     */
     @Override
     public @NotNull Integer getSortOrder() {
         if (getAttributes().containsKey("charset")) {

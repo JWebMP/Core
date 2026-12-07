@@ -68,21 +68,41 @@ public enum WhiteSpacing implements CSSEnumeration<WhiteSpacing> {
         return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, StaticStrings.CHAR_DASH);
     }
 
+    /**
+     * Returns the JavaScript style expression stored for this CSS enumeration.
+     *
+     * @return {@code style.whiteSpace}
+     */
     @Override
     public String getJavascriptSyntax() {
         return "style.whiteSpace";
     }
 
+    /**
+     * Returns the CSS version assigned to this enumeration by JWebMP.
+     *
+     * @return {@link CSSVersions#CSS1}
+     */
     @Override
     public CSSVersions getCSSVersion() {
         return CSSVersions.CSS1;
     }
 
+    /**
+     * Returns the value exposed by the CSS enumeration.
+     *
+     * @return the enum constant name with its original case
+     */
     @Override
     public String getValue() {
         return name();
     }
 
+    /**
+     * Returns the sentinel used to omit a declaration for this enumeration.
+     *
+     * @return {@link #Unset}
+     */
     @Override
     public WhiteSpacing getDefault() {
         return Unset;

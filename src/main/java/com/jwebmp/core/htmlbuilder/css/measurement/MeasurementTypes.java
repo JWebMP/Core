@@ -84,11 +84,10 @@ public enum MeasurementTypes implements CSSEnumeration<MeasurementTypes> {
     }
 
     /**
-     * Returns a measurement type from the annotation
+     * Looks up a measurement type by its annotation suffix, ignoring case.
      *
-     * @param annotation
-     *
-     * @return
+     * @param annotation the suffix to match
+     * @return the first matching measurement type, or {@code null} if no type matches
      */
     public static MeasurementTypes getFromAnnotation(String annotation) {
         for (MeasurementTypes measurementTypes : values()) {
@@ -99,28 +98,42 @@ public enum MeasurementTypes implements CSSEnumeration<MeasurementTypes> {
         return null;
     }
 
+    /**
+     * @return the configured suffix appended to this type's values, which may be empty
+     */
     public String getHtmlAnnotation() {
         return htmlAnnotation;
     }
 
+    /**
+     * @return {@code true} if values of this type are formatted with double quotes
+     */
     public boolean isRequiresQuotes() {
         return requiresQuotes;
     }
 
+    /**
+     * Returns the JavaScript style member associated with this value.
+     *
+     * @return an empty string, because a measurement unit has no style member
+     */
     @Override
     public String getJavascriptSyntax() {
         return "";
     }
 
+    /**
+     * Returns the JWebMP CSS version associated with this value.
+     *
+     * @return {@code null}, because this enumeration carries no version metadata
+     */
     @Override
     public CSSVersions getCSSVersion() {
         return null;
     }
 
     /**
-     * Returns the formatted value
-     *
-     * @return
+     * @return the annotation suffix supplied by {@link #getHtmlAnnotation()}
      */
     @Override
     public String getValue() {
@@ -128,9 +141,7 @@ public enum MeasurementTypes implements CSSEnumeration<MeasurementTypes> {
     }
 
     /**
-     * Returns the default annotation of None
-     *
-     * @return
+     * @return {@link #None}, the type used when no unit is specified
      */
     @Override
     public MeasurementTypes getDefault() {

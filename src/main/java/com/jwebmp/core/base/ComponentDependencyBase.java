@@ -117,9 +117,10 @@ public class ComponentDependencyBase<J extends ComponentDependencyBase<J>> exten
     }
 
     /**
-     * Return all the CSS References associated with this component
+     * Returns the stylesheets associated with this component. Subclasses can extend this result with additional
+     *     dependencies.
      *
-     * @return
+     * @return the live set of CSS references
      */
     @Override
     @NotNull
@@ -150,10 +151,10 @@ public class ComponentDependencyBase<J extends ComponentDependencyBase<J>> exten
     }
 
     /**
-     * Returns the JavaScript links attached to this component
-     * <p>
+     * Returns the script references attached directly to this component. The first call creates an empty sorted
+     *     set.
      *
-     * @return
+     * @return the live sorted set of script references
      */
     @Override
     @NotNull
@@ -165,9 +166,10 @@ public class ComponentDependencyBase<J extends ComponentDependencyBase<J>> exten
     }
 
     /**
-     * Return all the CSS References associated with this component. Override and add the references required for the functionality
+     * Returns the scripts associated with this component. Subclasses can extend this result with additional
+     *     dependencies.
      *
-     * @return
+     * @return the live set of script references
      */
     @Override
     @NotNull

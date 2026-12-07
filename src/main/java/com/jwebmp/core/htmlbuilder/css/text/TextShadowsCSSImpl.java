@@ -53,54 +53,42 @@ public class TextShadowsCSSImpl extends CSSImplementationAdapter<TextShadows, Te
     }
 
     /**
-     * Required. The position of the horizontal shadow. Negative values are allowed
-     *
-     * @return
+     * @return the configured horizontal shadow offset, or {@code null} when unset
      */
     public MeasurementCSSImpl getHShadow() {
         return hShadow;
     }
 
     /**
-     * Required. The position of the vertical shadow. Negative values are allowed
-     *
-     * @return
+     * @return the configured vertical shadow offset, or {@code null} when unset
      */
     public MeasurementCSSImpl getVShadow() {
         return vShadow;
     }
 
     /**
-     * Optional. The blur radius. Default value is 0
-     *
-     * @return
+     * @return the configured shadow blur measurement, or {@code null} when unset
      */
     public MeasurementCSSImpl getBlurRadius() {
         return blurRadius;
     }
 
     /**
-     * Sets the blur radius Default is 0
-     *
-     * @param blurRadius
+     * @param blurRadius the shadow blur measurement to store, or {@code null} to clear it
      */
     public void setBlurRadius(MeasurementCSSImpl blurRadius) {
         this.blurRadius = blurRadius;
     }
 
     /**
-     * Sets the colour
-     *
-     * @return
+     * @return the configured shadow color, or {@code null} when unset
      */
     public ColourCSSImpl getColour() {
         return color;
     }
 
     /**
-     * Set the colour
-     *
-     * @param Color
+     * @param Color the shadow color to store, or {@code null} to clear it
      */
     public void setColour(ColourCSSImpl Color) {
         color = Color;

@@ -45,20 +45,18 @@ public class Center<J extends Center<J>>
     }
 
     /**
-     * Return a centerInstance placement object
-     * <p>
+     * Returns the shared legacy centering component.
      *
-     * @return
+     * @return the mutable shared instance
      */
     public static Center getCenterInstance() {
         return Center.centerInstance;
     }
 
     /**
-     * Returns a new instance of the centerInstance object. Better to reference the static field.
-     * <p>
+     * Creates a legacy centering component.
      *
-     * @return
+     * @return a new independent center element
      */
     public static Center getNewInstance() {
         return new Center();

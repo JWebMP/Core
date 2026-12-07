@@ -78,9 +78,9 @@ public class ComponentThemeBase<
     }
 
     /**
-     * Adds in the JavaScript References for the Features
+     * Adds stylesheets declared by active themes to the component's stylesheet references.
      *
-     * @return
+     * @return the live dependency set including the added theme stylesheets
      */
     @Override
     @NotNull
@@ -98,9 +98,9 @@ public class ComponentThemeBase<
     }
 
     /**
-     * Adds in the JavaScript References for the Features
+     * Adds scripts declared by active themes to the component's script references.
      *
-     * @return
+     * @return the live dependency set including the added theme scripts
      */
     @Override
     @NotNull

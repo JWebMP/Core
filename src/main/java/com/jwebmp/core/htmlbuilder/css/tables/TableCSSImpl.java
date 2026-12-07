@@ -48,54 +48,42 @@ public class TableCSSImpl extends CSSImplementationAdapter<TableCSS, TableCSSImp
     }
 
     /**
-     * Specifies whether or not table borders should be collapsed
-     *
-     * @return
+     * @return the configured table border model, or {@code null} when unset
      */
     public TableBorderCollapse getBorderCollapse() {
         return borderCollapse;
     }
 
     /**
-     * Specifies whether or not table borders should be collapsed
-     *
-     * @param borderCollapse
+     * @param borderCollapse the table border model to store, or {@code null} to clear it
      */
     public void setBorderCollapse(TableBorderCollapse borderCollapse) {
         this.borderCollapse = borderCollapse;
     }
 
     /**
-     * Where to place the caption
-     *
-     * @return
+     * @return the configured side on which to place the table caption, or {@code null} when unset
      */
     public TableCaptionSides getTableCaptionSide() {
         return tableCaptionSide;
     }
 
     /**
-     * Sets which side the caption must be on
-     *
-     * @param tableCaptionSide
+     * @param tableCaptionSide the side on which to place the table caption to store, or {@code null} to clear it
      */
     public void setTableCaptionSide(TableCaptionSides tableCaptionSide) {
         this.tableCaptionSide = tableCaptionSide;
     }
 
     /**
-     * What the border spacing should be
-     *
-     * @return
+     * @return the configured distance between separate table-cell borders, or {@code null} when unset
      */
     public MeasurementCSSImpl getBorderSpacing() {
         return borderSpacing;
     }
 
     /**
-     * Specifies whether or not table borders should be collapsed
-     *
-     * @param borderSpacing
+     * @param borderSpacing the distance between separate table-cell borders to store, or {@code null} to clear it
      */
     public void setBorderSpacing(MeasurementCSSImpl borderSpacing) {
         this.borderSpacing = borderSpacing;

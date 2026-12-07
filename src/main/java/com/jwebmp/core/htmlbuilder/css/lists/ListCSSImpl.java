@@ -55,54 +55,42 @@ public class ListCSSImpl extends CSSImplementationAdapter<ListCSS, ListCSSImpl>
     }
 
     /**
-     * Returns the Image associated with the list style item
-     *
-     * @return
+     * @return the configured image used as the list marker, or {@code null} when unset
      */
     public ImageCSSImpl getListStyleImage() {
         return listStyleImage;
     }
 
     /**
-     * Sets the list style image
-     *
-     * @param listStyleImage
+     * @param listStyleImage the image used as the list marker to store, or {@code null} to clear it
      */
     public void setListStyleImage(ImageCSSImpl listStyleImage) {
         this.listStyleImage = listStyleImage;
     }
 
     /**
-     * Returns the position for the list bullet
-     *
-     * @return
+     * @return the configured placement of the list marker, or {@code null} when unset
      */
     public ListStylePosition getListStylePosition() {
         return listStylePosition;
     }
 
     /**
-     * Sets the list style position
-     *
-     * @param listStylePosition
+     * @param listStylePosition the placement of the list marker to store, or {@code null} to clear it
      */
     public void setListStylePosition(ListStylePosition listStylePosition) {
         this.listStylePosition = listStylePosition;
     }
 
     /**
-     * Defines the bullet type for a list
-     *
-     * @return
+     * @return the configured list marker style, or {@code null} when unset
      */
     public ListStyleType getListStyleType() {
         return listStyleType;
     }
 
     /**
-     * Sets the list style type
-     *
-     * @param listStyleType
+     * @param listStyleType the list marker style to store, or {@code null} to clear it
      */
     public void setListStyleType(ListStyleType listStyleType) {
         this.listStyleType = listStyleType;

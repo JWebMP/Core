@@ -58,21 +58,21 @@ public class Option<J extends Option<J>> extends Component<GlobalChildren, Optio
     }
 
     /**
-     * Returns the label
-     * <p>
+     * Returns the option's explicit label attribute.
      *
-     * @return
+     * @return the configured label, or an empty string when it is absent or empty
      */
     public String getLabel() {
         return getAttribute(OptionAttributes.Label);
     }
 
     /**
-     * Sets the label of this option tag
-     * <p>
+     * Sets the option's explicit label attribute.
      *
-     * @param label
-     * @return
+     * @param label the display label to assign
+     * @return this option
+     * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#attr-option-label">HTML option
+     *     label</a>
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setLabel(String label) {
@@ -81,21 +81,21 @@ public class Option<J extends Option<J>> extends Component<GlobalChildren, Optio
     }
 
     /**
-     * Returns the label
-     * <p>
+     * Returns the option's explicit value attribute.
      *
-     * @return
+     * @return the configured value, or an empty string when it is absent or empty
      */
     public String getValue() {
         return getAttribute(OptionAttributes.Value);
     }
 
     /**
-     * Sets the value of this option
-     * <p>
+     * Sets the option's value attribute used for submission.
      *
-     * @param value
-     * @return
+     * @param value the value to associate with the option
+     * @return this option
+     * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#attr-option-value">HTML option
+     *     value</a>
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setValue(String value) {

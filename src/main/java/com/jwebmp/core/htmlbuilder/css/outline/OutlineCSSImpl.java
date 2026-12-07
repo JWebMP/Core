@@ -59,90 +59,70 @@ public class OutlineCSSImpl extends CSSImplementationAdapter<OutlineCSS, Outline
     }
 
     /**
-     * Sets the color of an outline
-     *
-     * @return
+     * @return the configured custom outline color, or {@code null} when unset
      */
     public ColourCSSImpl getOutlineColor() {
         return outlineColor;
     }
 
     /**
-     * Sets the outline Color
-     *
-     * @param outlineColor
+     * @param outlineColor the custom outline color to store, or {@code null} to clear it
      */
     public void setOutlineColor(ColourCSSImpl outlineColor) {
         this.outlineColor = outlineColor;
     }
 
     /**
-     * Sets the color of an outline
-     *
-     * @return
+     * @return the configured named outline color, or {@code null} when unset
      */
     public ColourNames getOutlineColor$() {
         return outlineColor$;
     }
 
     /**
-     * Sets the outline Color
-     *
-     * @param outlineColor$
+     * @param outlineColor$ the named outline color to store, or {@code null} to clear it
      */
     public void setOutlineColor$(ColourNames outlineColor$) {
         this.outlineColor$ = outlineColor$;
     }
 
     /**
-     * Sets the Outline Style
-     *
-     * @return
+     * @return the configured outline line style, or {@code null} when unset
      */
     public BorderStyles getOutlineStyle() {
         return outlineStyle;
     }
 
     /**
-     * Sets the Outline Style
-     *
-     * @param outlineStyle
+     * @param outlineStyle the outline line style to store, or {@code null} to clear it
      */
     public void setOutlineStyle(BorderStyles outlineStyle) {
         this.outlineStyle = outlineStyle;
     }
 
     /**
-     * Sets the outline Width
-     *
-     * @return
+     * @return the configured outline width measurement, or {@code null} when unset
      */
     public MeasurementCSSImpl getOutlineWidth() {
         return outlineWidth;
     }
 
     /**
-     * Sets the outline width
-     *
-     * @param outlineWidth
+     * @param outlineWidth the outline width measurement to store, or {@code null} to clear it
      */
     public void setOutlineWidth(MeasurementCSSImpl outlineWidth) {
         this.outlineWidth = outlineWidth;
     }
 
     /**
-     * Sets the outline Offset
-     *
-     * @return
+     * @return the configured spacing between the border and outline, or {@code null} when unset
      */
     public MeasurementCSSImpl getOutlineOffset() {
         return outlineOffset;
     }
 
     /**
-     * Sets the outline offset
-     *
-     * @param outlineOffset
+     * @param outlineOffset the spacing between the border and outline to store, or {@code null} to clear it
      */
     public void setOutlineOffset(MeasurementCSSImpl outlineOffset) {
         this.outlineOffset = outlineOffset;

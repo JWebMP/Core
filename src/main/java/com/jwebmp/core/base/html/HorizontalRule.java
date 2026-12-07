@@ -47,18 +47,18 @@ public class HorizontalRule<J extends HorizontalRule<J>>
     }
 
     /**
-     * Return the Horizontal Rule Instance
+     * Returns the shared thematic-break component.
      *
-     * @return
+     * @return the mutable shared horizontal rule
      */
     public static HorizontalRule<?> getInstance() {
         return HorizontalRule.hr;
     }
 
     /**
-     * Return a new instance of the Horizontal Rule
+     * Creates a thematic-break component.
      *
-     * @return
+     * @return a new independent horizontal rule
      */
     public static HorizontalRule<?> getNewInstance() {
         return new HorizontalRule<>();

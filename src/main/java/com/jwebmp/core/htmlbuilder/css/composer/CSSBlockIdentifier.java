@@ -79,45 +79,35 @@ public enum CSSBlockIdentifier {
     }
 
     /**
-     * Returns the capable CSS Version
-     *
-     * @return
+     * @return the CSS version number associated with this selector block
      */
     public double getCssVersion() {
         return cssVersion;
     }
 
     /**
-     * Sets the capable CSS Version
-     *
-     * @param cssVersion
+     * @param cssVersion the replacement CSS version metadata for this selector block
      */
     public void setCssVersion(double cssVersion) {
         this.cssVersion = cssVersion;
     }
 
     /**
-     * Returns the CSS Name of this type
-     *
-     * @return
+     * @return the selector text configured for this CSS block
      */
     public String getCssName() {
         return cssName;
     }
 
     /**
-     * Returns the CSS Name of this type
-     *
-     * @param cssName
+     * @param cssName the replacement selector text, which may be {@code null}
      */
     public void setCssName(String cssName) {
         this.cssName = cssName;
     }
 
     /**
-     * Returns where this CSS name type is placed
-     *
-     * @return
+     * @return the position of this block in the selector chain
      */
     public CSSTypePosition getCssPosition() {
         return cssPosition;

@@ -63,9 +63,9 @@ public class CSSBlockMaster {
     }
 
     /**
-     * Return the list of CSS Blocks loaded in this composer
+     * Returns the list of top-level CSS blocks. The first call creates an empty list.
      *
-     * @return
+     * @return the live list of CSS blocks
      */
     @NotNull
     public List<CSSBlock> getAllCSSBlocks() {

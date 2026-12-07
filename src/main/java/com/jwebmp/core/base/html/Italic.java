@@ -63,11 +63,21 @@ public class Italic<J extends Italic<J>>
         setText(text);
     }
 
+    /**
+     * Returns the CSS class used by this icon component.
+     *
+     * @return an empty string because this icon uses the italic element
+     */
     @Override
     public String getClassName() {
         return "";
     }
 
+    /**
+     * Returns the component rendered as the icon.
+     *
+     * @return this italic element
+     */
     @Override
     public IComponentHierarchyBase<?, ?> getIconComponent() {
         return this;

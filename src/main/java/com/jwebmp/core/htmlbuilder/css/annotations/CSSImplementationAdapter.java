@@ -106,9 +106,9 @@ public class CSSImplementationAdapter<A extends Annotation, T extends CSSImpleme
     }
 
     /**
-     * Returns the object map
+     * Builds the CSS property map from the annotated values in this implementation.
      *
-     * @return
+     * @return a newly collected property map
      */
     public Map<StringBuilder, Object> getMap() {
         CSSPropertiesFactory<?> props = new CSSPropertiesFactory<>();

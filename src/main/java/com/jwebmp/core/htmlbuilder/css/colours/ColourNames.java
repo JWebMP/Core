@@ -186,21 +186,41 @@ public enum ColourNames implements CSSEnumeration<ColourNames> {
         return super.toString().toLowerCase();
     }
 
+    /**
+     * Returns the JavaScript style member associated with this value.
+     *
+     * @return {@code null}, because named colors can be used by several properties
+     */
     @Override
     public String getJavascriptSyntax() {
         return null;
     }
 
+    /**
+     * Returns the JWebMP CSS version associated with this value.
+     *
+     * @return {@code null}, because this enumeration carries no version metadata
+     */
     @Override
     public CSSVersions getCSSVersion() {
         return null;
     }
 
+    /**
+     * Returns the value exposed by the CSS enumeration.
+     *
+     * @return the enum constant name with its original case
+     */
     @Override
     public String getValue() {
         return name();
     }
 
+    /**
+     * Returns the sentinel used to omit a declaration for this enumeration.
+     *
+     * @return {@link #Unset}
+     */
     @Override
     public ColourNames getDefault() {
         return Unset;

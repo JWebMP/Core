@@ -49,18 +49,21 @@ public class FieldSet<J extends FieldSet<J>> extends Component<FieldSetChildren,
     }
 
     /**
-     * Returns the legends text
+     * Reads the text from the legend managed by this fieldset.
      *
-     * @return
+     * @return the legend's text
+     * @throws NullPointerException if no legend has been configured
      */
     public String getLegendText() {
         return legend.getText(0).toString();
     }
 
     /**
-     * Sets the legend
+     * Sets the legend text, creating and attaching a {@code legend} child when needed.
      *
-     * @param legendText
+     * @param legendText the text to store in the legend
+     * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-legend-element">HTML legend
+     *     element</a>
      */
     public void setLegendText(String legendText) {
         if (legend == null) {
@@ -72,6 +75,11 @@ public class FieldSet<J extends FieldSet<J>> extends Component<FieldSetChildren,
         }
     }
 
+    /**
+     * Returns the legend managed by this fieldset.
+     *
+     * @return the current legend, or {@code null} before legend text is set
+     */
     public Legend<?> getLegend() {
         return legend;
     }

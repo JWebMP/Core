@@ -254,9 +254,9 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Returns a complete list of events
+     * Collects the non-null features registered in the child hierarchy.
      *
-     * @return
+     * @return a new insertion-ordered set of distinct features
      */
     @NotNull
     @SuppressWarnings("unused")
@@ -1079,12 +1079,10 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Ensure if there are children that new lines must be rendered
-     * <p>
-     * Boxed for operating purposes
+     * Reports whether the closing tag starts on a new line.
      *
-     * @return
-     * @see ComponentHTMLBase#isNewLineForClosingTag()
+     * @return {@code true} for a component with children outside tiny rendering mode, or the configured value
+     *     otherwise
      */
     @Override
     @NotNull

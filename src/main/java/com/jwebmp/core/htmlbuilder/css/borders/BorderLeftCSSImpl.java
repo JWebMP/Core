@@ -67,72 +67,56 @@ public class BorderLeftCSSImpl extends CSSImplementationAdapter<BorderLeftCSS, B
     }
 
     /**
-     * Gets the colour of the bottom left border
-     *
-     * @return
+     * @return the configured custom color for {@code border-left-color}, or {@code null} when unset
      */
     public ColourCSSImpl getBorderLeftColor() {
         return borderLeftColor;
     }
 
     /**
-     * Sets the border width
-     *
-     * @param borderLeftColor
+     * @param borderLeftColor the custom color for {@code border-left-color} to store, or {@code null} to clear it
      */
     public void setBorderLeftColor(ColourCSSImpl borderLeftColor) {
         this.borderLeftColor = borderLeftColor;
     }
 
     /**
-     * Gets the colour of the left border
-     *
-     * @return
+     * @return the configured named color for {@code border-left-color}, or {@code null} when unset
      */
     public ColourNames getBorderLeftColor$() {
         return borderLeftColor$;
     }
 
     /**
-     * Sets the border colour
-     *
-     * @param borderLeftColor$
+     * @param borderLeftColor$ the named color for {@code border-left-color} to store, or {@code null} to clear it
      */
     public void setBorderLeftColor$(ColourNames borderLeftColor$) {
         this.borderLeftColor$ = borderLeftColor$;
     }
 
     /**
-     * Gets the style of the left border
-     *
-     * @return
+     * @return the configured line style for {@code border-left-style}, or {@code null} when unset
      */
     public BorderStyles getBorderLeftStyle() {
         return borderLeftStyle;
     }
 
     /**
-     * Sets the border style
-     *
-     * @param borderLeftStyle
+     * @param borderLeftStyle the line style for {@code border-left-style} to store, or {@code null} to clear it
      */
     public void setBorderLeftStyle(BorderStyles borderLeftStyle) {
         this.borderLeftStyle = borderLeftStyle;
     }
 
     /**
-     * Sets the style of the left border
-     *
-     * @return
+     * @return the configured measurement for {@code border-left-width}, or {@code null} when unset
      */
     public MeasurementCSSImpl getBorderLeftWidth() {
         return borderLeftWidth;
     }
 
     /**
-     * Sets the border width
-     *
-     * @param borderLeftWidth
+     * @param borderLeftWidth the measurement for {@code border-left-width} to store, or {@code null} to clear it
      */
     public void setBorderLeftWidth(MeasurementCSSImpl borderLeftWidth) {
         this.borderLeftWidth = borderLeftWidth;

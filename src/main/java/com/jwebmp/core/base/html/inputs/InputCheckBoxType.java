@@ -43,11 +43,12 @@ public class InputCheckBoxType<J extends InputCheckBoxType<J>> extends Input<Inp
     }
 
     /**
-     * Sets the checkbox accordingly
+     * Sets the initial checked state by adding or removing the {@code checked} attribute.
      *
-     * @param checked
-     *
-     * @return
+     * @param checked {@code true} to add the attribute or {@code false} to remove it
+     * @return this checkbox
+     * @see <a href="https://html.spec.whatwg.org/multipage/input.html#attr-input-checked">HTML checked
+     *     attribute</a>
      */
     @Override
     @SuppressWarnings("unchecked")

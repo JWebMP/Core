@@ -195,17 +195,14 @@ public class TextUtilities {
     }
 
     /**
-     * Returns Enum instance from class type
-     * <p>
+     * Looks up an enum constant by its exact, case-sensitive name.
      *
-     * @param <T>
-     * 		Return type
-     * @param value
-     * 		The value to pass through
-     * @param enumClass
-     * 		The Enum class
-     *
-     * @return
+     * @param <T> the enum type
+     * @param value the constant name
+     * @param enumClass the class declaring the constant
+     * @return the matching enum constant
+     * @throws IllegalArgumentException if the name does not identify a constant of the supplied enum
+     * @throws NullPointerException if either argument is null
      */
     public static <T extends Enum<T>> T getInstance(String value, Class<T> enumClass) {
         return Enum.valueOf(enumClass, value);

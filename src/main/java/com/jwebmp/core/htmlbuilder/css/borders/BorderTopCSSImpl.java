@@ -67,72 +67,56 @@ public class BorderTopCSSImpl extends CSSImplementationAdapter<BorderTopCSS, Bor
     }
 
     /**
-     * Sets the width of the right border
-     *
-     * @return
+     * @return the configured custom color for {@code border-top-color}, or {@code null} when unset
      */
     public ColourCSSImpl getBorderTopColor() {
         return borderTopColor;
     }
 
     /**
-     * Sets the top colour for the border
-     *
-     * @param borderTopColor
+     * @param borderTopColor the custom color for {@code border-top-color} to store, or {@code null} to clear it
      */
     public void setBorderTopColor(ColourCSSImpl borderTopColor) {
         this.borderTopColor = borderTopColor;
     }
 
     /**
-     * Sets the width of the top border
-     *
-     * @return
+     * @return the configured named color for {@code border-top-color}, or {@code null} when unset
      */
     public ColourNames getBorderTopColor$() {
         return borderTopColor$;
     }
 
     /**
-     * Sets the top colour for the border
-     *
-     * @param borderTopColor$
+     * @param borderTopColor$ the named color for {@code border-top-color} to store, or {@code null} to clear it
      */
     public void setBorderTopColor$(ColourNames borderTopColor$) {
         this.borderTopColor$ = borderTopColor$;
     }
 
     /**
-     * Gets the style of the top border
-     *
-     * @return
+     * @return the configured line style for {@code border-top-style}, or {@code null} when unset
      */
     public BorderStyles getBorderTopStyle() {
         return borderTopStyle;
     }
 
     /**
-     * Sets the top style for the border
-     *
-     * @param borderTopStyle
+     * @param borderTopStyle the line style for {@code border-top-style} to store, or {@code null} to clear it
      */
     public void setBorderTopStyle(BorderStyles borderTopStyle) {
         this.borderTopStyle = borderTopStyle;
     }
 
     /**
-     * Sets the style of the top border
-     *
-     * @return
+     * @return the configured measurement for {@code border-top-width}, or {@code null} when unset
      */
     public MeasurementCSSImpl getBorderTopWidth() {
         return borderTopWidth;
     }
 
     /**
-     * Sets the top width for the border
-     *
-     * @param borderTopWidth
+     * @param borderTopWidth the measurement for {@code border-top-width} to store, or {@code null} to clear it
      */
     public void setBorderTopWidth(MeasurementCSSImpl borderTopWidth) {
         this.borderTopWidth = borderTopWidth;
