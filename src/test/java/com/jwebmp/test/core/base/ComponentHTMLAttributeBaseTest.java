@@ -18,6 +18,8 @@ package com.jwebmp.test.core.base;
 
 import com.jwebmp.core.base.html.CSSLink;
 import com.jwebmp.core.base.html.Div;
+import com.jwebmp.core.base.html.Paragraph;
+import com.jwebmp.core.utilities.EscapeChars;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -30,11 +32,28 @@ public class ComponentHTMLAttributeBaseTest {
     public ComponentHTMLAttributeBaseTest() {}
 
     @Test
-    public void testCustomAttributesKeywords() {
-        Div d = new Div();
-        d.addAttribute("thisIsKeyword", null);
-        d.addAttribute("uib-dropdown", null);
-        System.out.println(d.toString(true));
+    public void rendersBareAttributesAndOmitsNullAttributes() {
+        var div = new Div<>();
+        div.addAttribute("fixture-enabled", "");
+        div.addAttribute("fixture-unset", null);
+
+        String html = div.toString(true);
+        assertTrue(html.contains(" fixture-enabled>"), html);
+        assertFalse(html.contains("fixture-unset"), html);
+
+        div.removeAttribute("fixture-enabled");
+        assertFalse(div.toString(true).contains("fixture-enabled"));
+    }
+
+    @Test
+    public void preservesEscapedTextAndAttributeValuesInRenderedHtml() {
+        var paragraph = new Paragraph<>(EscapeChars.forHTML("Vanilla & <Cherry>"));
+        paragraph.addAttribute("data-label", EscapeChars.forHTML("Say \"Hi\" & <Bye>"));
+
+        String html = paragraph.toString(true);
+        assertTrue(html.contains("data-label=\"Say &quot;Hi&quot; &amp; &lt;Bye&gt;\""), html);
+        assertTrue(html.contains("Vanilla &amp; &lt;Cherry&gt;"), html);
+        assertFalse(html.contains("<Cherry>"), html);
     }
 
     @Test
