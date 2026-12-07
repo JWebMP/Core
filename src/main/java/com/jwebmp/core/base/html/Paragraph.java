@@ -28,28 +28,13 @@ import com.jwebmp.core.utilities.TextUtilities;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * This class defines a paragraph as per<p>
- * <p>
- * Definition and Usage<p>
- * <p>
- * The<p>
- * &lt;p&gt;
- * <p>
- * tag defines a paragraph.<p>
- * <p>
- * Browsers automatically add some space (m<p>
- * argin) before and after each<p>
- * &lt;p&gt;
- * <p>
- * element. The margins can be modified with CSS (with the margin properties). Browser Support Element<p>
- * &lt;p&gt;
- * <p>
- * Yes Yes Yes Yes Yes Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The align attribute is not supported in HTML5.<p>
- * <p>
+ * Renders an HTML {@code p} element containing phrasing content.
+ * Use CSS to control spacing and alignment. The text constructor and inherited
+ * text setter accept HTML. Escape plain text from external sources with
+ * {@link com.jwebmp.core.utilities.EscapeChars#forHTML(String)} before passing it in.
  *
- * @param <J>
+ * @param <J> the concrete paragraph type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-p-element">HTML paragraph element</a>
  * @author GedMarc
  * @version 1.0
  * @since forever, 2008 or 2007 sometime I think - will need to check on the original version named "radio on live".
@@ -71,17 +56,16 @@ public class Paragraph<J extends Paragraph<J>>
     private boolean textOnly;
 
     /**
-     * Constructs a blank paragraph
+     * Creates an empty paragraph.
      */
     public Paragraph() {
         this("");
     }
 
     /**
-     * Constructs a new paragraph with the raw text set as the input text
-     * <p>
+     * Creates a paragraph with the supplied HTML content.
      *
-     * @param text
+     * @param text the content to render inside the paragraph
      */
     public Paragraph(String text) {
         super("p", ComponentTypes.Paragraph);
@@ -99,19 +83,19 @@ public class Paragraph<J extends Paragraph<J>>
     }
 
     /**
-     * Sets if this paragraph must render the text directly without a tag
+     * Returns whether rendering emits the text directly.
      *
-     * @return
+     * @return {@code true} when rendering omits the paragraph tag
      */
     public boolean isTextOnly() {
         return textOnly;
     }
 
     /**
-     * Sets if this paragraph must render the text directly without a tag
+     * Controls whether rendering emits just the text or the paragraph element.
      *
-     * @param textOnly
-     * @return
+     * @param textOnly {@code true} to render the text directly
+     * @return this paragraph
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setTextOnly(boolean textOnly) {

@@ -48,12 +48,10 @@ import java.util.logging.Level;
 import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.STRING_SEMICOLON;
 
 /**
- * Top level of any HTML page.
- * <p>
- * Has only two children, head and body.
- * <p>
- * Sometimes scripts are added right at the end but we try to avoid that as much as possible.
+ * Root HTML document with head and body elements. Add document content to
+ * {@link #getBody()} and configure the title and metadata through {@link #getOptions()}.
  *
+ * @param <J> the concrete page type used by fluent methods
  * @author GedMarc
  * @version 2.0
  * <p>
