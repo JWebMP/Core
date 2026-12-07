@@ -67,7 +67,7 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
         setRenderIDAttribute(true);
         if (inputType != null) {
             this.inputType = inputType;
-            addAttribute(GlobalAttributes.Type, getInputType().name().toLowerCase());
+            addAttribute(GlobalAttributes.Type, getInputType().toString());
             addAttribute(GlobalAttributes.Name, getID());
         }
         if (!getInlineClosingTag() && getPage().getHtmlVersion().name().startsWith("X") || !"select".equals(getTag())) {

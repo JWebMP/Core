@@ -23,8 +23,10 @@ import com.jwebmp.core.base.html.interfaces.children.FormChildren;
 import com.jwebmp.core.base.html.interfaces.children.generics.ParagraphChildren;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=url}. Accepts a URL. The browser applies URL validation.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#url-state-(type=url)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputUrlType<J extends InputUrlType<J>> extends Input<InputTextAttributes, J>

@@ -21,10 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputImageTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * Specifies an image input type
+ * Renders an HTML {@code input type=image}. Submits a form through an image. Use src for the image and alt
+ * for the accessible label.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#image-button-state-(type=image)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputImageType<J extends InputImageType<J>> extends Input<InputImageTypeAttributes, J> {

@@ -21,7 +21,10 @@ import com.jwebmp.core.base.html.attributes.InputButtonTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=color}. Offers a color picker. The value supplies its initial color.
+ *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#color-state-(type=color)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputColourType<J extends InputColourType<J>> extends Input<InputButtonTypeAttributes, J> {

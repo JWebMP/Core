@@ -21,8 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputRangeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=range}. Lets users choose a number from a range. Use min, max and step
+ * to configure its bounds and increments.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#range-state-(type=range)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputRangeType<J extends InputRangeType<J>> extends Input<InputRangeAttributes, J> {

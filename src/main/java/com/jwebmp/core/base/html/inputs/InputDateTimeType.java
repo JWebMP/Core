@@ -21,8 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputButtonTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=datetime}. Emits an obsolete input type token for legacy callers. Use
+ * the datetime-local state when a modern local date and time control is required.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#the-input-element">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputDateTimeType<J extends InputDateTimeType<J>> extends Input<InputButtonTypeAttributes, J> {

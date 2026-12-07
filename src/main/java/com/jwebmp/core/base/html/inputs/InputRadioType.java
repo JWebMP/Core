@@ -24,8 +24,11 @@ import com.jwebmp.core.base.html.interfaces.InputChoiceType;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=radio}. Offers one choice in a group. The name groups related controls
+ * and the checked attribute supplies the initial selection.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#radio-button-state-(type=radio)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputRadioType<J extends InputRadioType<J>> extends Input<InputRadioTypeAttributes, J>

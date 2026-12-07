@@ -27,20 +27,12 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The legend tag defines a caption for the field set element. Browser Support<p>
- * Element<p>
- * legend Yes Yes Yes Yes Yes Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The "align" attribute is not supported in HTML5.<p>
- * <p>
+ * Renders an HTML {@code legend} that captions a {@link FieldSet}. Use the legend as the first child of the
+ * fieldset.
  *
- * @param <J>
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-legend-element">HTML Living Standard</a>
  * @author GedMarc
- * @version 1.0
- * <p>
- * @since Feb 9, 2015
  */
 public class Legend<J extends Legend<J>>
         extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>

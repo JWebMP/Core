@@ -21,8 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputResetTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=reset}. Resets the associated form's controls. The value supplies its
+ * button caption.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#reset-button-state-(type=reset)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputResetType<J extends InputResetType<J>> extends Input<InputResetTypeAttributes, J> {

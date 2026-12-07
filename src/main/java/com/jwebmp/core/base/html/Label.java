@@ -25,31 +25,12 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &gt;label&lt; tag defines a label for an &gt;input&lt; element.<p>
- * <p>
- * The &gt;label&lt; element does not render as anything special for the user. However, it provides a usability improvement for mouse users, because if the user clicks on the text
- * within the
- * &gt;label&lt;
- * <p>
- * element, it toggles the control.<p>
- * <p>
- * The for attribute of the &gt;label&lt; tag should be equal to the id attribute of the related element to bind them together. Browser Support Element<p>
- * &gt;label&lt; Yes Yes Yes Yes Yes Tips and Notes<p>
- * <p>
- * Tip: A label can be bound to an element either by using the "for" attribute, or by placing the element inside the &gt;label&lt; element. Differences Between HTML 4.01 and
- * HTML5<p>
- * <p>
- * The "form" attribute is new in HTML5.<p>
- * <p>
+ * Renders an HTML {@code label} for a form control. Associate the label with a control by setting its ID
+ * through {@link #setForInputComponent(Input)} or nesting a labelable control.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/forms.html#the-label-element">HTML Living Standard</a>
  * @author GedMarc
- * @version 1.0
- * 		<p>
- * @since Feb 9, 2015
  */
 public class Label<J extends Label<J>>
         extends Component<GlobalChildren, LabelAttributes, GlobalFeatures, GlobalEvents, J>
@@ -94,24 +75,19 @@ public class Label<J extends Label<J>>
         super(ComponentTypes.Label);
         setForInputComponent(forInputComponent);
         setLabel(label);
-        addAttribute(LabelAttributes.For, label);
     }
 
     /**
-     * Gets the text of this label
-     * <p>
-     *
-     * @return
+     * @return the label's rendered text content, including any markup supplied as its text
      */
     public String getLabel() {
         return getText(0).toString();
     }
 
     /**
-     * Sets the text of this label
-     * <p>
+     * Sets the label's text content. {@link #setText(String)} also supports fluent configuration.
      *
-     * @param label
+     * @param label the content to render, or {@code null} to clear the text
      */
     public void setLabel(String label) {
         setText(label);
@@ -147,48 +123,46 @@ public class Label<J extends Label<J>>
     }
 
     /**
-     * Returns the input type for which this is the component for
-     * <p>
-     *
-     * @return
+     * @return the associated input, or {@code null} when unset
      */
     public Input<?, ?> getForInputComponent() {
         return forInputComponent;
     }
 
     /**
-     * Sets the for component with the given ID
-     * <p>
+     * Sets the HTML {@code for} attribute from the input's current ID.
      *
-     * @param forInputComponent
+     * @param forInputComponent the input to label, or {@code null} to remove the association and attribute
+     * @see <a href="https://html.spec.whatwg.org/multipage/forms.html#attr-label-for">HTML for attribute</a>
      */
     public void setForInputComponent(Input<?, ?> forInputComponent) {
         this.forInputComponent = forInputComponent;
         if (forInputComponent != null) {
             addAttribute(LabelAttributes.For, forInputComponent.getID());
+        } else {
+            removeAttribute(LabelAttributes.For);
         }
     }
 
     /**
-     * Returns the form component that the label is attached to
-     * <p>
-     *
-     * @return
+     * @return the form assigned through the legacy form association API, or {@code null} when unset
      */
     public Form<?> getForFormComponent() {
         return forFormComponent;
     }
 
     /**
-     * Sets the form for which the label is for
-     * <p>
+     * Records a form reference and mirrors its current ID in the legacy {@code form} attribute.
+     * Use {@link #setForInputComponent(Input)} for the standard label-to-control association.
      *
-     * @param forFormComponent
+     * @param forFormComponent the form to record, or {@code null} to remove the reference and attribute
      */
     public void setForFormComponent(Form<?> forFormComponent) {
         this.forFormComponent = forFormComponent;
         if (forFormComponent != null) {
-            addAttribute(LabelAttributes.Form, forInputComponent.getID());
+            addAttribute(LabelAttributes.Form, forFormComponent.getID());
+        } else {
+            removeAttribute(LabelAttributes.Form);
         }
     }
 }

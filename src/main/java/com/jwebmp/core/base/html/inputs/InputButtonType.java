@@ -21,8 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputButtonTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=button}. Runs an activation action. The value supplies its button
+ * caption.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#button-state-(type=button)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputButtonType<J extends InputButtonType<J>> extends Input<InputButtonTypeAttributes, J> {

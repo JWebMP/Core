@@ -21,8 +21,11 @@ import com.jwebmp.core.base.html.attributes.InputResetTypeAttributes;
 import com.jwebmp.core.base.html.attributes.InputTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=search}. Accepts a single-line search query. The value supplies its
+ * initial text.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#text-(type=text)-state-and-search-state-(type=search)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputSearchType<J extends InputSearchType<J>> extends Input<InputResetTypeAttributes, J> {

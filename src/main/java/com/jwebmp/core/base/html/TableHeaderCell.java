@@ -29,42 +29,12 @@ import com.jwebmp.core.base.html.interfaces.children.TableHeaderGroupChildren;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * A Basic Table Cell Component<p>
- * <p>
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * The td tag is supported in all major browsers.
- * <p>
- * <p>
- * Definition and Usage<p>
- * <p>
- * The td tag defines a standard cell in an HTML table.<p>
- * <p>
- * An HTML table has two kinds of cells:
- * <p>
- * <p>
- * Header cells - contains header information (created with the th element) Standard cells - contains data (created with the td element)
- * <p>
- * <p>
- * The text in th elements are bold and centered by default.<p>
- * <p>
- * The text in td elements are regular and left-aligned by default.
- * <p>
- * <p>
- * Tips and Notes<p>
- * <p>
- * Tip: Use the colspan and rowspan attribute to let the content span over multiple columns or rows! Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * Some HTML 4.01 attributes are not supported in HTML5.<p>
- * <p>
+ * Renders an HTML {@code th} that labels table cells. Use {@code scope} to specify the row or column the
+ * header describes.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/tables.html#the-th-element">HTML Living Standard</a>
  * @author GedMarc
- * @version 1.0
- * @since 2012/10/01
  */
 public class TableHeaderCell<J extends TableHeaderCell<J>>
         extends Component<GlobalChildren, TableCellAttributes, GlobalFeatures, GlobalEvents, J>

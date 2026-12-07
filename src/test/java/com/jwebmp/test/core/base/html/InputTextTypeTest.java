@@ -18,9 +18,14 @@ package com.jwebmp.test.core.base.html;
 
 import com.jwebmp.core.base.html.Input;
 import com.jwebmp.core.base.html.attributes.InputTextAttributes;
+import com.jwebmp.core.base.html.attributes.InputTypes;
 import com.jwebmp.core.base.html.inputs.InputCheckBoxType;
 import com.jwebmp.core.base.html.inputs.InputTextType;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author GedMarc
@@ -28,6 +33,16 @@ import org.junit.jupiter.api.Test;
 public class InputTextTypeTest {
 
     public InputTextTypeTest() {}
+
+    @Test
+    void constructorAndSetterRenderTheSameDatetimeLocalToken() {
+        Input<?, ?> constructed = new Input<>(InputTypes.Datetime_local);
+        Input<?, ?> configured = new Input<>();
+        assertSame(configured, configured.setInputType(InputTypes.Datetime_local));
+        assertEquals(constructed.getInputType(), configured.getInputType());
+        assertTrue(constructed.toString(true).contains("type=\"datetime-local\""));
+        assertTrue(configured.toString(true).contains("type=\"datetime-local\""));
+    }
 
     @Test
     public void testSomeMethod() {

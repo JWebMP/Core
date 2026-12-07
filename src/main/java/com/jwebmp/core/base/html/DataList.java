@@ -24,26 +24,12 @@ import com.jwebmp.core.base.html.interfaces.events.NoEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;datalist&gt; tag specifies a list of pre-defined options for an input element.
- * <p>
- * The &lt;datalist&gt; tag is used to provide an "autocomplete" feature on input elements.
- * <p>
- * Users will see a drop-down list of pre-defined options as they input data.
- * <p>
- * Use the &lt;input&gt; element's list attribute to bind it together with a &lt;datalist&gt; element. Browser Support
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element. Element &lt;datalist&gt; 20.0 10.0 4.0 Not supported 9.0
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * The &lt;datalist&gt; tag is new in HTML5.
- * <p>
+ * Renders an HTML {@code datalist} of suggested values. An input's {@code list} attribute can refer to its
+ * ID.
  *
- * @param <J>
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-datalist-element">HTML Living Standard</a>
  * @author GedMarc
- * @since 2014/12/21
  */
 public class DataList<J extends DataList<J>>
         extends Component<DataListChildren, NoAttributes, NoFeatures, NoEvents, J> {

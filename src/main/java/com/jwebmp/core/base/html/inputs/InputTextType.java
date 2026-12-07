@@ -23,8 +23,11 @@ import com.jwebmp.core.base.html.interfaces.children.FormChildren;
 import com.jwebmp.core.base.html.interfaces.children.generics.ParagraphChildren;
 
 /**
- * @param <J>
+ * Renders an HTML {@code input type=text}. Accepts single-line text. Use value for initial content and
+ * maxlength to bound the length.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#text-(type=text)-state-and-search-state-(type=search)">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputTextType<J extends InputTextType<J>> extends Input<InputTextAttributes, J>
