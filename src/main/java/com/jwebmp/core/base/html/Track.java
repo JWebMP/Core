@@ -24,12 +24,12 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code track} for timed text in audio or video. Set {@code src}, {@code kind},
+ * and, when applicable, {@code srclang} to describe the captions, subtitles, or other track data.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/media.html#the-track-element">HTML Living Standard</a>
  * @author GedMarc
- * @version 1.0
- * 		<p>
- * @since Mar 1, 2015
  */
 public class Track<J extends Track<J>>
         extends Component<IComponentHierarchyBase<?, ?>, TrackAttributes, NoFeatures, NoEvents, J> {

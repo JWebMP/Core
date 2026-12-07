@@ -27,28 +27,12 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;textarea&gt; tag defines a multi-line text input control.<p>
- * <p>
- * A text area can hold an unlimited number of characters, and the text renders in a fixed-width font (usually Courier)
- * .<p>
- * <p>
- * The size of a text area can be specified by the cols and rows attributes, or even better; through CSS' height and width properties.<p>
- * Browser Support<p>
- * Element
- * <p>
- * &lt;textarea&gt; Yes Yes Yes Yes Yes<p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * HTML5 has added several new attributes.<p>
+ * Renders an HTML {@code textarea} for multiline plain text input. Its initial value is the text content.
+ * Use {@code rows} and {@code cols} to suggest its size.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-textarea-element">HTML Living Standard</a>
  * @author GedMarc
- * @version 1.0
- * 		<p>
- * @since Mar 1, 2015
  */
 public class TextArea<J extends TextArea<J>>
         extends Component<IComponentHierarchyBase<?, ?>, TextAreaAttributes, GlobalFeatures, GlobalEvents, J>

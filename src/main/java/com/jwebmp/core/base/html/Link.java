@@ -29,35 +29,11 @@ import jakarta.validation.constraints.NotNull;
 import lombok.extern.java.Log;
 
 /**
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * The a tag is supported in all major browsers. Definition and Usage<p>
- * <p>
- * The a tag defines a hyperlink, which is used to link from one page to another.<p>
- * <p>
- * The most important attribute of the a element is the href attribute, which indicates the link’s destination.<p>
- * <p>
- * By default, links will appear as follows in all browsers:
- * <p>
- * <p>
- * An unvisited link is underlined and blue A visited link is underlined and purple An active link is underlined and red<p>
- * <p>
- * Tips and Notes<p>
- * <p>
- * Tip: The following attributes: hreflang, media, rel, target, and type cannot be present if the href attribute is not present.<p>
- * <p>
- * Tip: A linked page is normally displayed in the current browser window, unless you specify another target.<p>
- * <p>
- * Tip: Use CSS to style links. Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * In HTML 4.01, the a tag could be either a hyperlink or an anchor. In HTML5, the a tag is always a hyperlink, but if it has no href
- * attribute, it is only a placeholder for a hyperlink.<p>
- * <p>
- * HTML5 has some new attributes, and some HTML 4.01 attributes are no longer supported.<p>
+ * Renders an HTML {@code a} element. {@link #setDirectToAddress(String)} sets its hyperlink destination
+ * and {@link #setTargetFrameName(String)} sets the browsing context for navigation.
  *
- * @param <J>
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element">HTML Living Standard</a>
  * @author GedMarc
  */
 @Log
@@ -143,20 +119,18 @@ public class Link<J extends Link<J>> extends Component<GlobalChildren, LinkAttri
     }
 
     /**
-     * Returns the direct to address
-     * <p>
-     *
-     * @return The address redirecting to
+     * @return the destination assigned through the hyperlink API, or {@code null} if unset
      */
     public String getDirectToAddress() {
         return directToAddress;
     }
 
     /**
-     * Sets the address to direct to
-     * <p>
+     * Updates the link destination and the HTML {@code href} attribute.
      *
-     * @param directToAddress
+     * @param directToAddress the relative or absolute destination URL
+     * @return this link
+     * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#attr-a-href">HTML href attribute</a>
      */
     @SuppressWarnings("unchecked")
     @NotNull
@@ -167,20 +141,18 @@ public class Link<J extends Link<J>> extends Component<GlobalChildren, LinkAttri
     }
 
     /**
-     * Returns the current target frame name
-     * <p>
-     *
-     * @return The current target frame. Can be Null
+     * @return the browsing context target assigned through the hyperlink API, or {@code null} if unset
      */
     public String getTargetFrameName() {
         return targetFrameName;
     }
 
     /**
-     * Sets the target frame
-     * <p>
+     * Updates the browsing context target and the HTML {@code target} attribute.
      *
-     * @param targetFrameName The target frame
+     * @param targetFrameName a browsing context name or a keyword such as {@code _blank}
+     * @return this link
+     * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#attr-a-target">HTML target attribute</a>
      */
     @SuppressWarnings("unchecked")
     @NotNull

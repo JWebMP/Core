@@ -28,34 +28,16 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage &gt;p&lt;
- * <p>
- * The &gt;button&lt; tag defines a clickable button. &gt;p&lt;
- * <p>
- * Inside a &gt;button&lt; element you can put content, like text or images.<p>
- * This is the difference between this element and buttons created with the &gt;input&lt; element. &gt;p&lt;
- * <p>
- * Tip: Always specify the type attribute for a &gt;button&lt; element.<p>
- * Different browsers use different default types for the &gt;button&lt; element. Browser Support
- * <p>
- * Element &gt;button&lt; Yes Yes Yes Yes Yes &gt;p&lt;
- * <p>
- * Tips and Notes &gt;p&lt;
- * <p>
- * Note: If you use the &gt;button&lt; element in an HTML form, different browsers may submit different values.
- * <p>
- * Use &gt;input&lt; to create buttons in an HTML form.<p>
- * Differences Between HTML 4.01 and HTML5 &gt;p&lt; HTML5 has the following new attributes: autofocus, form, formaction, formenctype,
- * formmethod, formnovalidate, and formtarget. &gt;p&lt;
- * <p>
+ * Renders an HTML {@code button} with phrasing content as its label. Set the {@code type} attribute
+ * to choose the action, such as ordinary activation, form submission, or form reset.
  *
- * @param <C>
- * @param <J>
- * @param <A>
- * @param <F>
- * @param <E>
+ * @param <C> the supported child component type
+ * @param <A> the supported attribute enum
+ * @param <F> the supported feature type
+ * @param <E> the supported event type
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element">HTML Living Standard</a>
  * @author GedMarc
- * @since 2014/12/20
  */
 public class Button<
                 C extends GlobalChildren,

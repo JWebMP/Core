@@ -29,32 +29,11 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * <p>
- * The img tag is supported in all major browsers. Definition and Usage<p>
- * <p>
- * The img tag defines an image in an HTML page.<p>
- * <p>
- * The img tag has two required attributes: src and alt.<p>
- * <p>
- * Note: Images are not technically inserted into an HTML page, images are linked to HTML pages. The img tag creates a holding space for the referenced image.<p>
- * <p>
- * Tip: To link an image to another document, simply nest the img tag inside a tags. Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * <p>
- * The following attributes: align, border, hspace, longdesc, and vspace is not supported in HTML5.<p>
- * <p>
- * The following attributes: align, border, hspace, and vspace are deprecated in HTML 4.01. Differences Between HTML and XHTML<p>
- * <p>
- * In HTML the img tag has no end tag.<p>
- * <p>
- * In XHTML the img tag must be properly closed.<p>
- * <p>
+ * Renders an HTML {@code img} to embed an image. Use {@code src} for the resource URL and {@code alt}
+ * for the text alternative. This element is void and has no child content.
  *
- * @param <J>
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element">HTML Living Standard</a>
  * @author GedMarc
  */
 public class Image<J extends Image<J>> extends Component<NoChildren, ImageAttributes, GlobalFeatures, GlobalEvents, J>

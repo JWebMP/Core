@@ -26,33 +26,12 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;select&gt; element is used to create a drop-down list.<p>
- * <p>
- * The &lt;option&gt; tags inside the &lt;select&gt; element define the available options in the list.<p>
- * <p>
- * Browser Support<p>
- * <p>
- * Element
- * <p>
- * &lt;select&gt; Yes Yes Yes Yes Yes<p>
- * <p>
- * Tips and Notes
- * <p>
- * Tip: The &lt;select&gt; element is a form control and can be used in a form to collect user input.<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * HTML5 has added some new attributes.<p>
- * <p>
+ * Renders an HTML {@code select} form control with options and optional groups. Use {@link #setMultiple(boolean)}
+ * to control multi-selection.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element">HTML Living Standard</a>
  * @author GedMarc
- * @version 1.0
- * 		<p>
- * @since Mar 1, 2015
  */
 public class Select<J extends Select<J>> extends InputSelectType<J> implements GlobalChildren {
     /**

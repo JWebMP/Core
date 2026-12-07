@@ -33,44 +33,12 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 
 /**
- * Please note I have left out all the input type attributes that are not cross-browser - rather use the features available.<p>
- * <p>
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * The input tag is supported in all major browsers. Definition and Usage<p>
- * <p>
- * <p>
- * The input tag specifies an input field where the user can enter data.<p>
- * <p>
- * <p>
- * input elements are used within a form element to declare input controls that allow users to input data.<p>
- * <p>
- * <p>
- * An input field can vary in many ways, depending on the type attribute. Tips and Notes<p>
- * <p>
- * <p>
- * Note: The input element is empty, it contains attributes only.<p>
- * <p>
- * <p>
- * Tip: Use the label element to define labels for input elements. Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * <p>
- * The "align" attribute is not supported in HTML5.<p>
- * <p>
- * <p>
- * In HTML5, the input tag has several new attributes, and the type attribute has several new values. Differences Between HTML and XHTML<p>
- * <p>
- * <p>
- * In HTML, the input tag has no end tag.<p>
- * <p>
- * <p>
- * In XHTML, the input tag must be properly closed.<p>
- * <p>
+ * Renders an HTML {@code input} control. Its {@code type} controls the applicable attributes and
+ * browser validation rules. Use the typed subclasses for specific input states.
  *
- * @param <A> The attribute set for the input component
- * @param <J>
+ * @param <A> the supported attribute enum
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#the-input-element">HTML Living Standard</a>
  * @author GedMarc
  */
 public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, J>>
@@ -119,21 +87,19 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     /**
-     * Returns the input type of the input field
-     * <p>
-     *
-     * @return
+     * @return the configured input type, or {@code null} when this component declares no type
      */
     public final InputTypes getInputType() {
         return inputType;
     }
 
     /**
-     * Sets the input type of this field
-     * <p>
+     * Updates the component's input type and its HTML {@code type} attribute.
      *
-     * @param inputType
-     * @return
+     * @param inputType the input state to render
+     * @return this input
+     * @throws NullPointerException if {@code inputType} is {@code null}
+     * @see <a href="https://html.spec.whatwg.org/multipage/input.html#states-of-the-type-attribute">HTML input states</a>
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setInputType(InputTypes inputType) {
@@ -142,6 +108,12 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
         return (J) this;
     }
 
+    /**
+     * Sets the component identifier and uses that identifier as the input name.
+     *
+     * @param id the identifier to assign
+     * @return this input
+     */
     @Override
     @NotNull
     public @org.jspecify.annotations.NonNull J setID(String id) {
@@ -149,6 +121,12 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
         return super.setID(id);
     }
 
+    /**
+     * Sets the component name and both the HTML {@code name} and {@code id} attributes.
+     *
+     * @param name the submission name and rendered identifier
+     * @return this input
+     */
     @Override
     public @org.jspecify.annotations.NonNull J setName(String name) {
         addAttribute(GlobalAttributes.Name, name);
@@ -157,6 +135,9 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
         return super.setName(name);
     }
 
+    /**
+     * @return the HTML submission name, or the empty string if unset
+     */
     @NotNull
     @Override
     public String getName() {
@@ -164,9 +145,10 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     /**
-     * Sets this input as required in the form
+     * Adds the boolean HTML {@code required} attribute.
      *
-     * @return
+     * @return this input
+     * @see <a href="https://html.spec.whatwg.org/multipage/input.html#attr-input-required">HTML required attribute</a>
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setRequired() {
@@ -175,10 +157,10 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     /**
-     * Sets the minimum length of this input
+     * Writes the minimum text length to {@code minlength} and {@code data-minlength}.
      *
-     * @param minLength
-     * @return
+     * @param minLength the nonnegative minimum length for browser validation
+     * @return this input
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setMinimumLength(int minLength) {
@@ -188,10 +170,10 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     /**
-     * Sets the minimum length of this input
+     * Writes the minimum numeric value to {@code min} and {@code data-min}.
      *
-     * @param minimum
-     * @return
+     * @param minimum the lower bound for an input type that supports numeric limits
+     * @return this input
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setMinimum(int minimum) {
@@ -201,10 +183,10 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     /**
-     * Sets the minimum length of this input
+     * Writes the minimum numeric value to {@code min} and {@code data-min}.
      *
-     * @param minimum
-     * @return
+     * @param minimum the finite lower bound for an input type that supports numeric limits
+     * @return this input
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setMinimum(double minimum) {
@@ -214,10 +196,10 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     /**
-     * Sets the minimum length of this input
+     * Writes the maximum text length to {@code maxlength} and {@code data-maxlength}.
      *
-     * @param minLength
-     * @return
+     * @param minLength the nonnegative maximum length for browser validation
+     * @return this input
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setMaximumLength(int minLength) {
@@ -227,10 +209,10 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     /**
-     * Sets the minimum length of this input
+     * Writes the maximum numeric value to {@code max} and {@code data-max}.
      *
-     * @param max
-     * @return
+     * @param max the upper bound for an input type that supports numeric limits
+     * @return this input
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setMaximum(int max) {
@@ -240,10 +222,10 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     /**
-     * Sets the minimum length of this input
+     * Writes the maximum numeric value to {@code max} and {@code data-max}.
      *
-     * @param max
-     * @return
+     * @param max the finite upper bound for an input type that supports numeric limits
+     * @return this input
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setMaximum(double max) {
@@ -253,10 +235,11 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     /**
-     * Sets the place holder for this input
+     * Sets the hint shown by supported controls while empty.
      *
-     * @param placeholder
-     * @return
+     * @param placeholder the placeholder attribute value
+     * @return this input
+     * @see <a href="https://html.spec.whatwg.org/multipage/input.html#attr-input-placeholder">HTML placeholder attribute</a>
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setPlaceholder(String placeholder) {
@@ -265,10 +248,10 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     /**
-     * Sets the value attribute
+     * Sets the HTML {@code value} attribute.
      *
-     * @param value
-     * @return
+     * @param value the initial or submission value, depending on the input type
+     * @return this input
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setValue(String value) {
@@ -276,15 +259,20 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
         return (J) this;
     }
 
+    /**
+     * @return the stored HTML {@code value} attribute, or the empty string if unset
+     */
     public String getValue() {
         return getAttribute("value");
     }
 
     /**
-     * Sets the raw pattern for this input object if required
+     * Sets the HTML {@code pattern} attribute used by supported controls for browser validation.
      *
-     * @param pattern
-     * @return
+     * @param pattern the browser regular expression
+     * @param raw {@code true} to write the attribute directly, {@code false} to call {@link #setPattern(String)}
+     * @return this input
+     * @see <a href="https://html.spec.whatwg.org/multipage/input.html#attr-input-pattern">HTML pattern attribute</a>
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setPattern(String pattern, boolean raw) {
@@ -297,10 +285,10 @@ public class Input<A extends Enum<?> & AttributeDefinitions, J extends Input<A, 
     }
 
     /**
-     * Sets the pattern for this input object if required
+     * Sets the HTML {@code pattern} attribute.
      *
-     * @param angularPatternName
-     * @return
+     * @param angularPatternName the browser regular expression to write
+     * @return this input
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setPattern(String angularPatternName) {

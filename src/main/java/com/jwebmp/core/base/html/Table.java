@@ -26,26 +26,11 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * The table tag is supported in all major browsers. Definition and Usage<p>
- * <p>
- * The table tag defines an HTML table.<p>
- * <p>
- * An HTML table consists of the table element and one or more tr, th, and td elements.<p>
- * <p>
- * The tr element defines a table row, the th element defines a table header, and the td element defines a table cell.<p>
- * <p>
- * A more complex HTML table may also include caption, col, colgroup, thead, tfoot, and tbody elements. Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * HTML5 only supports the "border" attribute, and its value can be "1" or ""
- * .<p>
- * <p>
+ * Renders an HTML {@code table} for tabular data. Add rows and cells, with optional caption, header,
+ * body, and footer groups. The spacing and padding properties emit legacy attributes.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/tables.html#the-table-element">HTML Living Standard</a>
  * @author GedMarc
  */
 public class Table<J extends Table<J>>
@@ -59,22 +44,18 @@ public class Table<J extends Table<J>>
     }
 
     /**
-     * Returns the cell spacing
-     * <p>
-     *
-     * @return
+     * @return the legacy {@code cellspacing} value, or zero if unset
+     * @throws NumberFormatException if the attribute contains a non-integer value
      */
     public int getCellSpacing() {
         return getAttribute(TableAttributes.CellSpacing, 0);
     }
 
     /**
-     * Sets the cell spacing
-     * <p>
+     * Sets the legacy {@code cellspacing} attribute. Use CSS {@code border-spacing} for new markup.
      *
-     * @param cellSpacing
-     *
-     * @return
+     * @param cellSpacing the distance between cells in pixels
+     * @return this table
      */
     @SuppressWarnings("unchecked")
     @NotNull
@@ -84,22 +65,18 @@ public class Table<J extends Table<J>>
     }
 
     /**
-     * Returns the cell padding
-     * <p>
-     *
-     * @return
+     * @return the legacy {@code cellpadding} value, or zero if unset
+     * @throws NumberFormatException if the attribute contains a non-integer value
      */
     public int getCellPadding() {
-        return getAttribute(TableAttributes.CellSpacing, 0);
+        return getAttribute(TableAttributes.CellPadding, 0);
     }
 
     /**
-     * Sets the cell padding
-     * <p>
+     * Sets the legacy {@code cellpadding} attribute. Apply CSS {@code padding} to cells for new markup.
      *
-     * @param cellPadding
-     *
-     * @return
+     * @param cellPadding the distance in pixels between each cell border and its content
+     * @return this table
      */
     @SuppressWarnings("unchecked")
     @NotNull
