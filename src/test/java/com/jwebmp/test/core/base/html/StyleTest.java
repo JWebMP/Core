@@ -17,9 +17,9 @@
 package com.jwebmp.test.core.base.html;
 
 import com.jwebmp.core.base.html.Style;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * @author GedMarc
@@ -32,12 +32,12 @@ public class StyleTest {
      * Test of getCSS method, of class Style.
      */
     @Test
-    @Disabled
     public void testGetCSS() {
-        System.out.println("getCSS");
-        Style<?, ?> s = new Style<>();
-        s.setCSS(".class");
-        System.out.println(s.toString(true));
-        Assertions.assertEquals("" + "<style type=\"text/css\">.class</style>", s.toString(true));
+        String css = ".fixture { color: red; }";
+        Style<?, ?> style = new Style<>();
+        style.setCSS(css);
+
+        assertEquals(css, style.getCSS());
+        assertEquals("<style>" + css + "</style>", style.toString(true));
     }
 }

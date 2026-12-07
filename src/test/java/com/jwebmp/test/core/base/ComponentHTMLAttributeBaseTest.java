@@ -47,9 +47,16 @@ public class ComponentHTMLAttributeBaseTest {
     }
 
     @Test
-    public void testAddStyle() {
-        Div d = new Div();
-        d.addStyle("background-black");
-        System.out.println(d.toString(true));
+    public void rendersValidStyleDeclarationsAroundMalformedInput() {
+        var div = new Div<>();
+        assertSame(div, div.addStyle("color:red;background-black;background-image:url(https://example.test/image.png)"));
+
+        assertEquals("red", div.getStyles().get("color"));
+        assertEquals("url(https://example.test/image.png)", div.getStyles().get("background-image"));
+        assertEquals(2, div.getStyles().size());
+        String rendered = div.toString(true);
+        assertTrue(rendered.contains("color:red;"), rendered);
+        assertTrue(rendered.contains("background-image:url(https://example.test/image.png);"), rendered);
+        assertFalse(rendered.contains("background-black"), rendered);
     }
 }

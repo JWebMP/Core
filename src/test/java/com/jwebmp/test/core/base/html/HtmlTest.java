@@ -75,7 +75,7 @@ public class HtmlTest extends BaseTestClass {
         assertEquals(expResult, result);
 
         instance.setTiny(true);
-        expResult = "<!DOCTYPE html><html></html>";
+        expResult = "<!DOCTYPE html><html><head></head><body id=\"body\"></body></html>";
         result = instance.toString(true);
         System.out.println(instance.toString(true));
         assertEquals(expResult, result);
