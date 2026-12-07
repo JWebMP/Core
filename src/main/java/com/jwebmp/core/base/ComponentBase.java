@@ -165,7 +165,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @return a jQuery selector expression for the component ID, ending with a dot for chaining
      */
     @Override
     @NotNull
@@ -174,7 +174,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @return the rendering newline, or the empty string when compact rendering is enabled
      */
     @Override
     @NotNull
@@ -229,7 +229,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @return whether the component has been marked configured
      */
     @Override
     public boolean isConfigured() {
@@ -237,7 +237,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @param configured whether to mark the component configured
+     * @return this component
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -248,7 +249,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @return whether compact HTML rendering is enabled
      */
     @Override
     public boolean isTiny() {
@@ -256,7 +257,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @param tiny whether to emit compact HTML
+     * @return this component
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -267,7 +269,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @return whether the component is marked for an AJAX refresh
      */
     @Override
     public boolean isTouched() {
@@ -275,7 +277,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @param touched whether to mark the component for an AJAX refresh
+     * @return this component
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -401,7 +404,9 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @param text the builder whose current string content is copied
+     * @return this component
+     * @throws NullPointerException if text is null
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -412,7 +417,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @return the component type used by the framework
      */
     @NotNull
     @Override
@@ -505,7 +510,7 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @return whether the renderer has marked this component as a rendering entry point
      */
     @Override
     public boolean isStartOfRender() {
@@ -513,7 +518,8 @@ public class ComponentBase<J extends ComponentBase<J>> implements IComponentBase
     }
 
     /**
-     * {@inheritDoc}
+     * @param startOfRender whether to mark this component as a rendering entry point
+     * @return this component
      */
     @Override
     public @org.jspecify.annotations.NonNull J setStartOfRender(boolean startOfRender) {

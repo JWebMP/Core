@@ -145,7 +145,8 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @param tiny whether to use compact HTML for this component and its descendants
+     * @return this component
      */
     @Override
     @NotNull
@@ -171,7 +172,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @return CSS resource references required by the component hierarchy
      */
     @Override
     @NotNull
@@ -188,7 +189,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @return JavaScript resource references required by the component hierarchy
      */
     @Override
     @NotNull
@@ -459,7 +460,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @return the unique set containing this component and its descendants
      */
     @Override
     @NotNull
@@ -468,7 +469,8 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @param includeSelf whether to include this component
+     * @return the unique set of matching components in the hierarchy
      */
     @Override
     @NotNull
@@ -483,7 +485,10 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * Adds the descendants of this component to the supplied set.
+     *
+     * @param componentsToAddTo the mutable set to extend
+     * @return the supplied set
      */
     @Override
     @NotNull
@@ -499,7 +504,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @return the set of events registered throughout the component hierarchy
      */
     @Override
     @NotNull
@@ -530,7 +535,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @return the parent component, or {@code null} if the component has no parent
      */
     @Override
     public IComponentHierarchyBase<?, ?> getParent() {
@@ -690,7 +695,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @return the JavaScript variable declarations collected from the component hierarchy
      */
     @Override
     @NotNull
@@ -860,7 +865,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @return the script fragments collected from the component hierarchy and its features and events
      */
     @Override
     @NotNull
@@ -902,7 +907,8 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @param page the page to associate with the hierarchy, or {@code null} to reset the association
+     * @return this component
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -1133,7 +1139,10 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @param <T> the requested configuration type
+     * @param configurationType the class or interface used to filter configurations
+     * @param childrenHierarchy whether to include descendants as well as this component
+     * @return configurations assignable to the requested type
      */
     public <T> Set<T> getConfigurations(Class<T> configurationType, boolean childrenHierarchy) {
         Set<T> out = new LinkedHashSet<>();
@@ -1160,7 +1169,8 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * {@inheritDoc}
+     * @param renderChildren whether subsequent rendering includes this component's children
+     * @return this component
      */
     public @org.jspecify.annotations.NonNull J setRenderChildren(boolean renderChildren) {
         this.renderChildren = renderChildren;
