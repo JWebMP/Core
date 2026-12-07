@@ -24,11 +24,10 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Defines a java Applet tag
- * <p>
+ * Renders the obsolete HTML {@code applet} element for legacy markup. Represents legacy applet markup.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @since @version @author MMagon
  */
 public class Applet<J extends Applet<J>>

@@ -29,46 +29,12 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 import com.jwebmp.core.services.IHead;
 
 /**
- * The head tag for HTML
- * <p>
- * Definition and Usage
- * <p>
- * The &lt;head&gt; element is a container for all the head elements.<p>
- * <p>
- * The &lt;head&gt; element can include a title for the document, scripts, styles, meta information, and more.<p>
- * <p>
- * The following elements can go inside the &lt;head&gt; element:
- * <p>
- * <p>
- * &lt;title&gt; (this element is required in an HTML document)
- * <p>
- * &lt;style&gt;
- * <p>
- * &lt;base&gt;
- * <p>
- * &lt;link&gt;
- * <p>
- * &lt;meta&gt;
- * <p>
- * &lt;script&gt;
- * <p>
- * &lt;noscript&gt;
- * <p>
- * <p>
- * Browser Support Element &lt;head&gt; Yes Yes Yes Yes Yes<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * In HTML 4.01 the &lt;head&gt; element is required.<p>
- * <p>
- * In HTML5, the &lt;head&gt; element can be omitted. The following code will validate as HTML5:
- * <p>
- * <p>
+ * Renders an HTML {@code head} element. Contains document metadata including the title, links, styles and
+ * scripts.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/semantics.html#the-head-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author MMagon
- * <p>
- * <p>
  * @version 1.0
  * @since 2013/11/12
  */

@@ -24,10 +24,11 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * A basic div with the typed mostly taken care of
+ * Renders an HTML {@code div} element. Groups flow content using the general-purpose {@link Div} element with
+ * predefined type parameters.
  *
- * @param <J>
- * 		This type
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-div-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  */
 public class DivSimple<J extends DivSimple<J>>
         extends Div<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J> {

@@ -35,47 +35,10 @@ import lombok.extern.java.Log;
 import java.util.logging.Level;
 
 /**
- * The Base Component<p>
- * <p>
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * The script tag is supported in all major browsers. Definition and Usage<p>
- * <p>
- * The script tag is used to define a client-side script, such as a JavaScript.<p>
- * <p>
- * The script element either contains scripting statements, or it points to an external script file through the src attribute.<p>
- * <p>
- * Common uses for JavaScript are image manipulation, form validation, and dynamic changes of content.<p>
- * <p>
- * Tips and Notes<p>
- * <p>
- * Note: If the "src" attribute is present, the script element must be empty.<p>
- * <p>
- * Tip: Also look at the noscript element for users that have disabled scripts in their browser, or have a browser that doesn’t support client-side scripting.<p>
- * <p>
- * Note: There are several ways an external script can be executed:
- * <p>
- * <p>
- * If async="async": The script is executed asynchronously with the rest of the page (the script will be executed while the page continues the parsing) If async is not present and
- * defer="defer":
- * The<p>
- * script is executed when the page has finished parsing If neither async or defer is present: The script is fetched and executed immediately, before the browser continues parsing
- * the page<p>
- * <p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * <p>
- * The "type" attribute is required in HTML 4, but optional in HTML5.<p>
- * <p>
- * The "async" attribute is new in HTML5.<p>
- * <p>
- * The HTML 4.01 attribute: "xml:space", is not supported in HTML5.<p>
- * <p>
- * </p>
+ * Renders an HTML {@code script} element. Contains script data or references a script through {@code src}.
+ * Attributes such as {@code type}, {@code async}, and {@code defer} affect its processing.
  *
+ * @see <a href="https://html.spec.whatwg.org/multipage/scripting.html#the-script-element">HTML Living Standard</a>
  * @author MMagon
  * @version 1.0
  * @since 2013/11/12

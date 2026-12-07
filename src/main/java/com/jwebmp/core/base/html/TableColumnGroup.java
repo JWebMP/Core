@@ -24,24 +24,10 @@ import com.jwebmp.core.base.html.interfaces.events.NoEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;colgroup&gt; tag specifies a group of one or more columns in a table for formatting.<p>
- * <p>
- * The &lt;colgroup&gt; tag is useful for applying styles to entire columns, instead of repeating the styles for each cell, for each row.<p>
- * <p>
- * Note: The &lt;colgroup&gt; tag must be a child of a table element, after any &lt;caption&gt; elements and before any thead, tbody, tfoot, and tr elements.<p>
- * <p>
- * Tip: To define different properties to a column within a &lt;colgroup&gt;, use the col tag within the &lt;colgroup&gt; tag. Browser Support Element<p>
- * &lt;colgroup&gt; Yes Yes Yes Yes Yes<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * Most of the attributes in HTML 4.01 are not supported in HTML5.<p>
- * <p>
+ * Renders an HTML {@code colgroup} element. Groups columns in a table and can contain column elements.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/tables.html#the-colgroup-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @since 2014/12/20
  */

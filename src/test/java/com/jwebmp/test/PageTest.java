@@ -64,6 +64,15 @@ public class PageTest extends BaseTestClass {
     public PageTest() {}
 
     @Test
+    void compatibilityModeAccessorReadsTheUpdatedMetadataValue() {
+        var options = new Page<>().getOptions();
+        options.setCompatibilityMode(InternetExplorerCompatibilityMode.IE10);
+        assertEquals(InternetExplorerCompatibilityMode.IE10.getValue(), options.getCompatibilityMode(0));
+        options.setCompatibilityMode(InternetExplorerCompatibilityMode.IE9);
+        assertEquals(InternetExplorerCompatibilityMode.IE9.getValue(), options.getCompatibilityMode(0));
+    }
+
+    @Test
     public void testBlankPage() {
         Page<?> p = getInstance();
         System.out.println(p);

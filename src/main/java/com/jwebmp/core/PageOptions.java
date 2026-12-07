@@ -108,19 +108,17 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Returns the description of the page
-     *
-     * @return Meta The meta tag
+     * @return the page's {@code description} metadata element, or {@code null} when unset
      */
     public final Meta getDescription() {
         return descriptionMeta;
     }
 
     /**
-     * Sets the description of this page
+     * Creates the {@code description} metadata element or updates its content.
      *
-     * @param description
-     * 		The description of the page
+     * @param description the description to render in the metadata content attribute
+     * @return this page options object
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setDescription(String description) {
@@ -133,19 +131,17 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Returns the Application Name of the page
-     *
-     * @return Meta The meta tag
+     * @return the page's {@code application-name} metadata element, or {@code null} when unset
      */
     public final Meta getApplicationName() {
         return applicationNameMeta;
     }
 
     /**
-     * Sets the Application Name of this page
+     * Creates the {@code application-name} metadata element or updates its content.
      *
-     * @param applicationName
-     * 		The Application Name of the page
+     * @param applicationName the application name to render in the metadata content attribute
+     * @return this page options object
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setApplicationNameMeta(String applicationName) {
@@ -158,19 +154,17 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Returns the Application Name of the page
-     *
-     * @return Meta The meta tag
+     * @return the page's {@code generator} metadata element, or {@code null} when unset
      */
     public final Meta getGenerator() {
         return generatorMeta;
     }
 
     /**
-     * Sets the Generator of this page
+     * Creates the {@code generator} metadata element or updates its content.
      *
-     * @param Generator
-     * 		The Generator of the page
+     * @param Generator the generator identification to render in the metadata content attribute
+     * @return this page options object
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setGenerator(String Generator) {
@@ -183,19 +177,17 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Returns the Application Name of the page
-     *
-     * @return Meta The meta tag
+     * @return the page's {@code keywords} metadata element, or {@code null} when unset
      */
     public final Meta getKeywords() {
         return keywordsMeta;
     }
 
     /**
-     * Sets the Keywords of this page
+     * Creates the {@code keywords} metadata element or updates its content.
      *
-     * @param Keywords
-     * 		The Keywords of the page
+     * @param Keywords the comma-separated keywords to render in the metadata content attribute
+     * @return this page options object
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setKeywords(String Keywords) {
@@ -217,19 +209,17 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Returns the Application Name of the page
-     *
-     * @return Meta The meta tag
+     * @return the configured document title element, or {@code null} when unset
      */
     public final Title getTitle() {
         return title;
     }
 
     /**
-     * Sets the Title of this page
+     * Replaces the configured title with a new title element attached to this page.
      *
-     * @param Title
-     * 		The Title of the page
+     * @param Title the title text to render
+     * @return this page options object
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setTitle(String Title) {
@@ -239,10 +229,10 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Sets the Title of this page
+     * Assigns the supplied title element to this page.
      *
-     * @param Title
-     * 		The Title of the page
+     * @param Title the title element, or {@code null} to clear the configured title
+     * @return this page options object
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setTitle(Title Title) {
@@ -254,19 +244,17 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Returns the Application Name of the page
-     *
-     * @return Meta The meta tag
+     * @return the legacy browser compatibility metadata element, or {@code null} when unset
      */
     public final Meta getCompatibilityMode() {
         return httpEquivMeta;
     }
 
     /**
-     * Sets the Application Name of this page Null removes compatibility specification
+     * Creates or updates the legacy Internet Explorer compatibility metadata.
      *
-     * @param httpEquiv
-     * 		The Application Name of the page
+     * @param httpEquiv the compatibility mode, or {@code null} to clear the configured item
+     * @return this page options object
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setCompatibilityMode(InternetExplorerCompatibilityMode httpEquiv) {
@@ -281,23 +269,21 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Returns the Application Name of the page
-     *
-     * @param dummyInt
-     * 		Serves no function
-     *
-     * @return String The actual used compatibility mode
+     * @param dummyInt unused overload selector
+     * @return the content of the configured legacy compatibility metadata
+     * @throws NullPointerException if no compatibility metadata is configured
      */
     @SuppressWarnings("unused")
     public final String getCompatibilityMode(int dummyInt) {
-        return httpEquivMeta.getAttribute(MetaAttributes.Http_Equiv);
+        return httpEquivMeta.getAttribute(MetaAttributes.Content);
     }
 
     /**
-     * Sets the Icon in the browser address bar
+     * Replaces the favicon link and attempts to determine its media type from the supplied path.
      *
-     * @param favIconURL
-     * 		The path to the icon
+     * @param favIconURL the path or URL to render as the favicon link destination
+     * @return this page options object
+     * @throws NullPointerException if the path is null
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setFavIcon(String favIconURL) {
@@ -315,19 +301,15 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Returns the author
-     *
-     * @return
+     * @return the configured author metadata element, or {@code null} when unset
      */
     public Meta getAuthor() {
         return author;
     }
 
     /**
-     * Sets the author of this page
-     *
-     * @param author
-     * 		The author of this page
+     * @param author the author text to render in a new author metadata element
+     * @return this page options object
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setAuthor(String author) {
@@ -336,57 +318,36 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Returns the fav icon link
-     *
-     * @return
+     * @return the link configured by {@link #setFavIcon(String)}, or {@code null} when unset
      */
     public CSSLink getFavIconLink() {
         return favIconLink;
     }
 
     /**
-     * Returns the http-equiv meta tag
-     *
-     * @return
+     * @return the legacy browser compatibility metadata element, or {@code null} when unset
      */
     public Meta getHttpEquivMeta() {
         return httpEquivMeta;
     }
 
     /**
-     * Returns the Cache Control Meta Object
+     * Reports the stored cache-control reference. {@link #setCacheControl(CacheControl)} adds metadata directly to
+     *     the head.
      *
-     * @return
+     * @return the stored cache-control metadata reference, initially {@code null}
      */
     public Meta getCacheControl() {
         return cacheControl;
     }
 
     /**
-     * Sets the Cache Control.
-     * <p>
-     * <p>
-     * <p>
-     * HTTP 1.1. Allowed values = PUBLIC | PRIVATE | NO-CACHE | NO-STORE.<p>
-     * <p>
-     * Public - may be cached in public shared caches.<p>
-     * Private - may only be cached in private cache.<p>
-     * No-Cache - may not be cached.<p>
-     * No-Store - may be cached but not archived.<p>
-     * <p>
-     * The directive CACHE-CONTROL:NO-CACHE indicates cached information should not be used and instead requests should be forwarded to the origin server. This directive has the
-     * same semantics as
-     * the<p>
-     * PRAGMA:NO-CACHE.<p>
-     * <p>
-     * Clients SHOULD include both PRAGMA: NO-CACHE and CACHE-CONTROL: NO-CACHE when a no-cache request is sent to a server not known to be HTTP/1.1 compliant. Also see
-     * EXPIRES.<p>
-     * <p>
-     * Note: It may be better to specify cache commands in HTTP than in META statements, where they can influence more than the browser, but proxies and other intermediaries that
-     * may cache<p>
-     * information.
+     * Adds legacy cache-control metadata directly to the document head. The no-cache setting also adds pragma
+     *     metadata. Configure HTTP caching through the response headers.
      *
-     * @param enable
+     * @param enable the legacy cache directive
+     * @return this page options object
+     * @throws NullPointerException if the directive is null
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setCacheControl(CacheControl enable) {
@@ -418,19 +379,17 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Returns the Application Name of the page
-     *
-     * @return Meta The meta tag
+     * @return the configured base element, or {@code null} when unset
      */
     public final Base getBase() {
         return base;
     }
 
     /**
-     * Sets the Base of this page
+     * Assigns the base element to the page so its URL and target can be rendered in the head.
      *
-     * @param base
-     * 		The Base of the page
+     * @param base the base element, or {@code null} to clear the configured element
+     * @return this page options object
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setBase(Base base) {
@@ -442,48 +401,38 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Whether or not to dynamic render the requirements
-     *
-     * @return
+     * @return whether required assets are collected during page rendering, true by default
      */
     public boolean isDynamicRender() {
         return dynamicRender;
     }
 
     /**
-     * Whether or not to dynamic render the requirements
-     *
-     * @param dynamicRender
+     * @param dynamicRender whether to collect required assets during rendering
      */
     public void setDynamicRender(boolean dynamicRender) {
         this.dynamicRender = dynamicRender;
     }
 
     /**
-     * Whether or not to place the scripts in the head
-     *
-     * @return
+     * @return whether generated script links are placed in the head, false by default
      */
     public boolean isScriptsInHead() {
         return scriptsInHead;
     }
 
     /**
-     * Sets if scripts must be rendered in the head
-     *
-     * @param scriptsInHead
+     * @param scriptsInHead whether to place generated script links in the head
      */
     public void setScriptsInHead(boolean scriptsInHead) {
         this.scriptsInHead = scriptsInHead;
     }
 
     /**
-     * Sets the canonical meta head attribute to the given URL
+     * Adds a canonical link to the document head.
      *
-     * @param url
-     * 		The url
-     *
-     * @return This
+     * @param url the canonical URL to render
+     * @return this page options object
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setCanonicalLink(String url) {
@@ -540,9 +489,10 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Sets this icon (not-favicon) to the given url with the size
+     * Adds the Apple mobile web application metadata to the head.
      *
-     * @return This
+     * @param capable whether to emit the metadata value yes or no
+     * @return this page options object
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setAppleMobileAppCapable(boolean capable) {
@@ -554,11 +504,11 @@ public class PageOptions<J extends PageOptions<J>> extends JavaScriptPart<J> {
     }
 
     /**
-     * Sets the background translucent style (text white for apple devices. Background takes the color of the app
+     * Adds Apple mobile status-bar metadata to the head.
      *
-     * @param style
-     *
-     * @return
+     * @param style the status bar style value
+     * @return this page options object
+     * @throws NullPointerException if the style is null
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setAppleMobileStatusBarStyle(AppleMobileStatusBarStyles style) {

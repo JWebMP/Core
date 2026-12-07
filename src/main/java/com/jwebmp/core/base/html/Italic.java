@@ -28,38 +28,11 @@ import com.jwebmp.core.base.interfaces.IIcon;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;i;&gt; tag defines a part of text in an alternate voice or mood. The content of the &lt;i;&gt; tag is usually displayed in italic.<p>
- * <p>
- * The &lt;i;&gt; tag can be used to indicate a technical term, a phrase from another language, a thought, or a ship name, etc.<p>
- * <p>
- * Use the &lt;i;&gt; element only when there is not a more appropriate semantic element, such as:
- * <p>
- * <p>
- * &lt;em&gt; (emphasized text)
- * <p>
- * &lt;strong&gt; (important text)
- * <p>
- * &lt;mark&gt; (marked/highlighted text)
- * <p>
- * &lt;cite&gt; (the title of a work)
- * <p>
- * &lt;dfn&gt; (a definition term)
- * <p>
- * <p>
- * Browser Support Element<p>
- * &lt;i;&gt; Yes Yes Yes Yes Yes<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * In HTML 4.01, the &lt;i;&gt; tag was used to render text in italics. However, this is not necessarily the case with HTML5. Style sheets can be used to format the text inside the
- * &lt;i;&gt;
- * element.<p>
- * <p>
+ * Renders an HTML {@code i} element. Marks text in a distinct voice or category, such as a technical term or an
+ * idiom.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-i-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class Italic<J extends Italic<J>>

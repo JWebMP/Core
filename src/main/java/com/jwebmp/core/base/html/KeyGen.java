@@ -25,29 +25,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Keygen Object<p>
- * <p>
- * The Keygen Object is new in HTML5.<p>
- * <p>
- * The Keygen object represents an HTML &gt;keygen&lt; element.<p>
- * <p>
- * Note: The &gt;keygen&lt; element is not supported in Internet Explorer.<p>
- * <p>
- * Definition and Usage<p>
- * <p>
- * The &gt;keygen&lt; tag specifies a key-pair generator field used for forms.<p>
- * <p>
- * When the form is submitted, the private key is stored locally, and the public<p>
- * key is sent to the server. Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully<p>
- * supports the element. Element<p>
- * &gt;keygen&lt; 1.0 Not supported 1.0 1.2 3.0
- * <p>
- * <p>
+ * Renders the obsolete HTML {@code keygen} element for legacy markup. Represents the retired key generation form
+ * control.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
  * @since 2015/02/09

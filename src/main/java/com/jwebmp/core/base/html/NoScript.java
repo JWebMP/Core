@@ -26,21 +26,13 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &gt;noscript&lt; tag defines an alternate content for users that have disabled scripts in their browser or have a browser that doesn't support script.<p>
- * <p>
- * The &gt;noscript&lt; element can be used in both &gt;head&lt; and &gt;body&lt;
- * .<p>
- * <p>
- * When used inside the &gt;head&lt; element: &gt;noscript&lt; must contain &gt;link&lt;, &gt;style&lt;, and &gt;meta&lt; elements.<p>
- * <p>
- * The content inside the &gt;noscript&lt; element will be displayed if scripts are not supported, or are disabled in the user's browser.<p>
+ * Renders an HTML {@code noscript} element. Provides alternate content for parsing environments where scripting
+ * is disabled.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/scripting.html#the-noscript-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * <p>
  * @since Feb 9, 2015
  */
 public class NoScript<J extends NoScript<J>>

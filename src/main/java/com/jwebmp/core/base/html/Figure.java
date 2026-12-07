@@ -25,22 +25,11 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;figure&gt; tag specifies self-contained content, like illustrations, diagrams, photos, code listings, etc.
- * <p>
- * While the content of the &lt;figure&gt; element is related to the main flow, its position is independent of the main flow, and if removed it should not affect the flow of the
- * document. Browser
- * Support
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element. Element &lt;figure&gt; 6.0 9.0 4.0 5.0 11.1
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * The &lt;figure&gt; tag is new in HTML5.
- * <p>
+ * Renders an HTML {@code figure} element. Groups a self-contained illustration or example and may contain a
+ * figure caption.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-figure-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @since 2014/12/21
  */

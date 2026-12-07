@@ -26,8 +26,9 @@ import com.jwebmp.core.utilities.TextUtilities;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * Defines a basic comment line
+ * Renders an HTML comment. Supply comment text that conforms to the HTML comment syntax.
  *
+ * @see <a href="https://html.spec.whatwg.org/multipage/syntax.html#comments">HTML Living Standard</a>
  * @author GedMarc
  */
 public class Comment<J extends Comment<J>>

@@ -29,26 +29,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * bdi stands for Bi-directional Isolation.<p>
- * <p>
- * The &gt;bdi&lt; tag isolates a part of text that might be formatted in a<p>
- * different direction from other text outside it.<p>
- * <p>
- * This element is useful when embedding user-generated content with an unknown<p>
- * directionality. Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully<p>
- * supports the element. Element &gt;bdi&lt; 16.0 Not supported 10.0 Not<p>
- * supported Not supported<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The &gt;bdi&lt; tag is new in HTML5.<p>
+ * Renders an HTML {@code bdi} element. Isolates the directionality of text, such as a name whose writing
+ * direction is unknown.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-bdi-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class BiDirectionalIsolation<J extends BiDirectionalIsolation<J>>

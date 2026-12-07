@@ -24,21 +24,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The centerInstance tag is not supported in HTML5. Use CSS instead.
- * <p>
- * The centerInstance tag is used to centerInstance-align text.
- * <p>
- * Browser Support Yes Yes Yes Yes Yes
- * <p>
- * Differences Between HTML 4.01 and HT1ML5
- * <p>
- * The centerInstance tag is not supported in HTML5.
- * <p>
+ * Renders the obsolete HTML {@code center} element for legacy markup. Use CSS alignment when authoring new
+ * content.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class Center<J extends Center<J>>

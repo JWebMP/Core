@@ -26,24 +26,12 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;small&gt; tag defines smaller text (and other side comments)
- * .<p>
- * <p>
- * Browser Support<p>
- * Element<p>
- * <p>
- * &lt;small&gt; Yes Yes Yes Yes Yes<p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * NONE.<p>
+ * Renders an HTML {@code small} element. Marks side comments such as copyright, caveat, or legal text.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-small-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class SmallText<J extends SmallText<J>>

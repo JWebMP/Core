@@ -29,31 +29,10 @@ import lombok.extern.java.Log;
 import java.util.logging.Level;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;hr&gt; tag defines a thematic break in an HTML page (e.g. a shift of topic)
- * .<p>
- * <p>
- * The &lt;hr&gt; element is used to separate content (or define a change) in an HTML page. Browser Support Element<p>
- * &lt;hr&gt; Yes Yes Yes Yes Yes<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * In HTML5, the &lt;hr&gt; tag defines a thematic break.<p>
- * <p>
- * In HTML 4.01, the &lt;hr&gt; tag represents a horizontal rule.<p>
- * <p>
- * However, the &lt;hr&gt; tag may still be displayed as a horizontal rule in visual browsers, but is now defined in semantic terms, rather
- * than presentational terms.<p>
- * <p>
- * All the layout attributes are removed in HTML5. Use CSS instead. Differences Between HTML and XHTML<p>
- * <p>
- * In HTML, the &lt;hr&gt; tag has no end tag.<p>
- * <p>
- * In XHTML, the &lt;hr&gt; tag must be properly closed.<p>
- * <p>
+ * Renders an HTML {@code hr} element. Represents a thematic break within paragraph-level content.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-hr-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 @Log

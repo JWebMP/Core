@@ -27,23 +27,12 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The mark tag defines marked text.<p>
- * <p>
- * Use the mark tag if you want to highlight parts of your text. Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element. Element<p>
- * mark 6.0 9.0 4.0 5.0 11.1 Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The mark tag is new in HTML5.<p>
- * <p>
+ * Renders an HTML {@code mark} element. Highlights text because of its relevance in the current context.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-mark-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Feb 9, 2015
  */
 public class Marker<J extends Marker<J>>

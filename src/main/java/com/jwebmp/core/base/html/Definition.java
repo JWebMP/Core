@@ -29,25 +29,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;dfn&gt; tag represents the defining instance of a term in HTML.
- * <p>
- * The defining instance is often the first use of a term in a document.
- * <p>
- * The nearest parent of the &lt;dfn&gt; tag must also contain the definition/explanation for the term inside &lt;dfn&gt;.
- * <p>
- * The term inside the &lt;dfn&gt; tag can be any of the following:
- * <p>
- * Browser Support Element &lt;dfn&gt; Yes Yes Yes Yes Yes
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * NONE.
- * <p>
+ * Renders an HTML {@code dfn} element. Marks the term being defined by its surrounding content. A {@code title}
+ * can supply the defined term.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-dfn-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @since 2014/12/21
  */

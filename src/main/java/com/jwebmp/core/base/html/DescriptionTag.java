@@ -29,26 +29,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * &lt;p&gt;
- * <p>
- * The &lt;dt&gt; tag defines a term/name in a description list.<p>
- * &lt;p&gt;
- * <p>
- * The &lt;dt&gt; tag is used in conjunction with &lt;dl&gt; (defines a description list) and &lt;dd&gt; (describes each term/name). Browser Support Element<p>
- * &lt;dt&gt; Yes Yes Yes Yes Yes<p>
- * &lt;p&gt;
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * &lt;p&gt;
- * <p>
- * In HTML 4.01, the &lt;dt&gt; tag defines an item in a definition list.<p>
- * &lt;p&gt;
- * <p>
- * In HTML5, the &lt;dt&gt; tag defines a term/name in a description list.<p>
- * &lt;p&gt;
+ * Renders an HTML {@code dt} element. Supplies a term or name for the descriptions that follow in a description
+ * list.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-dt-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class DescriptionTag<J extends DescriptionTag<J>>

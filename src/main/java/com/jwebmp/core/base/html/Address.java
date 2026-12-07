@@ -28,34 +28,11 @@ import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 import java.io.Serializable;
 
 /**
- * <p>
- * Definition and Usage<p>
- * <p>
- * The &gt;address&lt; tag defines the contact information for the author/owner of a document or an article.<p>
- * <p>
- * If the &gt;address&lt; element is inside the &gt;body&lt; element, it represents contact information for the document.<p>
- * <p>
- * If the &gt;address&lt; element is inside an &gt;article&lt; element, it represents contact information for that article.<p>
- * <p>
- * The text in the &gt;address&lt; element usually renders in italic. Most browsers will add a line break before and after the address element.<p>
- * Browser Support Element &gt;address&lt; Yes Yes Yes Yes<p>
- * Yes
- * <p>
- * Tips and Notes
- * <p>
- * Tip: The &gt;address&lt; tag should NOT be used to describe a postal address, unless it is a part of the contact information.
- * <p>
- * Tip: The &gt;address&lt; element will typically be included along with other information in a &gt;footer&lt; element. Differences Between HTML 4.01 and HTML5
- * <p>
- * HTML 4.01 does not support the &gt;article&lt; tag, so in HTML 4.01 the &gt;address&lt; tag always defines the contact information of the document's author/owner. Global
- * Attributes
- * <p>
- * The &gt;address&lt; tag also supports the Global Attributes in HTML. Event Attributes
- * <p>
- * The &gt;address&lt; tag also supports the Event Attributes in HTML.
+ * Renders an HTML {@code address} element. Provides contact information for the nearest article or for the
+ * document body.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/sections.html#the-address-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author MMagon
  */
 public class Address<J extends Address<J>>

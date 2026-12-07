@@ -27,34 +27,15 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;div&gt; tag defines a division or a section in an HTML document.
- * <p>
- * The &lt;div&gt; tag is used to group block-elements to format them with CSS.<p>
- * Browser Support Element<p>
- * &lt;div&gt;
- * <p>
- * Yes<p>
- * Yes<p>
- * Yes<p>
- * Yes<p>
- * Yes<p>
- * <p>
- * Tips and Notes
- * <p>
- * Tip: The &lt;div&gt; element is very often used together with CSS, to layout a web page.
- * <p>
- * Note: By default, browsers always place a line break before and after the &lt;div&gt; element. However, this can be changed with CSS. Differences Between HTML 4.01 and HTML5
- * <p>
- * The align attribute not supported in HTML5.
- * <p>
+ * Renders an HTML {@code div} element. Groups flow content without additional semantics. Use a more specific
+ * element when one matches the content.
  *
- * @param <C> The Children Allowed
- * @param <A> The allowed attributes for the component
- * @param <F> The allowed features on the div type
- * @param <E> The allowed events
- * @param <J> The Clonable object
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-div-element">HTML Living Standard</a>
+ * @param <C> the supported child component type
+ * @param <A> the supported attribute type
+ * @param <F> the supported feature type
+ * @param <E> the supported event type
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class Div<

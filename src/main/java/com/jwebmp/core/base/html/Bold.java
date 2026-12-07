@@ -25,28 +25,10 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * The b tag is supported in all major browsers.<p>
- * <p>
- * Definition and Usage<p>
- * <p>
- * The b tag specifies bold text. Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * NONE. Tips and Notes<p>
- * <p>
- * Note: According to the HTML 5 specification, the b tag should be used as a LAST resort when no other tag is more appropriate. The HTML 5 specification states that headings
- * should be denoted with<p>
- * the h1 to h6 tags, emphasized text should be denoted with the em tag, important text should be denoted with the strong tag, and marked/highlighted text should use the mark
- * tag.<p>
- * <p>
- * Tip: You can also use the CSS "font-weight" property to set bold text.<p>
- * <p>
+ * Renders an HTML {@code b} element. Draws attention to text without assigning it additional importance.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-b-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class Bold<J extends Bold<J>> extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>

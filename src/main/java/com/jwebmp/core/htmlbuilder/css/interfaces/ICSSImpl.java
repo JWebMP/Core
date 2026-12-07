@@ -20,187 +20,139 @@ import java.util.Map;
 public interface ICSSImpl<A extends java.lang.annotation.Annotation, T extends CSSImplementationClass<A, T>>
         extends CSSImplementationClass<A, T> {
     /**
-     * Returns all the maps of the underlying objects
-     *
-     * @return
+     * @return a map of CSS declarations collected from the configured property groups
      */
     Map<StringBuilder, Object> getMap();
 
     /**
-     * Gets the background css
-     *
-     * @return
+     * @return the configuration for CSS background layers and color
      */
     @NotNull
     BackgroundCSSImpl getBackground();
 
     /**
-     * Sets the background object
-     *
-     * @param background
+     * @param background the replacement configuration for CSS background layers and color
      */
     void setBackground(BackgroundCSSImpl background);
 
     /**
-     * Returns dimension settings for the object
-     *
-     * @return
+     * @return the configuration for width, height and sizing limits
      */
     @NotNull
     HeightWidthCSSImpl getDimensions();
 
     /**
-     * Returns the margins
-     *
-     * @return
+     * @return the configuration for box margins
      */
     @NotNull
     MarginsCSSImpl getMargins();
 
     /**
-     * Returns the display
-     *
-     * @return
+     * @return the configuration for layout and display properties
      */
     @NotNull
     DisplayCSSImpl getDisplay();
 
     /**
-     * Returns the padding
-     *
-     * @return
+     * @return the configuration for box padding
      */
     @NotNull
     PaddingCSSImpl getPadding();
 
     /**
-     * Returns the text
-     *
-     * @return
+     * @return the configuration for text styling properties
      */
     @NotNull
     TextCSSImpl getText();
 
     /**
-     * Gets the border
-     *
-     * @return
+     * @return the configuration for box border properties
      */
     @NotNull
     BorderCSSImpl getBorder();
 
     /**
-     * @return
+     * @return the configuration for font properties
      */
     @NotNull
     FontsCSSImpl getFont();
 
     /**
-     * Returns the list
-     *
-     * @return
+     * @return the configuration for list marker properties
      */
     @NotNull
     ListCSSImpl getList();
 
     /**
-     * Returns the outline
-     *
-     * @return
+     * @return the configuration for outline properties
      */
     @NotNull
     OutlineCSSImpl getOutline();
 
     /**
-     * Returns the table
-     *
-     * @return
+     * @return the configuration for table layout and border-spacing properties
      */
     @NotNull
     TableCSSImpl getTable();
 
     /**
-     * Returns the animatable object
-     *
-     * @return
+     * @return the configuration for CSS animation properties
      */
     @NotNull
     AnimateCSSImpl getAnimatable();
 
     /**
-     * Sets animatable object
-     *
-     * @param animatable
+     * @param animatable the replacement configuration for CSS animation properties
      */
     void setAnimatable(AnimateCSSImpl animatable);
 
     /**
-     * Sets the table object
-     *
-     * @param table
+     * @param table the replacement configuration for table layout and border-spacing properties
      */
     void setTable(TableCSSImpl table);
 
     /**
-     * Sets the outline object
-     *
-     * @param outline
+     * @param outline the replacement configuration for outline properties
      */
     void setOutline(OutlineCSSImpl outline);
 
     /**
-     * Sets the list object
-     *
-     * @param list
+     * @param list the replacement configuration for list marker properties
      */
     void setList(ListCSSImpl list);
 
     /**
-     * Sets the font object
-     *
-     * @param font
+     * @param font the replacement configuration for font properties
      */
     void setFont(FontsCSSImpl font);
 
     /**
-     * Sets the border object
-     *
-     * @param border
+     * @param border the replacement configuration for box border properties
      */
     void setBorder(BorderCSSImpl border);
 
     /**
-     * Sets the text object
-     *
-     * @param text
+     * @param text the replacement configuration for text styling properties
      */
     void setText(TextCSSImpl text);
 
     /**
-     * Sets the padding object
-     *
-     * @param padding
+     * @param padding the replacement configuration for box padding
      */
     void setPadding(PaddingCSSImpl padding);
 
     /**
-     * Sets the display object
-     *
-     * @param display
+     * @param display the replacement configuration for layout and display properties
      */
     void setDisplay(DisplayCSSImpl display);
 
     /**
-     * Sets the margins object
-     *
-     * @param margins
+     * @param margins the replacement configuration for box margins
      */
     void setMargins(MarginsCSSImpl margins);
 
     /**
-     * Sets the dimensions object
-     *
-     * @param dimensions
+     * @param dimensions the replacement configuration for width, height and sizing limits
      */
     void setDimensions(HeightWidthCSSImpl dimensions);
 }

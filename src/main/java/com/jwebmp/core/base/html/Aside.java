@@ -26,29 +26,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The aside tag defines some content aside from the content it is placed in.<p>
- * <p>
- * The aside content should be related to the surrounding content. Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element.
- * <p>
- * Element aside 6.0 9.0 4.0 5.0 11.1
- * <p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The aside tag is new in HTML5. Tips and Notes<p>
- * <p>
- * Tip: The aside content could be placed as a sidebar in an article. Global Attributes<p>
- * <p>
- * The aside tag also supports the Global Attributes in HTML. Event Attributes<p>
- * <p>
- * The aside tag also supports the Event Attributes in HTML.<p>
+ * Renders an HTML {@code aside} element. Contains content related indirectly to the surrounding content, such as
+ * a sidebar.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/sections.html#the-aside-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author MMagon
  * @version 1.0
  * @since 2014/10/26

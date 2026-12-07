@@ -28,33 +28,12 @@ import lombok.extern.java.Log;
 import java.util.logging.Level;
 
 /**
- * The Base Component
- * <p>
+ * Renders an HTML {@code base} element. Sets the document's base URL or default navigation target. Use {@code
+ * href} and {@code target}.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/semantics.html#the-base-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author MMagon
- * <p>
- * <p>
- * <p>
- * Browser Support
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * The base tag is supported in all major browsers. Definition and Usage
- * <p>
- * <p>
- * The base tag specifies the base URL/target for all relative URLs in a<p>
- * document.<p>
- * <p>
- * There can be at maximum one base element in a document, and it must be<p>
- * inside the head element. Tips and Notes<p>
- * <p>
- * Tip: Put the base tag as the first element inside the head element, so<p>
- * that other elements in the head section uses the information from the base<p>
- * element.<p>
- * <p>
- * Note: If the base tag is present, it must have either an href attribute or<p>
- * a target attribute, or both.<p>
  * @version 1.0
  * @since 2013/11/12
  */

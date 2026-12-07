@@ -27,36 +27,10 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 
 /**
- * <p>
- * Definition and Usage<p>
- * <p>
- * The &gt;!DOCTYPE&lt; declaration must be the very first thing in your HTML<p>
- * document, before the &gt;html&lt; tag.<p>
- * <p>
- * The &gt;!DOCTYPE&lt; declaration is not an HTML tag; it is an instruction to<p>
- * the web browser about what version of HTML the page is written in.<p>
- * <p>
- * In HTML 4.01, the &gt;!DOCTYPE&lt; declaration refers to a DTD, because HTML<p>
- * 4.01 was based on SGML. The DTD specifies the rules for the markup language,
- * <p>
- * so that the browsers render the content<p>
- * correctly.<p>
- * <p>
- * HTML5 is not based on SGML, and therefore does not require a reference to a<p>
- * DTD.<p>
- * <p>
- * Tip: Always add the &gt;!DOCTYPE&lt; declaration to your HTML documents, so<p>
- * that the browser knows what type of document to expect.<p>
- * <p>
- * Browser Support Element<p>
- * &gt;!DOCTYPE&lt; Yes Yes Yes Yes Yes<p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * There are three different &gt;!DOCTYPE&lt; declarations in HTML 4.01. In<p>
- * HTML5 there is only one:
- * <p>
+ * Renders the document type declaration selected by the configured HTML version. Place the declaration ahead of
+ * the root document element.
  *
+ * @see <a href="https://html.spec.whatwg.org/multipage/syntax.html#the-doctype">HTML Living Standard</a>
  * @author MMagon
  * @version 1.0
  * @since 2014/10/26

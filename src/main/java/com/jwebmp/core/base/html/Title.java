@@ -25,27 +25,10 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * The page title tag<p>
- * <p>
- * <p>
- * Browser Support<p>
- * <p>
- * Internet Explorer Firefox Opera Google Chrome Safari<p>
- * <p>
- * The title tag is supported in all major browsers. Definition and Usage<p>
- * <p>
- * The title tag is required in all HTML documents and it defines the title of<p>
- * the document.<p>
- * <p>
- * The title element:
- * <p>
- * <p>
- * defines a title in the browser toolbar provides a title for the page when it<p>
- * is added to favorites displays a title for the page in search-engine results<p>
- * <p>
+ * Renders an HTML {@code title} element. Supplies the document title used by the browser and other user agents.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/semantics.html#the-title-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author MMagon
  * @version 1.0
  * @since 2013/11/12

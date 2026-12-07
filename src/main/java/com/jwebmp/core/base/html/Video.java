@@ -24,22 +24,13 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element.
- * <p>
- * Element &lt;video&gt; 4.0 9.0 3.5 4.0 10.5
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * The &lt;video&gt; tag is new in HTML5.<p>
- * <p>
+ * Renders an HTML {@code video} element. Embeds video. Configure a {@code src} URL or source children, plus
+ * attributes such as {@code poster} and {@code controls}.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/media.html#the-video-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
  * @since Mar 1, 2015
  */
 public class Video<J extends Video<J>>

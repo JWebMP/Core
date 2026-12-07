@@ -62,288 +62,202 @@ public class HeightWidthCSSImpl extends CSSImplementationAdapter<HeightWidthCSS,
     }
 
     /**
-     * Sets the height of an element
-     *
-     * @return
+     * @return the configured measurement for {@code height}, or {@code null} when unset
      */
     public MeasurementCSSImpl getHeight() {
         return height;
     }
 
     /**
-     * Sets the height of an element
-     *
-     * @param Height
+     * @param Height the measurement for {@code height}, or {@code null} to clear this value
      */
     public void setHeight(MeasurementCSSImpl Height) {
         height = Height;
     }
 
     /**
-     * Convenience method setting the inner HTML value - Default of Pixels
-     * <p>
-     *
-     * @param Width
-     * 		getWidth
+     * @param Width the {@code height} measurement in CSS pixels
      */
     public void setHeight(int Width) {
         setHeight(Width, MeasurementTypes.Pixels);
     }
 
     /**
-     * Convenience method setting the getWidth
-     * <p>
-     *
-     * @param Width
-     * 		The width to set
-     * @param measurementType
-     * 		The measurement type
+     * @param Width the numeric value for {@code height}
+     * @param measurementType the unit of the measurement
      */
     public void setHeight(int Width, MeasurementTypes measurementType) {
         setHeight(new MeasurementCSSImpl(Width, measurementType));
     }
 
     /**
-     * Sets the height of an element
-     *
-     * @return
+     * @return the configured keyword for {@code height}, or {@code null} when unset
      */
     public HeightSetting getHeight$() {
         return height$;
     }
 
     /**
-     * Sets the height of an element
-     *
-     * @param Height$
+     * @param Height$ the keyword for {@code height}, or {@code null} to clear this value
      */
     public void setHeight$(HeightSetting Height$) {
         height$ = Height$;
     }
 
     /**
-     * Sets the width of an element
-     *
-     * @return
+     * @return the configured measurement for {@code width}, or {@code null} when unset
      */
     public MeasurementCSSImpl getWidth() {
         return width;
     }
 
     /**
-     * Sets the width of an element
-     *
-     * @param Width
+     * @param Width the measurement for {@code width}, or {@code null} to clear this value
      */
     public void setWidth(MeasurementCSSImpl Width) {
         width = Width;
     }
 
     /**
-     * Convenience method setting the inner HTML value - Default of Pixels
-     * <p>
-     *
-     * @param Width
-     * 		getWidth
+     * @param Width the {@code width} measurement in CSS pixels
      */
     public void setWidth(int Width) {
         setWidth(Width, MeasurementTypes.Pixels);
     }
 
     /**
-     * Convenience method setting the getWidth
-     * <p>
-     *
-     * @param Width
-     * 		The width to set
-     * @param measurementType
-     * 		The measurement type
+     * @param Width the numeric value for {@code width}
+     * @param measurementType the unit of the measurement
      */
     public void setWidth(int Width, MeasurementTypes measurementType) {
         setWidth(new MeasurementCSSImpl(Width, measurementType));
     }
 
     /**
-     * Sets the width of an element
-     *
-     * @return
+     * @return the configured keyword for {@code width}, or {@code null} when unset
      */
     public WidthSetting getWidth$() {
         return width$;
     }
 
     /**
-     * Sets the width of an element
-     *
-     * @param Width$
+     * @param Width$ the keyword for {@code width}, or {@code null} to clear this value
      */
     public void setWidth$(WidthSetting Width$) {
         width$ = Width$;
     }
 
     /**
-     * Sets the min height of an element
-     *
-     * @return
+     * @return the configured measurement for {@code min-height}, or {@code null} when unset
      */
     public MeasurementCSSImpl getMinHeight() {
         return minHeight;
     }
 
     /**
-     * Sets the width of an element
-     *
-     * @param minHeight
+     * @param minHeight the measurement for {@code min-height}, or {@code null} to clear this value
      */
     public void setMinHeight(MeasurementCSSImpl minHeight) {
         this.minHeight = minHeight;
     }
 
     /**
-     * Convenience method setting the inner HTML value - Default of Pixels
-     * <p>
-     *
-     * @param Width
-     * 		getWidth
+     * @param Width the {@code min-height} measurement in CSS pixels
      */
     public void setMinHeight(int Width) {
         setMinHeight(Width, MeasurementTypes.Pixels);
     }
 
     /**
-     * Convenience method setting the getWidth
-     * <p>
-     *
-     * @param Width
-     * 		The width to set
-     * @param measurementType
-     * 		The measurement type
+     * @param Width the numeric value for {@code min-height}
+     * @param measurementType the unit of the measurement
      */
     public void setMinHeight(int Width, MeasurementTypes measurementType) {
         setMinHeight(new MeasurementCSSImpl(Width, measurementType));
     }
 
     /**
-     * Sets the max height of an element
-     *
-     * @return
+     * @return the configured measurement for {@code max-height}, or {@code null} when unset
      */
     public MeasurementCSSImpl getMaxHeight() {
         return maxHeight;
     }
 
     /**
-     * Sets the width of an element
-     *
-     * @param maxHeight
+     * @param maxHeight the measurement for {@code max-height}, or {@code null} to clear this value
      */
     public void setMaxHeight(MeasurementCSSImpl maxHeight) {
         this.maxHeight = maxHeight;
     }
 
     /**
-     * Convenience method setting the inner HTML value - Default of Pixels
-     * <p>
-     *
-     * @param Width
-     * 		getWidth
+     * @param Width the {@code max-height} measurement in CSS pixels
      */
     public void setMaxHeight(int Width) {
         setMaxHeight(Width, MeasurementTypes.Pixels);
     }
 
     /**
-     * Convenience method setting the getWidth
-     * <p>
-     *
-     * @param Width
-     * 		The width to set
-     * @param measurementType
-     * 		The measurement type
+     * @param Width the numeric value for {@code max-height}
+     * @param measurementType the unit of the measurement
      */
     public void setMaxHeight(int Width, MeasurementTypes measurementType) {
         setMaxHeight(new MeasurementCSSImpl(Width, measurementType));
     }
 
     /**
-     * Sets the min width of an element
-     *
-     * @return
+     * @return the configured measurement for {@code min-width}, or {@code null} when unset
      */
     public MeasurementCSSImpl getMinWidth() {
         return minWidth;
     }
 
     /**
-     * Sets the width of an element
-     *
-     * @param minWidth
+     * @param minWidth the measurement for {@code min-width}, or {@code null} to clear this value
      */
     public void setMinWidth(MeasurementCSSImpl minWidth) {
         this.minWidth = minWidth;
     }
 
     /**
-     * Convenience method setting the inner HTML value - Default of Pixels
-     * <p>
-     *
-     * @param Width
-     * 		getWidth
+     * @param Width the {@code min-width} measurement in CSS pixels
      */
     public void setMinWidth(int Width) {
         setMinWidth(Width, MeasurementTypes.Pixels);
     }
 
     /**
-     * Convenience method setting the getWidth
-     * <p>
-     *
-     * @param Width
-     * 		The width to set
-     * @param measurementType
-     * 		The measurement type
+     * @param Width the numeric value for {@code min-width}
+     * @param measurementType the unit of the measurement
      */
     public void setMinWidth(int Width, MeasurementTypes measurementType) {
         setMinWidth(new MeasurementCSSImpl(Width, measurementType));
     }
 
     /**
-     * Sets the max height of an element
-     *
-     * @return
+     * @return the configured measurement for {@code max-width}, or {@code null} when unset
      */
     public MeasurementCSSImpl getMaxWidth() {
         return maxWidth;
     }
 
     /**
-     * Sets the width of an element
-     *
-     * @param maxWidth
+     * @param maxWidth the measurement for {@code max-width}, or {@code null} to clear this value
      */
     public void setMaxWidth(MeasurementCSSImpl maxWidth) {
         this.maxWidth = maxWidth;
     }
 
     /**
-     * Convenience method setting the inner HTML value - Default of Pixels
-     * <p>
-     *
-     * @param Width
-     * 		getWidth
+     * @param Width the {@code max-width} measurement in CSS pixels
      */
     public void setMaxWidth(int Width) {
         setMaxWidth(Width, MeasurementTypes.Pixels);
     }
 
     /**
-     * Convenience method setting the getWidth
-     * <p>
-     *
-     * @param Width
-     * 		The width to set
-     * @param measurementType
-     * 		The measurement type
+     * @param Width the numeric value for {@code max-width}
+     * @param measurementType the unit of the measurement
      */
     public void setMaxWidth(int Width, MeasurementTypes measurementType) {
         setMaxWidth(new MeasurementCSSImpl(Width, measurementType));

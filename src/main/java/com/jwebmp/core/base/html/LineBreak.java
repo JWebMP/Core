@@ -24,28 +24,11 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;br&gt; tag inserts a single line break.<p>
- * <p>
- * The &lt;br&gt; tag is an empty tag which means that it has no end tag. Browser Support Element<p>
- * &lt;br&gt; Yes Yes Yes Yes Yes<p>
- * <p>
- * Tips and Notes<p>
- * <p>
- * Tip: The &lt;br&gt; tag is useful for writing addresses or poems.<p>
- * <p>
- * Note: Use the &lt;br&gt; tag to enter line breaks, not to separate paragraphs. Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * NONE. Differences Between HTML and XHTML<p>
- * <p>
- * In HTML, the &lt;br&gt; tag has no end tag.<p>
- * <p>
- * In XHTML, the &lt;br&gt; tag must be properly closed, like this: br
- * <p>
+ * Renders an HTML {@code br} element. Inserts a line break within text, such as between lines of an address or
+ * poem.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-br-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class LineBreak<J extends LineBreak<J>>

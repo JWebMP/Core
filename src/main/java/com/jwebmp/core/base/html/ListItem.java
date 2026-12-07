@@ -26,28 +26,11 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;li&gt; tag defines a list item.<p>
- * <p>
- * The &lt;li&gt; tag is used in ordered lists(&lt;ol&gt;), unordered lists (&lt;ul&gt;), and in menu lists (&lt;menu&gt;)
- * .<p>
- * Browser Support<p>
- * Element
- * <p>
- * &lt;li&gt; Yes Yes Yes Yes Yes<p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The "type" attribute is NOT supported in HTML5.<p>
- * s
- * <p>
- * The "value" attribute was deprecated in HTML 4.01, but IS supported in HTML5.<p>
- * Tips and Notes<p>
- * <p>
- * Tip: Use CSS to define the type of list.<p>
+ * Renders an HTML {@code li} element. Represents an item in a list. In an ordered list, {@code value} can assign
+ * its ordinal.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-li-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
  * @since forever

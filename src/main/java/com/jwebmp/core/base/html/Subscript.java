@@ -26,24 +26,11 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;sub&gt; tag defines subscript text.<p>
- * Subscript text appears half a character below the normal line, and is sometimes rendered in a smaller font.<p>
- * Subscript text can be used for chemical formulas, like H2O.
- * <p>
- * <p>
- * Tip: Use the &lt;sup&gt; tag to define superscripted text.<p>
- * Browser Support<p>
- * Element
- * <p>
- * &lt;sub&gt; Yes Yes Yes Yes Yes<p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * NONE.<p>
+ * Renders an HTML {@code sub} element. Identifies a typographical subscript that carries meaning, such as an
+ * index in a formula.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-sub-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
  * @since forever

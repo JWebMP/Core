@@ -26,26 +26,10 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &gt;kbd&lt; tag is a phrase tag. It defines keyboard input.<p>
- * <p>
- * Tip: This tag is not deprecated, but it is possible to achieve richer effect with CSS.<p>
- * <p>
- * All phrase tags: Tag Description<p>
- * &gt;em&lt; Renders as emphasized text<p>
- * &gt;strong&lt; Defines important text<p>
- * &gt;code&lt; Defines a piece of computer code<p>
- * &gt;samp&lt; Defines sample output from a computer program<p>
- * &gt;kbd&lt; Defines keyboard input<p>
- * &gt;var&lt; Defines a variable Browser Support Element<p>
- * &gt;kbd&lt; Yes Yes Yes Yes Yes
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * NONE.<p>
+ * Renders an HTML {@code kbd} element. Marks input supplied by a user, such as a keyboard command.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-kbd-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1
  * @since 2015/02/09

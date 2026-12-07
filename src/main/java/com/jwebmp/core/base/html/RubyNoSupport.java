@@ -25,32 +25,13 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;rp&gt; tag defines what to show if a browser does NOT support ruby annotations.<p>
- * <p>
- * Ruby annotations are used for East Asian typography, to show the pronunciation of East Asian characters.<p>
- * <p>
- * Use the &lt;rp&gt; tag together with the &lt;ruby&gt; and the &lt;rt&gt; tags: The &lt;ruby&gt; element consists of one or more characters that needs an
- * explanation/pronunciation, and an &lt;rt&gt;
- * <p>
- * element that gives that information, and an optional &lt;rp&gt; element that defines what to show for browsers that not support ruby annotations. Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element.<p>
- * <p>
- * &lt;rp&gt; 5.0 5.5 Not supported 5.0 15.0
- * <p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The &lt;rp&gt; tag is new in HTML5.<p>
+ * Renders an HTML {@code rp} element. Supplies fallback punctuation around ruby annotations for renderers
+ * without ruby support.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-rp-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
- * 		Not support in FireFox xD wait what??!? something in ie5 is not in firefox xD
  * @since Mar 1, 2015
  */
 public class RubyNoSupport<J extends RubyNoSupport<J>>

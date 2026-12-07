@@ -25,33 +25,12 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage<p>
- * <p>
- * The &lt;rt&gt; tag defines an explanation or pronunciation of characters (for East Asian typography) in a ruby annotation.<p>
- * <p>
- * Use the &lt;rt&gt; tag together with the &lt;ruby&gt; and the &lt;rp&gt; tags: The &lt;ruby&gt; element consists of one or more characters that needs an
- * explanation/pronunciation, and an &lt;rt&gt;
- * <p>
- * element that gives that information, and an optional &lt;rp&gt; element that defines what to show for browsers that not support ruby annotations. Browser Support<p>
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element.<p>
- * <p>
- * Element<p>
- * <p>
- * &lt;rt&gt; 5.0 5.5 Not supported 5.0 15.0
- * <p>
- * <p>
- * Differences Between HTML 4.01 and HTML5<p>
- * <p>
- * The &lt;rt&gt; tag is new in HTML5.<p>
- * <p>
+ * Renders an HTML {@code rt} element. Supplies the annotation for ruby base text.
  *
- * @param <J>
- *
+ * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-rt-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  * @version 1.0
- * 		<p>
- * 		Not support in FireFox xD wait what??!? something in ie5 is not in firefox xD
  * @since Mar 1, 2015
  */
 public class RubyTranslate<J extends RubyTranslate<J>>

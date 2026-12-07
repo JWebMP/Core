@@ -145,11 +145,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Overrides this and all below components to set tiny false
-     *
-     * @param tiny
-     * @return super.tiny
-     * @see ComponentEventBase#setTiny(boolean)
+     * {@inheritDoc}
      */
     @Override
     @NotNull
@@ -175,10 +171,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Adds in the JavaScript References for all the children
-     *
-     * @return
-     * @see ComponentThemeBase#getCssReferencesAll()
+     * {@inheritDoc}
      */
     @Override
     @NotNull
@@ -195,10 +188,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Adds in the JavaScript References for all the children
-     *
-     * @return
-     * @see ComponentThemeBase#getJavascriptReferencesAll()
+     * {@inheritDoc}
      */
     @Override
     @NotNull
@@ -434,10 +424,9 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Returns All the angular objects mapped to this component and its children
+     * Collects named data objects into this component's mutable object map.
      *
-     * @return A map of String,Object
-     * @see com.jwebmp.core.base.interfaces.IComponentHierarchyBase#getAngularObjectsAll()
+     * @return this component's object map populated with entries from the hierarchy
      */
     @Override
     public Map<String, Object> getAngularObjectsAll() {
@@ -449,10 +438,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Returns the children ArrayList of type Component
-     * <p>
-     *
-     * @return An array list of components
+     * @return the live child list, initialized to an empty mutable list when unset
      */
     @Override
     @NotNull
@@ -464,19 +450,16 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Sets the children of this object
+     * Replaces the child list directly. Use {@link #add(GlobalChildren)} to attach an individual child.
      *
-     * @param children The children set to apply
+     * @param children the list to store by reference, or {@code null} to reset the list
      */
     public void setChildren(List<C> children) {
         this.children = children;
     }
 
     /**
-     * Get an array list of all children and their children recursively Includes this object
-     * <p>
-     *
-     * @return A complete array list of all children at time of call
+     * {@inheritDoc}
      */
     @Override
     @NotNull
@@ -485,12 +468,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Get an array list of all children and their children recursively Excludes this object
-     * <p>
-     *
-     * @param includeSelf Whether or not to include this component
-     *                    <p>
-     * @return A complete array list of all children at time of call
+     * {@inheritDoc}
      */
     @Override
     @NotNull
@@ -505,16 +483,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Adds the children of this component onto the array list coming in
-     * <p>
-     * <p>
-     * <p>
-     *
-     * @param componentsToAddTo The component Array List to add to
-     *                          <p>
-     * @return original components added with
-     * <p>
-     * see com.jwebmp.core.base.interfaces.IComponentHierarchyBase#getChildrenHierarchy(Set ComponentHierarchyBase ?, ?, ?, ?, ? )
+     * {@inheritDoc}
      */
     @Override
     @NotNull
@@ -530,9 +499,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Returns a complete list of events
-     *
-     * @return A unique set of all events
+     * {@inheritDoc}
      */
     @Override
     @NotNull
@@ -549,10 +516,9 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Get the page this component exists on
-     * <p>
+     * Returns the associated page, creating a page and associating it with the hierarchy when unset.
      *
-     * @return A Page
+     * @return the page associated with this component
      */
     @Override
     @NotNull
@@ -564,9 +530,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Gets the parent of this hierarchy item
-     *
-     * @return The parent object
+     * {@inheritDoc}
      */
     @Override
     public IComponentHierarchyBase<?, ?> getParent() {
@@ -574,9 +538,10 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Sets the parent of this item
+     * Sets the parent reference. Child-list attachment is handled by the hierarchy's add and remove operations.
      *
-     * @param parent Sets the parent object
+     * @param parent the parent reference, or {@code null} to clear it
+     * @return this component
      */
     @Override
     @NotNull
@@ -682,10 +647,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Returns a complete list of all class names associated with this component
-     * <p>
-     *
-     * @return
+     * @return the live set of CSS class names, initialized to an empty insertion-ordered set when unset
      */
     @Override
     @NotNull
@@ -697,9 +659,8 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Sets the classes set
-     *
-     * @param classes a new set of classes
+     * @param classes the set to store by reference, or {@code null} to reset it
+     * @return this component
      */
     @NotNull
     @SuppressWarnings("unchecked")
@@ -729,10 +690,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * *
-     * Returns all the variables for all the components
-     *
-     * @return
+     * {@inheritDoc}
      */
     @Override
     @NotNull
@@ -751,9 +709,8 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Creates loading part objects that return an injected instance of the class associated to that part
-     *
-     * @return
+     * @param events requested loading events, unused by the base implementation
+     * @return {@code null} in the base implementation
      */
     @Override
     public IComponentHierarchyBase<C, ?> getLoadingPart(IEvent... events) {
@@ -903,10 +860,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Returns all the feature queries associated to this component and all its children
-     *
-     * @return
-     * @see ComponentFeatureBase#getQueriesAll()
+     * {@inheritDoc}
      */
     @Override
     @NotNull
@@ -948,11 +902,7 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * Sets the page this component belongs on.
-     * Null to reset the page hierarchy for all children
-     * <p>
-     *
-     * @param page A Page
+     * {@inheritDoc}
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -1166,6 +1116,9 @@ public class ComponentHierarchyBase<
 
     private Set<IConfiguration> configurations;
 
+    /**
+     * @return the live configuration set, initialized to an empty mutable set when unset
+     */
     @Override
     public Set<IConfiguration> getConfigurations() {
         if (configurations == null) {
@@ -1179,6 +1132,9 @@ public class ComponentHierarchyBase<
         return (J) this;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     public <T> Set<T> getConfigurations(Class<T> configurationType, boolean childrenHierarchy) {
         Set<T> out = new LinkedHashSet<>();
         if (childrenHierarchy) {
@@ -1197,19 +1153,14 @@ public class ComponentHierarchyBase<
     }
 
     /**
-     * if children should be rendered
-     *
-     * @return
+     * @return whether this component renders its children, true by default
      */
     public boolean isRenderChildren() {
         return renderChildren;
     }
 
     /**
-     * if children should be rendered
-     *
-     * @param renderChildren
-     * @return
+     * {@inheritDoc}
      */
     public @org.jspecify.annotations.NonNull J setRenderChildren(boolean renderChildren) {
         this.renderChildren = renderChildren;

@@ -26,24 +26,11 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;details&gt; tag specifies additional details that the user can view or hide on demand.
- * <p>
- * The &lt;details&gt; tag can be used to create an interactive widget that the user can open and close. Any sort of content can be put inside the &lt;details&gt; tag.
- * <p>
- * The content of a &lt;details&gt; element should not be visible unless the open attribute is set. Browser Support
- * <p>
- * The numbers in the table specify the first browser version that fully supports the element. Element &lt;details&gt; 12.0 Not supported Not supported 6.0 15.0
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * The &lt;details&gt; tag is new in HTML5. Tips and Notes
- * <p>
- * Tip: The &lt;summary&gt; tag is used to specify a visible heading for the details. The heading can be clicked to view/hide the details.
- * <p>
+ * Renders an HTML {@code details} element. Represents a disclosure widget. The boolean {@code open} attribute
+ * controls its initial expanded state.
  *
- * @param <J>
+ * @see <a href="https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element">HTML Living Standard</a>
+ * @param <J> the concrete component type used by fluent methods
  * @author GedMarc
  */
 public class Details<J extends Details<J>>
