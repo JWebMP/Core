@@ -24,8 +24,11 @@ import com.jwebmp.core.base.html.attributes.InputTypes;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * @param <J>
+ * Base component for an HTML {@code select} control. {@link #addOption(String, String)} inserts an option
+ * and {@link #setMultiple(boolean)} controls the {@code multiple} attribute.
  *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element">HTML Living Standard</a>
  * @author GedMarc
  */
 public class InputSelectType<J extends InputSelectType<J>> extends Input<InputButtonTypeAttributes, J> {
@@ -81,20 +84,18 @@ public class InputSelectType<J extends InputSelectType<J>> extends Input<InputBu
     }
 
     /**
-     * If the select input type is rendering as multiple
-     *
-     * @return
+     * @return whether multiple selection is enabled through {@link #setMultiple(boolean)}, false by default
      */
     public boolean isMultiple() {
         return multiple;
     }
 
     /**
-     * Sets if this select widget renders as multiple
+     * Adds or removes the boolean HTML {@code multiple} attribute.
      *
-     * @param multiple
-     *
-     * @return
+     * @param multiple {@code true} to allow more than one selection
+     * @return this control
+     * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#attr-select-multiple">HTML multiple attribute</a>
      */
     @SuppressWarnings("unchecked")
     @NotNull
@@ -102,6 +103,8 @@ public class InputSelectType<J extends InputSelectType<J>> extends Input<InputBu
         this.multiple = multiple;
         if (multiple) {
             addAttribute("multiple", "");
+        } else {
+            removeAttribute("multiple");
         }
         return (J) this;
     }

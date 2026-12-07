@@ -1,8 +1,8 @@
 # JWebMP Core
 
 [![Build](https://github.com/JWebMP/Core/actions/workflows/maven-publish.yml/badge.svg)](https://github.com/JWebMP/Core/actions/workflows/maven-publish.yml)
-[![Maven Central](https://img.shields.io/maven-central/v/com.jwebmp.core/jwebmp-core)](https://central.sonatype.com/artifact/com.jwebmp.core/jwebmp-core)
-[![Maven Snapshot](https://img.shields.io/nexus/s/com.jwebmp.core/jwebmp-core?server=https%3A%2F%2Foss.sonatype.org&label=Maven%20Snapshot)](https://oss.sonatype.org/content/repositories/snapshots/com/jwebmp/core/jwebmp-core/)
+[![Maven Central](https://img.shields.io/maven-central/v/com.jwebmp/jwebmp-core)](https://central.sonatype.com/artifact/com.jwebmp/jwebmp-core)
+[Development snapshots](https://maven.guiced.net/snapshots/com/jwebmp/jwebmp-core/2.0.3-SNAPSHOT/maven-metadata.xml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
 
 ![Java 25+](https://img.shields.io/badge/Java-25%2B-green)
@@ -16,7 +16,7 @@ The core defines the **HTML language in Java** — every HTML element, CSS prope
 
 Every component serves **dual purposes**:
 - **`toString(true)`** renders the component as **HTML** (with all queued CSS/JS) — use this for server-side rendering, template generation, or serving pages on the Vert.x router
-- **`toString()`** renders the component as **JSON** — use this for AJAX responses, API payloads, or any scenario where the component tree needs to be serialized
+- **`toJson()`** serializes the component as **JSON** for AJAX responses and API payloads.
 
 Pages can optionally be annotated with `@PageConfiguration` and served directly via the Vert.x HTTP server, or components can be used standalone to generate HTML/JSON without a server at all.
 
@@ -28,8 +28,8 @@ Built on [JWebMP Client](../client) · [Guiced](https://github.com/GuicedEE) · 
 
 ```xml
 <dependency>
-  <groupId>com.jwebmp.core</groupId>
-  <artifactId>core</artifactId>
+  <groupId>com.jwebmp</groupId>
+  <artifactId>jwebmp-core</artifactId>
 </dependency>
 ```
 
@@ -37,7 +37,7 @@ Built on [JWebMP Client](../client) · [Guiced](https://github.com/GuicedEE) · 
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("com.jwebmp.core:jwebmp-core:2.0.0-SNAPSHOT")
+implementation("com.jwebmp:jwebmp-core:2.0.2")
 ```
 </details>
 
@@ -46,11 +46,11 @@ implementation("com.jwebmp.core:jwebmp-core:2.0.0-SNAPSHOT")
 ## ✨ Features
 
 - **HTML language in Java** — the core defines the entire HTML5 element set as typed Java classes, along with CSS and JavaScript rendering rules, forming the foundation that all JWebMP plugins build on top of
-- **Dual rendering modes** — `toString(true)` produces full HTML with all CSS/JS assets; `toString()` produces JSON for AJAX/API consumption — same component tree, two output formats
+- **Rendering** uses `toString(true)` for HTML and `toJson()` for JSON.
 - **Complete HTML element library** — every HTML5 element (`Div`, `Span`, `Table`, `Form`, `Input`, `Select`, `Canvas`, `Video`, `Article`, `Section`, …) is a typed Java class with CRTP fluent API; child constraints are enforced at compile time
 - **Typed input elements** — `InputTextType`, `InputEmailType`, `InputNumberType`, `InputDateType`, `InputFileType`, `InputCheckBoxType`, `InputRadioType`, and 15 more — each with the correct HTML attributes
 - **Typed CSS builder** — annotation-driven CSS properties (`@CSS`) across 14 sub-packages: backgrounds, borders, colours, fonts, margins, padding, displays, lists, tables, text, outline, measurement, height/width, image — rendered inline or composed via `CSSPropertiesFactory`
-- **50+ server-driven event adapters** — `OnClickAdapter`, `OnChangeAdapter`, `OnSubmitAdapter`, `OnDragAdapter`, `OnKeyDownAdapter`, `OnMouseEnterAdapter`, and many more — each backed by a `ServiceLoader` SPI (`IOnClickService`, `IOnChangeService`, etc.). **Events must be their own named classes** — anonymous inner classes and lambdas are not supported because the framework relies on class identity for serialization and `ServiceLoader` discovery
+- **Server-driven events** use named adapters such as `ClickAdapter` with SPI extensions discovered through `ServiceLoader`.
 - **Page configurators (optional)** — `IPageConfigurator` SPI is an optional hook that modifies pages before rendering — use it to inject CSS links, JavaScript references, dynamic scripts, or top-shelf scripts in priority order; pages work perfectly fine without any configurators
 - **Render-ordering hooks** — `RenderBeforeLinks`, `RenderAfterLinks`, `RenderBeforeScripts`, `RenderAfterScripts`, `RenderBeforeDynamicScripts`, `RenderAfterDynamicScripts` — fine-grained control over asset insertion
 - **AJAX pipeline** — `AjaxCall`/`AjaxResponse` (from [jwebmp-client](../client)) carry event payloads and DOM update instructions; `Event` base class wires server handlers to browser events
@@ -69,13 +69,13 @@ implementation("com.jwebmp.core:jwebmp-core:2.0.0-SNAPSHOT")
 No server needed — just create components and render:
 
 ```java
-Page<?> page = new Page<>();
-Div<?, ?, ?> container = new Div<>();
-container.add(new Paragraph<>().setText("Welcome to JWebMP"));
+Page<?> page = new Page<>("Welcome");
+DivSimple<?> container = new DivSimple<>();
+container.add(new Paragraph<>("Welcome to JWebMP"));
 page.getBody().add(container);
 
 String html = page.toString(true);  // full HTML + queued CSS/JS
-String json = page.toString();      // JSON representation of the component tree
+String json = page.toJson();        // JSON representation of the component tree
 ```
 
 ### Optionally serve it with Guiced + Vert.x
@@ -114,15 +114,11 @@ IGuiceContext.instance().inject();
 Events **must be their own named classes** — define a top-level or static inner class:
 
 ```java
-public class ButtonClickEvent extends OnClickAdapter {
-
-    public ButtonClickEvent(Component component) {
-        super(component);
-    }
-
+public final class ButtonClickEvent extends ClickAdapter<ButtonClickEvent> {
     @Override
-    public void onClick(AjaxCall<?> call, AjaxResponse<?> response) {
-        response.addComponent(new Paragraph<>().setText("Clicked!"));
+    public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
+        response.addDataResponse("click-status", "Clicked!");
+        return Uni.createFrom().voidItem();
     }
 }
 ```
@@ -130,9 +126,9 @@ public class ButtonClickEvent extends OnClickAdapter {
 Then attach it to any component:
 
 ```java
-Div<?, ?, ?> button = new Div<>();
+var button = new Button<>();
 button.setText("Click me");
-button.addEvent(new ButtonClickEvent(button));
+button.addEvent(new ButtonClickEvent());
 page.getBody().add(button);
 ```
 
@@ -407,7 +403,7 @@ mvn -B -ntp -DskipTests package
 mvn -B -ntp verify
 ```
 
-Prerequisites: Java 25+, Maven 3.9+
+Prerequisites are Java 25 or newer and Maven 4.
 
 ## 🤝 Contributing
 

@@ -25,7 +25,11 @@ import com.jwebmp.core.base.html.interfaces.events.NoEvents;
 import com.jwebmp.core.base.servlets.enumarations.ComponentTypes;
 
 /**
- * @param <J>
+ * Renders an HTML {@code dl} for groups of names and values. Add {@code dt} and {@code dd} children
+ * to represent the terms and their descriptions.
+ *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-dl-element">HTML Living Standard</a>
  * @author GedMarc
  */
 public class DescriptionList<J extends DescriptionList<J>>

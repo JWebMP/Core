@@ -30,6 +30,21 @@ public class SelectTest {
     public SelectTest() {}
 
     @Test
+    void removesMultipleAttributeAfterDisablingIt() {
+        Select<?> select = new Select<>();
+        Assertions.assertFalse(select.isMultiple());
+        Assertions.assertFalse(select.toString(true).contains(" multiple"));
+
+        Assertions.assertSame(select, select.setMultiple(true));
+        Assertions.assertTrue(select.isMultiple());
+        Assertions.assertTrue(select.toString(true).contains(" multiple"));
+
+        Assertions.assertSame(select, select.setMultiple(false));
+        Assertions.assertFalse(select.isMultiple());
+        Assertions.assertFalse(select.toString(true).contains(" multiple"));
+    }
+
+    @Test
     public void testOptionGroups() {
         Select s = new Select();
         Option o = new Option("Option");

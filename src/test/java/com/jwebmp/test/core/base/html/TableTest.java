@@ -38,4 +38,16 @@ public class TableTest {
         System.out.println(t.toString(true));
         Assertions.assertEquals("<table cellspacing=\"0\" id=\"id\"></table>", t.toString(true));
     }
+
+    @Test
+    void readsAndRendersCellPaddingIndependentlyOfSpacing() {
+        Table<?> table = new Table<>();
+        Assertions.assertEquals(0, table.getCellPadding());
+        Assertions.assertSame(table, table.setCellSpacing(3).setCellPadding(7));
+        Assertions.assertEquals(3, table.getCellSpacing());
+        Assertions.assertEquals(7, table.getCellPadding());
+        String html = table.toString(true);
+        Assertions.assertTrue(html.contains("cellspacing=\"3\""), html);
+        Assertions.assertTrue(html.contains("cellpadding=\"7\""), html);
+    }
 }

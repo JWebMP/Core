@@ -30,43 +30,12 @@ import com.guicedee.modules.services.jsonrepresentation.json.StaticStrings;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * Definition and Usage
- * <p>
- * The &lt;form&gt; tag is used to create an HTML form for user input.<p>
- * <p>
- * The &lt;form&gt; element can contain one or more of the following form elements:
- * <p>
- * <p>
- * &lt;input&gt;
- * <p>
- * &lt;textarea&gt;
- * <p>
- * &lt;button&gt;
- * <p>
- * &lt;select&gt;
- * <p>
- * &lt;option&gt;
- * <p>
- * &lt;optgroup&gt;
- * <p>
- * &lt;fieldset&gt;
- * <p>
- * &lt;label&gt;
- * <p>
- * <p>
- * Browser Support Element &lt;form&gt; Yes Yes Yes Yes Yes
- * <p>
- * Differences Between HTML 4.01 and HTML5
- * <p>
- * HTML5 has added two new attributes: autocomplete and novalidate, and removed the accept attribute. Differences Between HTML and XHTML<p>
- * <p>
- * In XHTML, the name attribute is deprecated. Use the global id attribute instead.<p>
- * <p>
+ * Renders an HTML {@code form} that groups controls for submission. Use {@code action} and
+ * {@code method} to configure submission and {@link #setNoValidate(boolean)} to control browser validation.
  *
- * @param <J>
- *
+ * @param <J> the concrete component type used by fluent methods
+ * @see <a href="https://html.spec.whatwg.org/multipage/forms.html#the-form-element">HTML Living Standard</a>
  * @author GedMarc
- * @since forever
  */
 public class Form<J extends Form<J>> extends Component<FormChildren, FormAttributes, GlobalFeatures, GlobalEvents, J>
         implements ListItemChildren {
@@ -97,20 +66,15 @@ public class Form<J extends Form<J>> extends Component<FormChildren, FormAttribu
     }
 
     /**
-     * Returns the label
-     *
-     * @return
+     * @return the label rendered immediately before the form, or {@code null} if unset
      */
     public Label getLabel() {
         return label;
     }
 
     /**
-     * Sets the label
-     *
-     * @param label
-     *
-     * @return
+     * @param label the label to render immediately before the form, or {@code null} to clear it
+     * @return this form
      */
     @SuppressWarnings("unchecked")
     @NotNull
@@ -119,6 +83,13 @@ public class Form<J extends Form<J>> extends Component<FormChildren, FormAttribu
         return (J) this;
     }
 
+    /**
+     * Adds or removes the boolean HTML {@code novalidate} attribute.
+     *
+     * @param noValidate {@code true} to bypass browser constraint validation on submission
+     * @return this form
+     * @see <a href="https://html.spec.whatwg.org/multipage/forms.html#attr-form-novalidate">HTML novalidate attribute</a>
+     */
     @SuppressWarnings("unchecked")
     @NotNull
     public @org.jspecify.annotations.NonNull J setNoValidate(boolean noValidate) {
@@ -130,6 +101,12 @@ public class Form<J extends Form<J>> extends Component<FormChildren, FormAttribu
         return (J) this;
     }
 
+    /**
+     * Sets both the rendered identifier and the form name.
+     *
+     * @param id the identifier to assign
+     * @return this form
+     */
     @NotNull
     @Override
     public @org.jspecify.annotations.NonNull J setID(String id) {
@@ -137,12 +114,21 @@ public class Form<J extends Form<J>> extends Component<FormChildren, FormAttribu
         return super.setID(id);
     }
 
+    /**
+     * @return the HTML form name, or the empty string if unset
+     */
     @NotNull
     @Override
     public String getName() {
         return getAttribute(GlobalAttributes.Name);
     }
 
+    /**
+     * Sets the HTML {@code name} attribute and the component name.
+     *
+     * @param name the form name
+     * @return this form
+     */
     @NotNull
     @Override
     public @org.jspecify.annotations.NonNull J setName(@NotNull String name) {
