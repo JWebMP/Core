@@ -26,21 +26,41 @@ public enum PaddingSetting implements CSSEnumeration<PaddingSetting> {
      */
     Unset;
 
+    /**
+     * Returns the JavaScript style expression stored for this CSS enumeration.
+     *
+     * @return {@code style.padding}
+     */
     @Override
     public String getJavascriptSyntax() {
         return "style.padding";
     }
 
+    /**
+     * Returns the CSS version assigned to this enumeration by JWebMP.
+     *
+     * @return {@link CSSVersions#CSS3}
+     */
     @Override
     public CSSVersions getCSSVersion() {
         return CSSVersions.CSS3;
     }
 
+    /**
+     * Returns the value exposed by the CSS enumeration.
+     *
+     * @return the enum constant name converted to lowercase
+     */
     @Override
     public String getValue() {
         return name().toLowerCase();
     }
 
+    /**
+     * Returns the sentinel used to omit a declaration for this enumeration.
+     *
+     * @return {@link #Unset}
+     */
     @Override
     public PaddingSetting getDefault() {
         return Unset;

@@ -685,19 +685,19 @@ public abstract class ComponentHTMLBase<
     }
 
     /**
-     * if the tag should render at all
+     * Reports whether rendering includes this component's own markup tag.
      *
-     * @return
+     * @return {@code true} if tag rendering is enabled, its initial setting
      */
     public boolean isRenderTag() {
         return renderTag;
     }
 
     /**
-     * If the tag should render at all
+     * Controls whether rendering includes this component's own markup tag.
      *
-     * @param renderTag
-     * @return
+     * @param renderTag {@code true} to emit the tag or {@code false} to suppress it
+     * @return this component
      */
     public @org.jspecify.annotations.NonNull J setRenderTag(boolean renderTag) {
         this.renderTag = renderTag;

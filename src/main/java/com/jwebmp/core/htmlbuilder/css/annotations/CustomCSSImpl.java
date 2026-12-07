@@ -55,18 +55,16 @@ public class CustomCSSImpl implements CustomCSS {
     }
 
     /**
-     * Returns the value pairs
-     *
-     * @return
+     * @return the live array of custom name/value declarations, or {@code null} when unset
      */
     public NameValuePairCSSImpl[] getValue() {
         return value;
     }
 
     /**
-     * Returns the value pairs
+     * Replaces the declarations supplied for this custom CSS block.
      *
-     * @param value
+     * @param value the replacement array held by reference, or {@code null} to clear it
      */
     public void setValue(NameValuePairCSSImpl[] value) {
         this.value = value;

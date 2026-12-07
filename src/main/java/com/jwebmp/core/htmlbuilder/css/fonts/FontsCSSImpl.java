@@ -52,108 +52,84 @@ public class FontsCSSImpl extends CSSImplementationAdapter<FontsCSS, FontsCSSImp
     private Integer fontWeight$;
 
     /**
-     * Returns the font family assigned
-     *
-     * @return
+     * @return the configured font family, or {@code null} when unset
      */
     public FontFamilies getFontFamily() {
         return fontFamily;
     }
 
     /**
-     * Sets the font family
-     *
-     * @param fontFamily
+     * @param fontFamily the font family to store, or {@code null} to clear it
      */
     public void setFontFamily(FontFamilies fontFamily) {
         this.fontFamily = fontFamily;
     }
 
     /**
-     * Sets the font size
-     *
-     * @return
+     * @return the configured font-size measurement, or {@code null} when unset
      */
     public MeasurementCSSImpl getFontSize() {
         return fontSize;
     }
 
     /**
-     * Sets the font size
-     *
-     * @param fontSize
+     * @param fontSize the font-size measurement to store, or {@code null} to clear it
      */
     public void setFontSize(MeasurementCSSImpl fontSize) {
         this.fontSize = fontSize;
     }
 
     /**
-     * Set the font style
-     *
-     * @return
+     * @return the configured font style, or {@code null} when unset
      */
     public FontStyles getFontStyle() {
         return fontStyle;
     }
 
     /**
-     * Sets the font style
-     *
-     * @param fontStyle
+     * @param fontStyle the font style to store, or {@code null} to clear it
      */
     public void setFontStyle(FontStyles fontStyle) {
         this.fontStyle = fontStyle;
     }
 
     /**
-     * Sets the applicable font variant
-     *
-     * @return
+     * @return the configured font variant, or {@code null} when unset
      */
     public FontVariants getFontVariant() {
         return fontVariant;
     }
 
     /**
-     * Sets the font variant
-     *
-     * @param fontVariant
+     * @param fontVariant the font variant to store, or {@code null} to clear it
      */
     public void setFontVariant(FontVariants fontVariant) {
         this.fontVariant = fontVariant;
     }
 
     /**
-     * Sets the font weight
-     *
-     * @return
+     * @return the configured font-weight keyword, or {@code null} when unset
      */
     public FontWeights getFontWeight() {
         return fontWeight;
     }
 
     /**
-     * Sets the font weight
-     *
-     * @param fontWeight
+     * @param fontWeight the font-weight keyword to store, or {@code null} to clear it
      */
     public void setFontWeight(FontWeights fontWeight) {
         this.fontWeight = fontWeight;
     }
 
     /**
-     * Sets the font weight
-     *
-     * @return
+     * @return the configured numeric font weight, or {@code null} when unset
      */
     public int getFontWeight$() {
         return fontWeight$;
     }
 
     /**
-     * Sets the font weight
-     *
-     * @param fontWeight$
+     * @param fontWeight$ the numeric font weight to store, or {@code null} to clear it
      */
     public void setFontWeight$(Integer fontWeight$) {
         this.fontWeight$ = fontWeight$;

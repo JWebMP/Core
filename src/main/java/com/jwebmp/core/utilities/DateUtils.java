@@ -46,20 +46,19 @@ public class DateUtils {
     }
 
     /**
-     * Returns the end of time specified time
-     * <p>
-     * Default 2999/12/31 11:59:59
+     * Returns the shared end-of-time date. Its initial value is parsed from {@code 2999/12/31 11:59:59} in the
+     *     default time zone.
      *
-     * @return
+     * @return the live configured date, or {@code null} after being set to null
      */
     public static Date getEndOfTime() {
         return EndOfTime;
     }
 
     /**
-     * Sets the end of time
+     * Replaces the shared end-of-time date.
      *
-     * @param endOfTime
+     * @param endOfTime the date to retain by reference, which may be {@code null}
      */
     public static void setEndOfTime(Date endOfTime) {
         EndOfTime = endOfTime;

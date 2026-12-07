@@ -69,215 +69,126 @@ public class PaddingCSSImpl extends CSSImplementationAdapter<PaddingCSS, Padding
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code padding-right}, or {@code null} when unset
      */
     public MeasurementCSSImpl getPaddingRight() {
         return paddingRight;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     * <p>
-     *
-     * @param paddingRight
+     * @param paddingRight the measurement for {@code padding-right} to store, or {@code null} to clear it
      */
     public void setPaddingRight(MeasurementCSSImpl paddingRight) {
         this.paddingRight = paddingRight;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code padding-right}, or {@code null} when unset
      */
     public PaddingSetting getPaddingRight$() {
         return paddingRight$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     * <p>
-     *
-     * @param paddingRight$
+     * @param paddingRight$ the keyword for {@code padding-right} to store, or {@code null} to clear it
      */
     public void setPaddingRight$(PaddingSetting paddingRight$) {
         this.paddingRight$ = paddingRight$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code padding-left}, or {@code null} when unset
      */
     public MeasurementCSSImpl getPaddingLeft() {
         return paddingLeft;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     * <p>
-     *
-     * @param paddingLeft
+     * @param paddingLeft the measurement for {@code padding-left} to store, or {@code null} to clear it
      */
     public void setPaddingLeft(MeasurementCSSImpl paddingLeft) {
         this.paddingLeft = paddingLeft;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code padding-left}, or {@code null} when unset
      */
     public PaddingSetting getPaddingLeft$() {
         return paddingLeft$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     * <p>
-     *
-     * @param paddingLeft$
+     * @param paddingLeft$ the keyword for {@code padding-left} to store, or {@code null} to clear it
      */
     public void setPaddingLeft$(PaddingSetting paddingLeft$) {
         this.paddingLeft$ = paddingLeft$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code padding-top}, or {@code null} when unset
      */
     public MeasurementCSSImpl getPaddingTop() {
         return paddingTop;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     * <p>
-     *
-     * @param paddingTop
+     * @param paddingTop the measurement for {@code padding-top} to store, or {@code null} to clear it
      */
     public void setPaddingTop(MeasurementCSSImpl paddingTop) {
         this.paddingTop = paddingTop;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code padding-top}, or {@code null} when unset
      */
     public PaddingSetting getPaddingTop$() {
         return paddingTop$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @param paddingTop$
+     * @param paddingTop$ the keyword for {@code padding-top} to store, or {@code null} to clear it
      */
     public void setPaddingTop$(PaddingSetting paddingTop$) {
         this.paddingTop$ = paddingTop$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code padding-bottom}, or {@code null} when unset
      */
     public MeasurementCSSImpl getPaddingBottom() {
         return paddingBottom;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @param paddingBottom
+     * @param paddingBottom the measurement for {@code padding-bottom} to store, or {@code null} to clear it
      */
     public void setPaddingBottom(MeasurementCSSImpl paddingBottom) {
         this.paddingBottom = paddingBottom;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code padding-bottom}, or {@code null} when unset
      */
     public PaddingSetting getPaddingBottom$() {
         return paddingBottom$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @param paddingBottom$
+     * @param paddingBottom$ the keyword for {@code padding-bottom} to store, or {@code null} to clear it
      */
     public void setPaddingBottom$(PaddingSetting paddingBottom$) {
         this.paddingBottom$ = paddingBottom$;
     }
 
     /**
-     * Shorthand for getPadding
-     *
-     * @return
+     * @return the configured configuration for the {@code padding} shorthand, or {@code null} when unset
      */
     public PaddingImpl getPadding() {
         return padding;
     }
 
     /**
-     * Set the shorthand for the margin.
-     * <p>
-     * If the margin property has four values:
-     * <p>
-     * <p>
-     * margin: 25px 50px 75px 100px;
-     * <p>
-     * top margin is 25px
-     * <p>
-     * right margin is 50px
-     * <p>
-     * bottom margin is 75px
-     * <p>
-     * left margin is 100px
-     * <p>
-     * <p>
-     * If the margin property has three values:
-     * <p>
-     * <p>
-     * margin: 25px 50px 75px;
-     * <p>
-     * top margin is 25px
-     * <p>
-     * right and left margins are 50px
-     * <p>
-     * bottom margin is 75px
-     * <p>
-     * <p>
-     * If the margin property has two values:
-     * <p>
-     * <p>
-     * margin: 25px 50px;
-     * <p>
-     * top and bottom margins are 25px
-     * <p>
-     * right and left margins are 50px
-     * <p>
-     * <p>
-     * If the margin property has one value:
-     * <p>
-     * <p>
-     * margin: 25px;
-     * <p>
-     * all four margins are 25px
-     *
-     * @param Padding
+     * @param Padding the configuration for the {@code padding} shorthand to store, or {@code null} to clear it
      */
     public void setPadding(PaddingImpl Padding) {
         padding = Padding;

@@ -184,10 +184,9 @@ public class ComponentHTMLAttributeBase<
     }
 
     /**
-     * Returns if this component should render for the ID attribute
-     * <p>
+     * Reports whether the component can emit its HTML identifier.
      *
-     * @return
+     * @return {@code true} when ID rendering is enabled and the component is not a {@link NoIDTag}
      */
     @SuppressWarnings("all")
     public boolean isRenderIDAttibute() {
@@ -441,9 +440,10 @@ public class ComponentHTMLAttributeBase<
     }
 
     /**
-     * @param attributeValue The decoded value to Return
-     *                       <p>
-     * @return
+     * Reads an attribute by its stored name.
+     *
+     * @param attributeValue the attribute name
+     * @return the stored string, or an empty string when it is absent or empty
      */
     @Override
     public String getAttribute(String attributeValue) {
@@ -455,10 +455,12 @@ public class ComponentHTMLAttributeBase<
     }
 
     /**
-     * @param attributeValue The decoded value to Return
-     * @param uselessInt     A useless parameter purely to return the type integer
-     *                       <p>
-     * @return
+     * Reads the stored attribute as a number and truncates any decimal fraction.
+     *
+     * @param attributeValue the attribute key
+     * @param uselessInt a type marker used to select this overload, whose value is ignored
+     * @return the integer, or {@code null} if the stored value is absent or empty
+     * @throws NumberFormatException if a nonempty value cannot be parsed
      */
     @Override
     public Integer getAttribute(String attributeValue, Integer uselessInt) {
@@ -470,10 +472,13 @@ public class ComponentHTMLAttributeBase<
     }
 
     /**
-     * @param attributeValue The decoded value to Return
-     * @param uselessInt     A useless parameter purely to return the type Boolean
-     *                       <p>
-     * @return
+     * Reads the stored attribute as a boolean. The converter accepts values such as {@code true}, {@code yes},
+     *     {@code on} and {@code 1} and their false equivalents.
+     *
+     * @param attributeValue the attribute key
+     * @param uselessInt a type marker used to select this overload, whose value is ignored
+     * @return the parsed flag, {@code null} for an absent or empty value, or the converter's configured fallback
+     *     for unrecognized input
      */
     @Override
     public Boolean getAttribute(String attributeValue, Boolean uselessInt) {
@@ -669,6 +674,11 @@ public class ComponentHTMLAttributeBase<
         return (J) this;
     }
 
+    /**
+     * Returns the attribute values that take precedence during rendering. The first call creates an empty map.
+     *
+     * @return the live override map keyed by attribute name
+     */
     public Map<String, String> getOverrideAttributes() {
         if (overrideAttributes == null) {
             overrideAttributes = new HashMap<>();
@@ -676,6 +686,12 @@ public class ComponentHTMLAttributeBase<
         return overrideAttributes;
     }
 
+    /**
+     * Replaces the map of attribute overrides retained by this component.
+     *
+     * @param overrideAttributes the replacement map held by reference, or {@code null} to reset it
+     * @return this component
+     */
     public ComponentHTMLAttributeBase<A, F, E, J> setOverrideAttributes(Map<String, String> overrideAttributes) {
         this.overrideAttributes = overrideAttributes;
         return this;
@@ -686,6 +702,12 @@ public class ComponentHTMLAttributeBase<
         return (J) this;
     }
 
+    /**
+     * Updates the component name and its rendered {@code name} attribute.
+     *
+     * @param name the new name, or {@code null} or an empty string to remove the attribute
+     * @return this component
+     */
     @Override
     public @org.jspecify.annotations.NonNull J setName(String name) {
         if (!Strings.isNullOrEmpty(name)) {

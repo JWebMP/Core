@@ -212,9 +212,7 @@ public class CSSBlock {
     }
 
     /**
-     * Gets the block ID's that are currently linked
-     *
-     * @return
+     * @return the stored list of linked block identifiers
      */
     public List<String> getLinkedBlocks() {
         return linkedBlocks;
@@ -278,18 +276,16 @@ public class CSSBlock {
     }
 
     /**
-     * Sets the ID of the block to be built
-     *
-     * @param idOfBlock
+     * @param idOfBlock the replacement identifier used for this CSS block
      */
     public void setIdOfBlock(String idOfBlock) {
         this.idOfBlock = idOfBlock;
     }
 
     /**
-     * Sets the block ID's that are linked to this block
+     * Replaces the linked block identifiers held by this block.
      *
-     * @param linkedBlocks
+     * @param linkedBlocks the replacement list, which is stored by reference
      */
     public void setLinkedBlocks(List<String> linkedBlocks) {
         this.linkedBlocks = linkedBlocks;
@@ -385,36 +381,28 @@ public class CSSBlock {
     }
 
     /**
-     * Gets this Master block's Type
-     *
-     * @return
+     * @return the selector type assigned to this block
      */
     public CSSTypes getBlockType() {
         return blockType;
     }
 
     /**
-     * Sets this Block Type
-     *
-     * @param blockType
+     * @param blockType the replacement selector type for this block
      */
     public void setBlockType(CSSTypes blockType) {
         this.blockType = blockType;
     }
 
     /**
-     * Sets how this block is identified
-     *
-     * @return
+     * @return the structured selector stored on this block
      */
     public CSSBlockIdentifier getBlockIdentifer() {
         return blockIdentifer;
     }
 
     /**
-     * Sets how this block is identified
-     *
-     * @param blockIdentifer
+     * @param blockIdentifer the replacement structured selector
      */
     public void setBlockIdentifer(CSSBlockIdentifier blockIdentifer) {
         this.blockIdentifer = blockIdentifer;

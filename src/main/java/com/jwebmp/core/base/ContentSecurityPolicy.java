@@ -93,6 +93,14 @@ public class ContentSecurityPolicy extends DivSimple<ContentSecurityPolicy>
         }
     }
 
+    /**
+     * Serializes a nonempty set of content security policy tokens in iteration order, separated by spaces.
+     *
+     * @param set the policy tokens to concatenate
+     * @return a new buffer containing the joined tokens
+     * @throws StringIndexOutOfBoundsException if the set is empty
+     * @throws NullPointerException if the set is null
+     */
     public StringBuilder setToList(Set<String> set) {
         StringBuilder output = new StringBuilder();
         set.forEach(s -> output.append(s).append(STRING_SPACE));

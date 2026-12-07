@@ -139,6 +139,11 @@ public class Page<J extends Page<J>> extends Html<PageChildren, J> implements IP
         // Interception Marker
     }
 
+    /**
+     * Returns the page body, creating a default body if unset.
+     *
+     * @return the current body component
+     */
     public Body<?, ?> getBody() {
         return (Body<?, ?>) super.getBody();
     }

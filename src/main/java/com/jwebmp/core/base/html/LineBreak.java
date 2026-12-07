@@ -45,10 +45,9 @@ public class LineBreak<J extends LineBreak<J>>
     }
 
     /**
-     * Returns the instance of a line break
-     * <p>
+     * Returns the shared line-break component.
      *
-     * @return
+     * @return the shared {@code br} element
      */
     public static LineBreak getLineBreak() {
         return LineBreak.br;

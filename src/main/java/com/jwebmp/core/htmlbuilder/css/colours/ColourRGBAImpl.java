@@ -37,21 +37,45 @@ public class ColourRGBAImpl implements ColourRGBA {
         return 0.0;
     }
 
+    /**
+     * Assigns the red component without normalizing it.
+     *
+     * @param red the color component, normally from 0 through 255
+     * @return this RGBA color
+     */
     public ColourRGBAImpl setRed(int red) {
         this.red = red;
         return this;
     }
 
+    /**
+     * Assigns the green component without normalizing it.
+     *
+     * @param green the color component, normally from 0 through 255
+     * @return this RGBA color
+     */
     public ColourRGBAImpl setGreen(int green) {
         this.green = green;
         return this;
     }
 
+    /**
+     * Assigns the blue component without normalizing it.
+     *
+     * @param blue the color component, normally from 0 through 255
+     * @return this RGBA color
+     */
     public ColourRGBAImpl setBlue(int blue) {
         this.blue = blue;
         return this;
     }
 
+    /**
+     * Assigns the alpha component without normalizing it.
+     *
+     * @param alpha the opacity, normally between 0 and 1 inclusive
+     * @return this RGBA color
+     */
     public ColourRGBAImpl setAlpha(double alpha) {
         this.alpha = alpha;
         return this;

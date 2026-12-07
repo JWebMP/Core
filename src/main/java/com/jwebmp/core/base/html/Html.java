@@ -129,9 +129,9 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
     }
 
     /**
-     * Returns the body object
+     * Returns the document's body, creating a default body if none is assigned.
      *
-     * @return
+     * @return the current body component
      */
     @Override
     public IComponentHierarchyBase<BodyChildren, ?> getBody() {
@@ -142,9 +142,9 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
     }
 
     /**
-     * Returns the current browser or FireFox
+     * Returns the browser set for markup rendering, assigning {@link Browsers#Firefox19} if unset.
      *
-     * @return
+     * @return the configured browser
      */
     @Override
     public Browsers getBrowser() {
@@ -155,9 +155,10 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
     }
 
     /**
-     * Returns the current browser or FireFox
+     * Sets the browser used to select the rendered document type.
      *
-     * @param browser
+     * @param browser the target browser, or {@code null} to restore the default on the next lookup
+     * @return this HTML component
      */
     @Override
     public @org.jspecify.annotations.NonNull J setBrowser(Browsers browser) {
@@ -198,10 +199,10 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
     }
 
     /**
-     * Sets the global running environment value
-     * <p>
+     * Stores the environment setting on this document.
      *
-     * @param runningEnvironmentSetting The running environment value
+     * @param runningEnvironmentSetting the value to store, which may be {@code null}
+     * @return this HTML component
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -211,9 +212,9 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
     }
 
     /**
-     * Returns the head object on the HTML Tag
+     * Returns the document metadata container, creating a default head if none is assigned.
      *
-     * @return
+     * @return the current head component
      */
     @Override
     public Head<?> getHead() {
@@ -224,9 +225,11 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
     }
 
     /**
-     * Sets the body for this class
+     * Replaces the document's body component.
      *
-     * @param body
+     * @param body the Core body, or {@code null} to create a default on the next lookup
+     * @return this HTML component
+     * @throws ClassCastException if a non-null argument is not a Core body
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setBody(IBody<?, ?> body) {
@@ -235,10 +238,11 @@ public abstract class Html<C extends HtmlChildren, J extends Html<C, J>>
     }
 
     /**
-     * Sets the header object for this html page
+     * Replaces the document metadata container.
      *
-     * @param head
-     * @return
+     * @param head the Core head, or {@code null} to create a default on the next lookup
+     * @return this HTML component
+     * @throws ClassCastException if a non-null argument is not a Core head
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setHead(IHead head) {

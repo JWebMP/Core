@@ -94,180 +94,147 @@ public class BackgroundImpl extends CSSImplementationAdapter<Background, Backgro
     }
 
     /**
-     * Specifies the background color of an element
-     *
-     * @return
+     * @return the configured custom color for the background shorthand, or {@code null} when unset
      */
     public ColourCSSImpl getBackgroundColor() {
         return backgroundColor;
     }
 
     /**
-     * Sets the background colour
-     *
-     * @param backgroundColor
+     * @param backgroundColor the custom color for the background shorthand to store, or {@code null} to clear it
      */
     public void setBackgroundColor(ColourCSSImpl backgroundColor) {
         this.backgroundColor = backgroundColor;
     }
 
     /**
-     * Specifies the background color of an element
-     *
-     * @return
+     * @return the configured named color for the background shorthand, or {@code null} when unset
      */
     public ColourNames getBackgroundColor$() {
         return backgroundColor$;
     }
 
     /**
-     * Sets the background colour
-     *
-     * @param backgroundColor$
+     * @param backgroundColor$ the named color for the background shorthand to store, or {@code null} to clear it
      */
     public void setBackgroundColor$(ColourNames backgroundColor$) {
         this.backgroundColor$ = backgroundColor$;
     }
 
     /**
-     * Specifies one or more background images for an element
-     *
-     * @return
+     * @return the configured single image for the background shorthand, or {@code null} when unset
      */
     public ImageCSSImpl getBackgroundImage() {
         return backgroundImage;
     }
 
     /**
-     * Sets the background image
-     *
-     * @param backgroundImage
+     * @param backgroundImage the single image for the background shorthand to store, or {@code null} to clear it
      */
     public void setBackgroundImage(ImageCSSImpl backgroundImage) {
         this.backgroundImage = backgroundImage;
     }
 
     /**
-     * Specifies the position of a background image
-     *
-     * @return
+     * @return the configured position keyword for the background shorthand, or {@code null} when unset
      */
     public BackgroundPositions getBackgroundPosition() {
         return backgroundPosition;
     }
 
     /**
-     * Sets the background position
-     *
-     * @param backgroundPosition
+     * @param backgroundPosition the position keyword for the background shorthand to store, or {@code null} to
+     *     clear it
      */
     public void setBackgroundPosition(BackgroundPositions backgroundPosition) {
         this.backgroundPosition = backgroundPosition;
     }
 
     /**
-     * Sets how a background image will be repeated
-     *
-     * @return
+     * @return the configured tiling mode for the background shorthand, or {@code null} when unset
      */
     public Repeats getBackgroundRepeat() {
         return backgroundRepeat;
     }
 
     /**
-     * Sets the background repeat
-     *
-     * @param backgroundRepeat
+     * @param backgroundRepeat the tiling mode for the background shorthand to store, or {@code null} to clear it
      */
     public void setBackgroundRepeat(Repeats backgroundRepeat) {
         this.backgroundRepeat = backgroundRepeat;
     }
 
     /**
-     * Specifies the painting area of the background
-     *
-     * @return
+     * @return the configured painting area for the background shorthand, or {@code null} when unset
      */
     public BackgroundClip getBackgroundClip() {
         return backgroundClip;
     }
 
     /**
-     * Sets the background clip
-     *
-     * @param backgroundClip
+     * @param backgroundClip the painting area for the background shorthand to store, or {@code null} to clear it
      */
     public void setBackgroundClip(BackgroundClip backgroundClip) {
         this.backgroundClip = backgroundClip;
     }
 
     /**
-     * Specifies where the background image(s) is/are positioned
-     *
-     * @return
+     * @return the configured positioning area for the background shorthand, or {@code null} when unset
      */
     public BackgroundOrigins getBackgroundOrigin() {
         return backgroundOrigin;
     }
 
     /**
-     * Sets the background clip
-     *
-     * @param backgroundOrigin
+     * @param backgroundOrigin the positioning area for the background shorthand to store, or {@code null} to clear
+     *     it
      */
     public void setBackgroundOrigin(BackgroundOrigins backgroundOrigin) {
         this.backgroundOrigin = backgroundOrigin;
     }
 
     /**
-     * Specifies the size of the background image(s)
-     *
-     * @return
+     * @return the configured array of size measurements for the background shorthand, held by reference, or
+     *     {@code null} when unset
      */
     public MeasurementCSSImpl[] getBackgroundSize() {
         return backgroundSize;
     }
 
     /**
-     * Sets the background size
-     *
-     * @param backgroundSize
+     * @param backgroundSize the array of size measurements for the background shorthand, held by reference to
+     *     store, or {@code null} to clear it
      */
     public void setBackgroundSize(MeasurementCSSImpl[] backgroundSize) {
         this.backgroundSize = backgroundSize;
     }
 
     /**
-     * Specifies one or more background images for an element
-     *
-     * @return
+     * @return the configured array of images for the background shorthand, held by reference, or {@code null} when
+     *     unset
      */
     public ImageCSSImpl[] getBackgroundImage$() {
         return backgroundImage$;
     }
 
     /**
-     * Sets the background image
-     *
-     * @param backgroundImage$
+     * @param backgroundImage$ the array of images for the background shorthand, held by reference to store, or
+     *     {@code null} to clear it
      */
     public void setBackgroundImage$(ImageCSSImpl[] backgroundImage$) {
         this.backgroundImage$ = backgroundImage$;
     }
 
     /**
-     * Sets whether a background image is fixed or scrolls with the rest of the page
-     *
-     * @return
+     * @return the configured scrolling mode for the background shorthand, or {@code null} when unset
      */
     public BackgroundAttachments getBackgroundAttachment() {
         return backgroundAttachment;
     }
 
     /**
-     * Sets the background attachment
-     *
-     * @param backgroundAttachment
+     * @param backgroundAttachment the scrolling mode for the background shorthand to store, or {@code null} to
+     *     clear it
      */
     public void setBackgroundAttachment(BackgroundAttachments backgroundAttachment) {
         this.backgroundAttachment = backgroundAttachment;

@@ -62,11 +62,11 @@ public class CSSPropertiesFactory<A extends Annotation> {
             new ArrayList<>(Arrays.asList("equals", "toString", "hashCode", "annotationType"));
 
     /**
-     * Return an Annotation/Implementation Pair of all CSS Properties defined in the class. Populates the All CSS Class Properties with these
+     * Converts the supplied CSS annotations into declaration entries. Later annotations can replace an earlier
+     *     entry when its map key matches.
      *
-     * @param classAnnotations
-     *
-     * @return
+     * @param classAnnotations the annotations to process, in order
+     * @return a new map of collected declarations
      */
     @NotNull
     public Map<StringBuilder, Object> getCSSProperties(List<Annotation> classAnnotations) {
@@ -116,9 +116,7 @@ public class CSSPropertiesFactory<A extends Annotation> {
     }
 
     /**
-     * Just a usage
-     *
-     * @return
+     * @return {@code null} because this factory supplies no annotation
      */
     public A getAnnotation() {
         // Placeholder
@@ -266,14 +264,11 @@ public class CSSPropertiesFactory<A extends Annotation> {
     }
 
     /**
-     * Returns the CSS Property Map for a given class
+     * Reads CSS annotations for the supplied object. A null object is logged and yields no result.
      *
-     * @param <T>
-     * @param objectIn
-     * 		The Object to read CSS Annotations From
-     * @param classAnnotations
-     *
-     * @return The HashMap of String Object where Object should be rendered with toString()
+     * @param objectIn the object whose CSS annotations are being processed
+     * @param classAnnotations the annotations supplying style information
+     * @return the collected properties, or {@code null} if the object is null
      */
     public <T> Map<StringBuilder, Object> getCSS(T objectIn, Annotation[] classAnnotations) {
         if (objectIn == null) {
@@ -334,11 +329,10 @@ public class CSSPropertiesFactory<A extends Annotation> {
     }
 
     /**
-     * Return an Annotation/Implementation Pair of all CSS Properties defined in the class. Populates the All CSS Class Properties with these
+     * Collects declarations from initialized CSS implementation fields on the supplied aggregate.
      *
-     * @param classImpl
-     *
-     * @return
+     * @param classImpl the CSS aggregate to inspect
+     * @return a new map of collected declarations
      */
     @NotNull
     public Map<StringBuilder, Object> getCSSProperties(CSSImpl classImpl) {
@@ -362,11 +356,10 @@ public class CSSPropertiesFactory<A extends Annotation> {
     }
 
     /**
-     * Return an Annotation/Implementation Pair of all CSS Properties defined in the class. Populates the All CSS Class Properties with these
+     * Reads the annotated fields on a CSS implementation object.
      *
-     * @param classAnnotations
-     *
-     * @return
+     * @param classAnnotations the implementation object whose fields are inspected
+     * @return a new map of collected declarations
      */
     @NotNull
     public Map<StringBuilder, Object> getCSSProperties(CSSImplementationClass<?, ?> classAnnotations) {
@@ -374,17 +367,13 @@ public class CSSPropertiesFactory<A extends Annotation> {
     }
 
     /**
-     * Produce a CSS Block from the given properties map
+     * Creates a CSS block and populates it from the supplied declaration map.
      *
-     * @param identifier
-     * 		The Identifier of the CSS Block
-     * @param blockType
-     * 		The Block Type for the Identifier of the Block
-     * @param propertiesMap
-     * 		The HashMap of String Object to iterate through
-     * @param blockIdentifier
-     *
-     * @return
+     * @param identifier the textual block identifier
+     * @param blockType the selector type
+     * @param propertiesMap the declarations to process
+     * @param blockIdentifier the structured selector identifier
+     * @return the new populated block
      */
     @NotNull
     public CSSBlock getCSSBlock(
@@ -631,14 +620,12 @@ public class CSSPropertiesFactory<A extends Annotation> {
     }
 
     /**
-     * Returns the implementation object populated for the annotation provided
+     * Finds the implementation class named after the annotation, creates it with its no-argument constructor and
+     *     populates its fields from the mapping. Reflection failures are logged.
      *
-     * @param cssAnnotation
-     * 		The annotation to process
-     * @param fieldMapping
-     * 		The field mappings for the annotation @see get
-     *
-     * @return
+     * @param cssAnnotation the annotation selecting the implementation class
+     * @param fieldMapping the field names and values to apply
+     * @return the populated or partially populated implementation, or {@code null} if construction fails
      */
     public Object getImplementationObject(Annotation cssAnnotation, Map<StringBuilder, Object> fieldMapping) {
         Object newInstance = null;

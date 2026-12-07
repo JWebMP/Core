@@ -123,9 +123,10 @@ public class ComponentHTMLOptionsBase<
     }
 
     /**
-     * @param optionValue The decoded value to Return
-     *                    <p>
-     * @return
+     * Reads a component option as text.
+     *
+     * @param optionValue the option key
+     * @return the stored value, or an empty string when it is absent
      */
     @Override
     public String getOption(String optionValue) {
@@ -137,10 +138,12 @@ public class ComponentHTMLOptionsBase<
     }
 
     /**
-     * @param optionValue The decoded value to Return
-     * @param uselessInt  A useless parameter purely to return the type integer
-     *                    <p>
-     * @return
+     * Reads the stored option as a number and truncates any decimal fraction.
+     *
+     * @param optionValue the option key
+     * @param uselessInt a type marker used to select this overload, whose value is ignored
+     * @return the integer, or {@code null} if the stored value is absent or empty
+     * @throws NumberFormatException if a nonempty value cannot be parsed
      */
     @Override
     public Integer getOption(String optionValue, Integer uselessInt) {
@@ -152,10 +155,13 @@ public class ComponentHTMLOptionsBase<
     }
 
     /**
-     * @param optionValue The decoded value to Return
-     * @param uselessInt  A useless parameter purely to return the type Boolean
-     *                    <p>
-     * @return
+     * Reads the stored option as a boolean. The converter accepts values such as {@code true}, {@code yes},
+     *     {@code on} and {@code 1} and their false equivalents.
+     *
+     * @param optionValue the option key
+     * @param uselessInt a type marker used to select this overload, whose value is ignored
+     * @return the parsed flag, {@code null} for an absent or empty value, or the converter's configured fallback
+     *     for unrecognized input
      */
     @Override
     public Boolean getOption(String optionValue, Boolean uselessInt) {

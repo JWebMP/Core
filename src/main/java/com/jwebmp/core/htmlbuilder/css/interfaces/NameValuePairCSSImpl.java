@@ -32,36 +32,28 @@ public class NameValuePairCSSImpl extends CSSImplementationAdapter<NameValuePair
     private String value;
 
     /**
-     * The name of this pair
-     *
-     * @return
+     * @return the name used to render this custom CSS declaration
      */
     public String getName() {
         return name;
     }
 
     /**
-     * Sets the name of the name value pair
-     *
-     * @param name
+     * @param name the raw property name to use when rendering this custom CSS declaration
      */
     public void setName(String name) {
         this.name = name;
     }
 
     /**
-     * Gets the name of this value pair
-     *
-     * @return
+     * @return the value used to render this custom CSS declaration
      */
     public String getValue() {
         return value;
     }
 
     /**
-     * Sets the value of this value pair
-     *
-     * @param value
+     * @param value the raw property value to use when rendering this custom CSS declaration
      */
     public void setValue(String value) {
         this.value = value;

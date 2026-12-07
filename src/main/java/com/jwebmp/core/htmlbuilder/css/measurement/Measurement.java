@@ -66,9 +66,9 @@ public final class Measurement {
     }
 
     /**
-     * Renders the output measurement
+     * Formats the value and its unit, adding double quotes when required by its measurement type.
      *
-     * @return
+     * @return a newly formatted buffer
      */
     public StringBuilder getOutputMeasurement() {
         outputMeasurement = new StringBuilder(

@@ -91,9 +91,7 @@ public class RegularExpressionsDTO extends JavaScriptPart<RegularExpressionsDTO>
     }
 
     /**
-     * Returns the regular expression map
-     *
-     * @return
+     * @return the stored collection of regular expressions
      */
     public Map<String, Object> getRegularExpressions() {
         return regularExpressions;

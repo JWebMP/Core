@@ -74,10 +74,10 @@ public class HeaderText<J extends HeaderText<J>>
     }
 
     /**
-     * Sets the current text
+     * Sets the text content of this heading.
      *
-     * @param headerText The text for the header
-     * @return
+     * @param headerText the text to place inside the heading
+     * @return this heading
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setHeaderText(String headerText) {
@@ -119,10 +119,11 @@ public class HeaderText<J extends HeaderText<J>>
     }
 
     /**
-     * Sets this headers type
+     * Changes the heading rank, rendered tag and JWebMP component type together.
      *
-     * @param headerType The type of header this is
-     * @return
+     * @param headerType the heading rank to use
+     * @return this heading
+     * @throws NullPointerException if {@code headerType} is null
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setHeaderType(HeaderTypes headerType) {

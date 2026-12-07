@@ -70,6 +70,11 @@ public class Body<F extends BodyFeatures, J extends Body<F, J>>
         setID("body");
     }
 
+    /**
+     * Sets the width and height of the body and its owning page to 100% and sets both margins to zero.
+     *
+     * @return this body
+     */
     @SuppressWarnings("unchecked")
     @Override
     public @NotNull J setFullScreen() {
@@ -79,9 +84,9 @@ public class Body<F extends BodyFeatures, J extends Body<F, J>>
     }
 
     /**
-     * If the scripts have been rendered
+     * Returns the recorded script-rendering state.
      *
-     * @return
+     * @return {@code true} if the scripts are marked rendered, initially {@code false}
      */
     @Override
     public boolean isRenderedScripts() {
@@ -89,10 +94,10 @@ public class Body<F extends BodyFeatures, J extends Body<F, J>>
     }
 
     /**
-     * If the scripts have been rendered
+     * Records whether the body scripts have been rendered.
      *
-     * @param renderedScripts
-     * @return
+     * @param renderedScripts the new script-rendering state
+     * @return this body
      */
     @Override
     public @org.jspecify.annotations.NonNull J setRenderedScripts(boolean renderedScripts) {

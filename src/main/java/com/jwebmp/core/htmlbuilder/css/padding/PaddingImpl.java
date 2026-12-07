@@ -80,151 +80,122 @@ public class PaddingImpl extends CSSImplementationAdapter<Padding, PaddingImpl>
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code padding-right} used in the shorthand, or {@code null} when
+     *     unset
      */
     public MeasurementCSSImpl getPaddingRight() {
         return paddingRight;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     *
-     * @param paddingRight
+     * @param paddingRight the measurement for {@code padding-right} used in the shorthand to store, or {@code null}
+     *     to clear it
      */
     public void setPaddingRight(MeasurementCSSImpl paddingRight) {
         this.paddingRight = paddingRight;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code padding-right} used in the shorthand, or {@code null} when unset
      */
     public PaddingSetting getPaddingRight$() {
         return paddingRight$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     *
-     * @param paddingRight$
+     * @param paddingRight$ the keyword for {@code padding-right} used in the shorthand to store, or {@code null} to
+     *     clear it
      */
     public void setPaddingRight$(PaddingSetting paddingRight$) {
         this.paddingRight$ = paddingRight$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code padding-left} used in the shorthand, or {@code null} when unset
      */
     public MeasurementCSSImpl getPaddingLeft() {
         return paddingLeft;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     * <p>
-     *
-     * @param paddingLeft
+     * @param paddingLeft the measurement for {@code padding-left} used in the shorthand to store, or {@code null}
+     *     to clear it
      */
     public void setPaddingLeft(MeasurementCSSImpl paddingLeft) {
         this.paddingLeft = paddingLeft;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code padding-left} used in the shorthand, or {@code null} when unset
      */
     public PaddingSetting getPaddingLeft$() {
         return paddingLeft$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     * <p>
-     *
-     * @param paddingLeft$
+     * @param paddingLeft$ the keyword for {@code padding-left} used in the shorthand to store, or {@code null} to
+     *     clear it
      */
     public void setPaddingLeft$(PaddingSetting paddingLeft$) {
         this.paddingLeft$ = paddingLeft$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code padding-top} used in the shorthand, or {@code null} when unset
      */
     public MeasurementCSSImpl getPaddingTop() {
         return paddingTop;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     *
-     * @param paddingTop
+     * @param paddingTop the measurement for {@code padding-top} used in the shorthand to store, or {@code null} to
+     *     clear it
      */
     public void setPaddingTop(MeasurementCSSImpl paddingTop) {
         this.paddingTop = paddingTop;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code padding-top} used in the shorthand, or {@code null} when unset
      */
     public PaddingSetting getPaddingTop$() {
         return paddingTop$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @param paddingTop$
+     * @param paddingTop$ the keyword for {@code padding-top} used in the shorthand to store, or {@code null} to
+     *     clear it
      */
     public void setPaddingTop$(PaddingSetting paddingTop$) {
         this.paddingTop$ = paddingTop$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code padding-bottom} used in the shorthand, or {@code null} when
+     *     unset
      */
     public MeasurementCSSImpl getPaddingBottom() {
         return paddingBottom;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @param paddingBottom
+     * @param paddingBottom the measurement for {@code padding-bottom} used in the shorthand to store, or
+     *     {@code null} to clear it
      */
     public void setPaddingBottom(MeasurementCSSImpl paddingBottom) {
         this.paddingBottom = paddingBottom;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code padding-bottom} used in the shorthand, or {@code null} when unset
      */
     public PaddingSetting getPaddingBottom$() {
         return paddingBottom$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @param paddingBottom$
+     * @param paddingBottom$ the keyword for {@code padding-bottom} used in the shorthand to store, or {@code null}
+     *     to clear it
      */
     public void setPaddingBottom$(PaddingSetting paddingBottom$) {
         this.paddingBottom$ = paddingBottom$;

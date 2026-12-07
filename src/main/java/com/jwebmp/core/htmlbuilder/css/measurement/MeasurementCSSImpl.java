@@ -79,9 +79,7 @@ public class MeasurementCSSImpl extends CSSImplementationAdapter<MeasurementCSS,
     }
 
     /**
-     * Sets the measurement type
-     *
-     * @param measurementType
+     * @param measurementType the replacement unit or formatting type used to render this measurement
      */
     public void setMeasurementType(MeasurementTypes measurementType) {
         this.measurementType = measurementType;

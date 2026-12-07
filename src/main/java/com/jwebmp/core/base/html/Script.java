@@ -106,9 +106,10 @@ public class Script<C extends GlobalChildren & CastableComponent<J>, J extends S
     }
 
     /**
-     * Sets this script's JavaScript AS-IS
+     * Replaces the inline JavaScript source in this script element.
      *
-     * @param javascript The JavaScript to directly insert
+     * @param javascript the source to store as the element's text
+     * @return this script
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setJavascript(String javascript) {
@@ -178,9 +179,9 @@ public class Script<C extends GlobalChildren & CastableComponent<J>, J extends S
     }
 
     /**
-     * Returns a reference if one was attached
+     * Returns the JavaScript resource reference associated with this script.
      *
-     * @return
+     * @return the stored reference, or {@code null} when unset
      */
     public JavascriptReference getReference() {
         return reference;

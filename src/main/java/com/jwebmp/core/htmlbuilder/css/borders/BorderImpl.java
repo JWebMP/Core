@@ -43,18 +43,14 @@ public class BorderImpl extends CSSImplementationAdapter<Border, BorderImpl>
     }
 
     /**
-     * Returns the border
-     *
-     * @return
+     * @return the configured side configuration used by the border shorthand, or {@code null} when unset
      */
     public BorderLeftCSSImpl getBorder() {
         return border;
     }
 
     /**
-     * Sets the border
-     *
-     * @param Border
+     * @param Border the side configuration used by the border shorthand to store, or {@code null} to clear it
      */
     public void setBorder(BorderLeftCSSImpl Border) {
         border = Border;

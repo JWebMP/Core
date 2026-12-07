@@ -55,18 +55,20 @@ public class OptionGroup<J extends OptionGroup<J>>
     }
 
     /**
-     * Returns the label
+     * Returns the explicit label assigned to the option group.
      *
-     * @return
+     * @return the group label, or an empty string when it is absent or empty
      */
     public String getLabel() {
         return getAttribute(OptionGroupAttributes.Label);
     }
 
     /**
-     * Sets this option groups label
+     * Sets the option group's label attribute.
      *
-     * @param label
+     * @param label the display label for the group
+     * @see <a href="https://html.spec.whatwg.org/multipage/form-elements.html#attr-optgroup-label">HTML optgroup
+     *     label</a>
      */
     public void setLabel(String label) {
         addAttribute(OptionGroupAttributes.Label, label);

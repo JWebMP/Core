@@ -35,9 +35,7 @@ public class EnumerationUtils {
     }
 
     /**
-     * Returns a static instance of the sorter
-     *
-     * @return
+     * @return the shared comparator used to order enum constants by name
      */
     public static EnumerationNameSorter getEnumNameSorter() {
         return enumNameSorter;

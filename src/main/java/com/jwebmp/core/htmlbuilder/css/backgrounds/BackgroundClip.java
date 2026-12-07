@@ -69,16 +69,31 @@ public enum BackgroundClip implements CSSEnumeration<BackgroundClip> {
      */
     Unset;
 
+    /**
+     * Returns the JavaScript style expression stored for this CSS enumeration.
+     *
+     * @return {@code style.backgroundClip}
+     */
     @Override
     public String getJavascriptSyntax() {
         return "style.backgroundClip";
     }
 
+    /**
+     * Returns the CSS version assigned to this enumeration by JWebMP.
+     *
+     * @return {@link CSSVersions#CSS3}
+     */
     @Override
     public CSSVersions getCSSVersion() {
         return CSSVersions.CSS3;
     }
 
+    /**
+     * Returns the value exposed by the CSS enumeration.
+     *
+     * @return the formatted value produced by {@link #toString()}
+     */
     @Override
     public String getValue() {
         return toString();
@@ -89,6 +104,11 @@ public enum BackgroundClip implements CSSEnumeration<BackgroundClip> {
         return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, StaticStrings.CHAR_DASH);
     }
 
+    /**
+     * Returns the sentinel used to omit a declaration for this enumeration.
+     *
+     * @return {@link #Unset}
+     */
     @Override
     public BackgroundClip getDefault() {
         return Unset;

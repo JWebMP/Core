@@ -70,72 +70,59 @@ public class BorderBottomCSSImpl extends CSSImplementationAdapter<BorderBottomCS
     }
 
     /**
-     * Sets the color of the bottom border
-     *
-     * @return
+     * @return the configured custom color for {@code border-bottom-color}, or {@code null} when unset
      */
     public ColourCSSImpl getBorderBottomColor() {
         return borderBottomColor;
     }
 
     /**
-     * Sets the border bottom color
-     *
-     * @param borderBottomColor
+     * @param borderBottomColor the custom color for {@code border-bottom-color} to store, or {@code null} to clear
+     *     it
      */
     public void setBorderBottomColor(ColourCSSImpl borderBottomColor) {
         this.borderBottomColor = borderBottomColor;
     }
 
     /**
-     * sets the colour of the bottom border
-     *
-     * @return
+     * @return the configured named color for {@code border-bottom-color}, or {@code null} when unset
      */
     public ColourNames getBorderBottomColor$() {
         return borderBottomColor$;
     }
 
     /**
-     * Sets the border bottom color
-     *
-     * @param borderBottomColor$
+     * @param borderBottomColor$ the named color for {@code border-bottom-color} to store, or {@code null} to clear
+     *     it
      */
     public void setBorderBottomColor$(ColourNames borderBottomColor$) {
         this.borderBottomColor$ = borderBottomColor$;
     }
 
     /**
-     * Sets the style of the bottom border
-     *
-     * @return
+     * @return the configured line style for {@code border-bottom-style}, or {@code null} when unset
      */
     public BorderStyles getBorderBottomStyle() {
         return borderBottomStyle;
     }
 
     /**
-     * Sets the style of the bottom border
-     *
-     * @param borderBottomStyle
+     * @param borderBottomStyle the line style for {@code border-bottom-style} to store, or {@code null} to clear it
      */
     public void setBorderBottomStyle(BorderStyles borderBottomStyle) {
         this.borderBottomStyle = borderBottomStyle;
     }
 
     /**
-     * Sets the width of the bottom border
-     *
-     * @return
+     * @return the configured measurement for {@code border-bottom-width}, or {@code null} when unset
      */
     public MeasurementCSSImpl getBorderBottomWidth() {
         return borderBottomWidth;
     }
 
     /**
-     * Sets the width of the bottom border
-     *
-     * @param borderBottomWidth
+     * @param borderBottomWidth the measurement for {@code border-bottom-width} to store, or {@code null} to clear
+     *     it
      */
     public void setBorderBottomWidth(MeasurementCSSImpl borderBottomWidth) {
         this.borderBottomWidth = borderBottomWidth;

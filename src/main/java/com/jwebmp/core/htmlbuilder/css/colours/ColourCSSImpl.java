@@ -51,14 +51,21 @@ public class ColourCSSImpl extends CSSImplementationAdapter<ColourCSS, ColourCSS
     }
 
     /**
-     * Sets the actual value
+     * Stores the given CSS color text directly.
      *
-     * @param value
+     * @param value the color text, or {@code null} to clear it
      */
     public void setValue(String value) {
         this.value = value;
     }
 
+    /**
+     * Stores the CSS color text obtained from the supplied RGBA color.
+     *
+     * @param value the RGBA color to read
+     * @return this color
+     * @throws NullPointerException if {@code value} is null
+     */
     public ColourCSSImpl setValue(ColourRGBAImpl value) {
         this.value = new ColourRGBAImpl()
                 .setBlue(value.Blue())
@@ -70,10 +77,11 @@ public class ColourCSSImpl extends CSSImplementationAdapter<ColourCSS, ColourCSS
     }
 
     /**
-     * Sets the colour value associated
+     * Stores the CSS color text obtained from the supplied color wrapper.
      *
-     * @param value
-     * @return
+     * @param value the color wrapper to read
+     * @return this color
+     * @throws NullPointerException if {@code value} is null
      */
     public ColourCSSImpl setValue(ColourCSSImpl value) {
         this.value = value.value();
@@ -91,10 +99,11 @@ public class ColourCSSImpl extends CSSImplementationAdapter<ColourCSS, ColourCSS
     }
 
     /**
-     * Sets the colour
+     * Stores the CSS color text obtained from the supplied named color.
      *
-     * @param value
-     * @return
+     * @param value the named color to read
+     * @return this color
+     * @throws NullPointerException if {@code value} is null
      */
     public ColourCSSImpl setValue(ColourNames value) {
         this.value = value.toString();
@@ -102,10 +111,11 @@ public class ColourCSSImpl extends CSSImplementationAdapter<ColourCSS, ColourCSS
     }
 
     /**
-     * Sets the colour
+     * Stores the CSS color text obtained from the supplied hexadecimal color.
      *
-     * @param value
-     * @return
+     * @param value the hexadecimal color to read
+     * @return this color
+     * @throws NullPointerException if {@code value} is null
      */
     public ColourCSSImpl setValue(ColourHexImpl value) {
         this.value = value.toString();
@@ -113,10 +123,11 @@ public class ColourCSSImpl extends CSSImplementationAdapter<ColourCSS, ColourCSS
     }
 
     /**
-     * Sets the colour
+     * Stores the CSS color text obtained from the supplied RGB color.
      *
-     * @param value
-     * @return
+     * @param value the RGB color to read
+     * @return this color
+     * @throws NullPointerException if {@code value} is null
      */
     public ColourCSSImpl setValue(ColourRGBImpl value) {
         this.value = new ColourRGBImpl()

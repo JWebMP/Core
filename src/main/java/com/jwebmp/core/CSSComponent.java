@@ -86,9 +86,9 @@ public class CSSComponent<J extends CSSComponent<J>>
     }
 
     /**
-     * Replaces the # with a .
+     * Returns the CSS identifier derived from the inherited component identifier.
      *
-     * @return
+     * @return the identifier with each hash character replaced by a period
      */
     @NotNull
     @Override

@@ -67,72 +67,56 @@ public class BorderRightCSSImpl extends CSSImplementationAdapter<BorderRightCSS,
     }
 
     /**
-     * Gets the colour of the right border
-     *
-     * @return
+     * @return the configured custom color for {@code border-right-color}, or {@code null} when unset
      */
     public ColourCSSImpl getBorderRightColor() {
         return borderRightColor;
     }
 
     /**
-     * Sets the border colour
-     *
-     * @param borderRightColor
+     * @param borderRightColor the custom color for {@code border-right-color} to store, or {@code null} to clear it
      */
     public void setBorderRightColor(ColourCSSImpl borderRightColor) {
         this.borderRightColor = borderRightColor;
     }
 
     /**
-     * Sets the colour of the right border
-     *
-     * @return
+     * @return the configured named color for {@code border-right-color}, or {@code null} when unset
      */
     public ColourNames getBorderRightColor$() {
         return borderRightColor$;
     }
 
     /**
-     * Sets the border colour
-     *
-     * @param borderRightColor$
+     * @param borderRightColor$ the named color for {@code border-right-color} to store, or {@code null} to clear it
      */
     public void setBorderRightColor$(ColourNames borderRightColor$) {
         this.borderRightColor$ = borderRightColor$;
     }
 
     /**
-     * Gets the style of the right border
-     *
-     * @return
+     * @return the configured line style for {@code border-right-style}, or {@code null} when unset
      */
     public BorderStyles getBorderRightStyle() {
         return borderRightStyle;
     }
 
     /**
-     * Sets the border style
-     *
-     * @param borderRightStyle
+     * @param borderRightStyle the line style for {@code border-right-style} to store, or {@code null} to clear it
      */
     public void setBorderRightStyle(BorderStyles borderRightStyle) {
         this.borderRightStyle = borderRightStyle;
     }
 
     /**
-     * Gets the width of the right border
-     *
-     * @return
+     * @return the configured measurement for {@code border-right-width}, or {@code null} when unset
      */
     public MeasurementCSSImpl getBorderRightWidth() {
         return borderRightWidth;
     }
 
     /**
-     * Sets the border width
-     *
-     * @param borderRightWidth
+     * @param borderRightWidth the measurement for {@code border-right-width} to store, or {@code null} to clear it
      */
     public void setBorderRightWidth(MeasurementCSSImpl borderRightWidth) {
         this.borderRightWidth = borderRightWidth;

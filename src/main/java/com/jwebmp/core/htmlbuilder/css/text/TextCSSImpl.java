@@ -80,234 +80,182 @@ public class TextCSSImpl extends CSSImplementationAdapter<TextCSS, TextCSSImpl>
     }
 
     /**
-     * Sets the colour
-     *
-     * @return
+     * @return the configured custom foreground color, or {@code null} when unset
      */
     public ColourCSSImpl getColour() {
         return color;
     }
 
     /**
-     * Sets the color
-     *
-     * @return
+     * @return the configured named foreground color, or {@code null} when unset
      */
     public ColourNames getColour$() {
         return color$;
     }
 
     /**
-     * Sets the Text getDirection
-     *
-     * @return
+     * @return the configured base inline text direction, or {@code null} when unset
      */
     public TextDirections getDirection() {
         return direction;
     }
 
     /**
-     * Sets the direction
-     *
-     * @param Direction
+     * @param Direction the base inline text direction to store, or {@code null} to clear it
      */
     public void setDirection(TextDirections Direction) {
         direction = Direction;
     }
 
     /**
-     * Sets the letter spacing
-     *
-     * @return
+     * @return the configured spacing adjustment between letters, or {@code null} when unset
      */
     public MeasurementCSSImpl getLetterSpacing() {
         return letterSpacing;
     }
 
     /**
-     * Set the letter spacing
-     *
-     * @param letterSpacing
+     * @param letterSpacing the spacing adjustment between letters to store, or {@code null} to clear it
      */
     public void setLetterSpacing(MeasurementCSSImpl letterSpacing) {
         this.letterSpacing = letterSpacing;
     }
 
     /**
-     * Sets the Line Height
-     *
-     * @return
+     * @return the configured height of the line box, or {@code null} when unset
      */
     public MeasurementCSSImpl getLineHeight() {
         return lineHeight;
     }
 
     /**
-     * Line Height
-     *
-     * @param lineHeight
+     * @param lineHeight the height of the line box to store, or {@code null} to clear it
      */
     public void setLineHeight(MeasurementCSSImpl lineHeight) {
         this.lineHeight = lineHeight;
     }
 
     /**
-     * Sets the Text Alignment
-     *
-     * @return
+     * @return the configured inline alignment within the line box, or {@code null} when unset
      */
     public TextAlignments getTextAlign() {
         return textAlign;
     }
 
     /**
-     * Text Alignment
-     *
-     * @param textAlign
+     * @param textAlign the inline alignment within the line box to store, or {@code null} to clear it
      */
     public void setTextAlign(TextAlignments textAlign) {
         this.textAlign = textAlign;
     }
 
     /**
-     * Sets the Text getDirection
-     *
-     * @return
+     * @return the configured text decoration mode, or {@code null} when unset
      */
     public TextDecorations getTextDecoration() {
         return textDecoration;
     }
 
     /**
-     * Sets the Text Decoration
-     *
-     * @param textDecoration
+     * @param textDecoration the text decoration mode to store, or {@code null} to clear it
      */
     public void setTextDecoration(TextDecorations textDecoration) {
         this.textDecoration = textDecoration;
     }
 
     /**
-     * Sets the Text Indentation
-     *
-     * @return
+     * @return the configured measurement for the first line's indentation, or {@code null} when unset
      */
     public MeasurementCSSImpl getTextIndent() {
         return textIndent;
     }
 
     /**
-     * Sets the text indentation
-     *
-     * @param textIndent
+     * @param textIndent the measurement for the first line's indentation to store, or {@code null} to clear it
      */
     public void setTextIndent(MeasurementCSSImpl textIndent) {
         this.textIndent = textIndent;
     }
 
     /**
-     * Sets any text transformations
-     *
-     * @return
+     * @return the configured letter-case transformation, or {@code null} when unset
      */
     public TextTransforms getTextTransform() {
         return textTransform;
     }
 
     /**
-     * Sets the Text Transforms
-     *
-     * @param textTransform
+     * @param textTransform the letter-case transformation to store, or {@code null} to clear it
      */
     public void setTextTransform(TextTransforms textTransform) {
         this.textTransform = textTransform;
     }
 
     /**
-     * Used together with the direction property to set or return whether the text should be overridden to support multiple languages in the same document
-     *
-     * @return
+     * @return the configured bidirectional text handling mode, or {@code null} when unset
      */
     public UnicodeBidis getUnicodeBidi() {
         return unicodeBidi;
     }
 
     /**
-     * Used together with the direction property to set or return whether the text should be overridden to support multiple languages in the same document
-     *
-     * @param unicodeBidi
+     * @param unicodeBidi the bidirectional text handling mode to store, or {@code null} to clear it
      */
     public void setUnicodeBidi(UnicodeBidis unicodeBidi) {
         this.unicodeBidi = unicodeBidi;
     }
 
     /**
-     * Sets the Vertical Alignment
-     *
-     * @return
+     * @return the configured vertical alignment keyword, or {@code null} when unset
      */
     public VerticalAlignments getVerticalAlign() {
         return verticalAlign;
     }
 
     /**
-     * Sets the vertical alignment
-     *
-     * @param verticalAlign
+     * @param verticalAlign the vertical alignment keyword to store, or {@code null} to clear it
      */
     public void setVerticalAlign(VerticalAlignments verticalAlign) {
         this.verticalAlign = verticalAlign;
     }
 
     /**
-     * Sets the white spacing to be used
-     *
-     * @return
+     * @return the configured white-space and wrapping mode, or {@code null} when unset
      */
     public WhiteSpacing getWhiteSpace() {
         return whiteSpace;
     }
 
     /**
-     * Sets the white space
-     *
-     * @param whiteSpace
+     * @param whiteSpace the white-space and wrapping mode to store, or {@code null} to clear it
      */
     public void setWhiteSpace(WhiteSpacing whiteSpace) {
         this.whiteSpace = whiteSpace;
     }
 
     /**
-     * Sets the word spacing to be used
-     *
-     * @return
+     * @return the configured spacing adjustment between words, or {@code null} when unset
      */
     public MeasurementCSSImpl getWordSpacing() {
         return wordSpacing;
     }
 
     /**
-     * Sets the word spacing
-     *
-     * @param wordSpacing
+     * @param wordSpacing the spacing adjustment between words to store, or {@code null} to clear it
      */
     public void setWordSpacing(MeasurementCSSImpl wordSpacing) {
         this.wordSpacing = wordSpacing;
     }
 
     /**
-     * Sets the Colour
-     *
-     * @param Color
+     * @param Color the custom foreground color to store, or {@code null} to clear it
      */
     public void setColor(ColourCSSImpl Color) {
         color = Color;
     }
 
     /**
-     * Sets the colour
-     *
-     * @param Color$
+     * @param Color$ the named foreground color to store, or {@code null} to clear it
      */
     public void setColor$(ColourNames Color$) {
         color$ = Color$;

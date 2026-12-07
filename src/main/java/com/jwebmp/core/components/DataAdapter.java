@@ -58,6 +58,11 @@ public class DataAdapter<
         setLinkedComponent(linkedComponent);
     }
 
+    /**
+     * Returns the identifier of the adapter variable.
+     *
+     * @return the current data adapter identifier
+     */
     @JsonRawValue
     @JsonValue
     public String getDAID() {
@@ -106,26 +111,38 @@ public class DataAdapter<
     }
 
     /**
-     * Gets the component this adapter is added to
+     * Returns the component currently linked to this data adapter.
      *
-     * @return
+     * @return the linked component, or {@code null} when disconnected
      */
     public IComponentHierarchyBase<?, ?> getLinkedComponent() {
         return linkedComponent;
     }
 
+    /**
+     * Returns the identifier of the adapter variable.
+     *
+     * @return the current data adapter identifier
+     */
     public String getDataAdapterID() {
         return dataAdapterID;
     }
 
+    /**
+     * Stores the data adapter identifier. Linking a new component can replace it with an identifier derived from
+     *     that component.
+     *
+     * @param dataAdapterID the identifier to store
+     */
     public final void setDataAdapterID(String dataAdapterID) {
         this.dataAdapterID = dataAdapterID;
     }
 
     /**
-     * Sets the component this data adapter is linked to
+     * Moves the adapter variable registration to the supplied component. The variable is first removed from the
+     *     previous component and the new identifier is derived from the supplied component's ID.
      *
-     * @param linkedComponent
+     * @param linkedComponent the new component, or {@code null} to detach
      */
     public final void setLinkedComponent(IComponentHierarchyBase<?, ?> linkedComponent) {
         if (this.linkedComponent != null) {

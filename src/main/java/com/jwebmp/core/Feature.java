@@ -148,9 +148,10 @@ public abstract class Feature<F extends GlobalFeatures, O extends JavaScriptPart
     }
 
     /**
-     * Sets the options object
+     * Replaces the options associated with the feature.
      *
-     * @param options The options object
+     * @param options the replacement options to store by reference
+     * @return this feature
      */
     @SuppressWarnings("unchecked")
     @NotNull

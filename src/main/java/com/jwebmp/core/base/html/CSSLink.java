@@ -155,25 +155,29 @@ public class CSSLink<J extends CSSLink<J>> extends Component<NoChildren, CSSLink
     }
 
     /**
-     * Returns the linked reference if any for the link
+     * Returns the stylesheet reference associated with this link.
      *
-     * @return
+     * @return the stored reference, or {@code null} when unset
      */
     public CSSReference getLinkedReference() {
         return linkedReference;
     }
 
     /**
-     * Returns the linked reference if any for the link
+     * Replaces the stylesheet reference stored on the link. The rendered {@code href} is configured separately.
      *
-     * @param linkedReference
+     * @param linkedReference the replacement reference, or {@code null} to clear it
      */
     public void setLinkedReference(CSSReference linkedReference) {
         this.linkedReference = linkedReference;
     }
 
     /**
-     * @return
+     * Reports whether this link is marked as a theme link. Reading a URL containing {@code _theme} also sets the
+     *     marker.
+     *
+     * @return the stored or detected theme flag
+     * @throws NullPointerException if the flag is unset and no theme URL is detected
      */
     @JsonIgnore
     public boolean isThemeLink() {
@@ -186,7 +190,9 @@ public class CSSLink<J extends CSSLink<J>> extends Component<NoChildren, CSSLink
     }
 
     /**
-     * @param themeLink
+     * Sets the stored theme marker. A later lookup can set it when the URL contains {@code _theme}.
+     *
+     * @param themeLink the new theme marker
      */
     public void setThemeLink(boolean themeLink) {
         this.themeLink = themeLink;

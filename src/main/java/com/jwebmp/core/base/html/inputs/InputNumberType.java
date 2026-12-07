@@ -47,6 +47,13 @@ public class InputNumberType<J extends InputNumberType<J>> extends Input<InputBu
         addAttribute(InputButtonTypeAttributes.Value, text);
     }
 
+    /**
+     * Sets the numeric lower bound in both the {@code min} and {@code data-min} attributes.
+     *
+     * @param minimum the inclusive lower bound
+     * @return this number input
+     * @see <a href="https://html.spec.whatwg.org/multipage/input.html#attr-input-min">HTML min attribute</a>
+     */
     @Override
     public @org.jspecify.annotations.NonNull J setMinimum(int minimum) {
         return super.setMinimum(minimum);

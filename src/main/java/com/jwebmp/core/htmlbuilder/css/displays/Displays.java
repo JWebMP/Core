@@ -117,21 +117,41 @@ public enum Displays implements CSSEnumeration<Displays> {
      */
     Unset;
 
+    /**
+     * Returns the JavaScript style expression stored for this CSS enumeration.
+     *
+     * @return {@code style.display}
+     */
     @Override
     public String getJavascriptSyntax() {
         return "style.display";
     }
 
+    /**
+     * Returns the CSS version assigned to this enumeration by JWebMP.
+     *
+     * @return {@link CSSVersions#CSS1}
+     */
     @Override
     public CSSVersions getCSSVersion() {
         return CSSVersions.CSS1;
     }
 
+    /**
+     * Returns the value exposed by the CSS enumeration.
+     *
+     * @return the enum constant name with its original case
+     */
     @Override
     public String getValue() {
         return name();
     }
 
+    /**
+     * Returns the sentinel used to omit a declaration for this enumeration.
+     *
+     * @return {@link #Unset}
+     */
     @Override
     public Displays getDefault() {
         return Unset;

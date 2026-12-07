@@ -70,210 +70,126 @@ public class MarginsCSSImpl extends CSSImplementationAdapter<MarginsCSS, Margins
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code margin-right}, or {@code null} when unset
      */
     public MeasurementCSSImpl getMarginRight() {
         return marginRight;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     *
-     * @param marginRight
+     * @param marginRight the measurement for {@code margin-right} to store, or {@code null} to clear it
      */
     public void setMarginRight(MeasurementCSSImpl marginRight) {
         this.marginRight = marginRight;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code margin-right}, or {@code null} when unset
      */
     public MarginSetting getMarginRight$() {
         return marginRight$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     *
-     * @param marginRight$
+     * @param marginRight$ the keyword for {@code margin-right} to store, or {@code null} to clear it
      */
     public void setMarginRight$(MarginSetting marginRight$) {
         this.marginRight$ = marginRight$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code margin-left}, or {@code null} when unset
      */
     public MeasurementCSSImpl getMarginLeft() {
         return marginLeft;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     *
-     * @param marginLeft
+     * @param marginLeft the measurement for {@code margin-left} to store, or {@code null} to clear it
      */
     public void setMarginLeft(MeasurementCSSImpl marginLeft) {
         this.marginLeft = marginLeft;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code margin-left}, or {@code null} when unset
      */
     public MarginSetting getMarginLeft$() {
         return marginLeft$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     *
-     * @param marginLeft$
+     * @param marginLeft$ the keyword for {@code margin-left} to store, or {@code null} to clear it
      */
     public void setMarginLeft$(MarginSetting marginLeft$) {
         this.marginLeft$ = marginLeft$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code margin-top}, or {@code null} when unset
      */
     public MeasurementCSSImpl getMarginTop() {
         return marginTop;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     * <p>
-     *
-     * @param marginTop
+     * @param marginTop the measurement for {@code margin-top} to store, or {@code null} to clear it
      */
     public void setMarginTop(MeasurementCSSImpl marginTop) {
         this.marginTop = marginTop;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code margin-top}, or {@code null} when unset
      */
     public MarginSetting getMarginTop$() {
         return marginTop$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @param marginTop$
+     * @param marginTop$ the keyword for {@code margin-top} to store, or {@code null} to clear it
      */
     public void setMarginTop$(MarginSetting marginTop$) {
         this.marginTop$ = marginTop$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured measurement for {@code margin-bottom}, or {@code null} when unset
      */
     public MeasurementCSSImpl getMarginBottom() {
         return marginBottom;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @param marginBottom
+     * @param marginBottom the measurement for {@code margin-bottom} to store, or {@code null} to clear it
      */
     public void setMarginBottom(MeasurementCSSImpl marginBottom) {
         this.marginBottom = marginBottom;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @return
+     * @return the configured keyword for {@code margin-bottom}, or {@code null} when unset
      */
     public MarginSetting getMarginBottom$() {
         return marginBottom$;
     }
 
     /**
-     * The CSS margin properties set the size of the white space OUTSIDE the border.
-     *
-     * @param marginBottom$
+     * @param marginBottom$ the keyword for {@code margin-bottom} to store, or {@code null} to clear it
      */
     public void setMarginBottom$(MarginSetting marginBottom$) {
         this.marginBottom$ = marginBottom$;
     }
 
     /**
-     * Shorthand for getMargin
-     *
-     * @return
+     * @return the configured configuration for the {@code margin} shorthand, or {@code null} when unset
      */
     public MarginImpl getMargin() {
         return margin;
     }
 
     /**
-     * Set the shorthand for the margin.
-     * <p>
-     * If the margin property has four values:
-     * <p>
-     * <p>
-     * margin: 25px 50px 75px 100px;
-     * <p>
-     * top margin is 25px
-     * <p>
-     * right margin is 50px
-     * <p>
-     * bottom margin is 75px
-     * <p>
-     * left margin is 100px
-     * <p>
-     * <p>
-     * If the margin property has three values:
-     * <p>
-     * <p>
-     * margin: 25px 50px 75px;
-     * <p>
-     * top margin is 25px
-     * <p>
-     * right and left margins are 50px
-     * <p>
-     * bottom margin is 75px
-     * <p>
-     * <p>
-     * If the margin property has two values:
-     * <p>
-     * <p>
-     * margin: 25px 50px;
-     * <p>
-     * top and bottom margins are 25px
-     * <p>
-     * right and left margins are 50px
-     * <p>
-     * <p>
-     * If the margin property has one value:
-     * <p>
-     * <p>
-     * margin: 25px;
-     * <p>
-     * all four margins are 25px
-     *
-     * @param Margin
+     * @param Margin the configuration for the {@code margin} shorthand to store, or {@code null} to clear it
      */
     public void setMargin(MarginImpl Margin) {
         margin = Margin;

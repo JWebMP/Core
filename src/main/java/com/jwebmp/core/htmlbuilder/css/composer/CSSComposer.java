@@ -142,9 +142,7 @@ public class CSSComposer {
     }
 
     /**
-     * Returns the block master handler
-     *
-     * @return
+     * @return the collection that holds this composer's CSS blocks
      */
     @NotNull
     public CSSBlockMaster getBlockMaster() {
@@ -152,9 +150,7 @@ public class CSSComposer {
     }
 
     /**
-     * Properties factory builder
-     *
-     * @return
+     * @return the factory used to convert this composer's style metadata into CSS declarations
      */
     @NotNull
     public CSSPropertiesFactory<java.lang.annotation.Annotation> getPropertiesFactory() {
