@@ -12,8 +12,8 @@
     <artifactId>jwebmp-core</artifactId>
     <packaging>jar</packaging>
     <version>2.0.3-SNAPSHOT</version>
-    <name>JWebMP</name>
-    <description>Open-source core for JWebMP: a strongly-typed, server-rendered HTML/CSS/JS component model for Java with Guice/ServiceLoader extensibility and Vert.x-ready endpoints.</description>
+    <name>JWebMP Core</name>
+    <description>Typed Java components for server-rendered HTML, CSS and JavaScript, with page and event lifecycles and Guice and ServiceLoader integration.</description>
     <url>https://github.com/JWebMP/Core</url>
 
     <properties>
