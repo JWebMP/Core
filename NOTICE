@@ -1,0 +1,7 @@
+JWebMP core
+Copyright (c) JWebMP contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This module declares no third-party npm library of its own. Maven dependencies keep their
+own licences, which are listed in their published POMs.
