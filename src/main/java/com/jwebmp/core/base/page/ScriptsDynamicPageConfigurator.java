@@ -93,8 +93,8 @@ public class ScriptsDynamicPageConfigurator implements IPageConfigurator<Scripts
                                                                                        .replaceAll(StaticStrings.STRING_FORWARD_SLASH, StaticStrings.STRING_EMPTY)));*/
                 }
 
-                Set<IDynamicRenderingServlet> dynamicRenderingServlets = IGuiceContext.instance()
-                        .getLoader(IDynamicRenderingServlet.class, ServiceLoader.load(IDynamicRenderingServlet.class));
+                Set<IDynamicRenderingServlet> dynamicRenderingServlets = IGuiceContext.loaderToSet(
+                        ServiceLoader.load(IDynamicRenderingServlet.class));
                 for (IDynamicRenderingServlet dynamicRenderingServlet : dynamicRenderingServlets) {
                     if (dynamicRenderingServlet.enabled()) {
                         page.getBody().add(getDynamicReference(dynamicRenderingServlet.getScriptLocation(page)));
@@ -111,8 +111,8 @@ public class ScriptsDynamicPageConfigurator implements IPageConfigurator<Scripts
                     addable = page.getBody();
                 }
 
-                Set<IDynamicRenderingServlet> dynamicRenderingServlets = IGuiceContext.instance()
-                        .getLoader(IDynamicRenderingServlet.class, ServiceLoader.load(IDynamicRenderingServlet.class));
+                Set<IDynamicRenderingServlet> dynamicRenderingServlets = IGuiceContext.loaderToSet(
+                        ServiceLoader.load(IDynamicRenderingServlet.class));
                 for (IDynamicRenderingServlet dynamicRenderingServlet : dynamicRenderingServlets) {
                     if (dynamicRenderingServlet.enabled()) {
                         IComponentHierarchyBase script = dynamicRenderingServlet.renderScript(page);
